@@ -37,13 +37,14 @@ Reference `workflows/debate-protocol.md` for how to run debates.
 
 **Process**
 1. Draft the problem statement using `templates/02-problem-statement.md`
-2. Run a **full debate** (CPO, PM, UX, optional: Tech Lead) per `workflows/debate-protocol.md`
-3. Revise based on debate synthesis
-4. Surface any open questions requiring user input
+2. **Devil's Advocate goes first** — before the constructive debate begins, DA reviews the idea for category-level blockers: regulated space, platform risk, obvious legal exposure, operational impossibility. If DA raises a hard blocker, resolve it before proceeding to the full debate.
+3. Run the **full constructive debate** (CPO, PM, UX, optional: Tech Lead) per `workflows/debate-protocol.md`
+4. Revise based on debate synthesis
+5. Surface any open questions requiring user input
 
 **Output**: `02-problem-statement.md` in the project folder
 
-**Gate**: Debate reaches Support or Conditional Support. CPO must not Oppose.
+**Gate**: DA raises no hard blockers. Constructive debate reaches Support or Conditional Support. CPO must not Oppose.
 
 ---
 
@@ -101,12 +102,13 @@ Reference `workflows/debate-protocol.md` for how to run debates.
 
 **Process**
 1. Draft the project overview using `templates/04-project-overview.md`
-2. Run an **all-persona debate**
-3. The overview must include a clear success metric — this is the CPO's red line
+2. Run an **all-persona debate** including Devil's Advocate
+3. The overview must include a clear success metric — CPO's red line
+4. The overview must name the operational model (support, docs, GTM sketch) — DA's red line
 
 **Output**: `04-project-overview.md` in the project folder
 
-**Gate**: All personas support. Success metric is stated and measurable.
+**Gate**: All personas support, including Devil's Advocate. Success metric stated and measurable. Operational model named (even if rough).
 
 ---
 
@@ -161,13 +163,14 @@ Reference `workflows/debate-protocol.md` for how to run debates.
 
 **Process**
 1. Draft the POC scope using `templates/07-poc-scope.md`
-2. Run a **full all-persona debate** — this is the most contested step
+2. Run a **full all-persona debate** including Devil's Advocate — this is the most contested step
 3. Each persona will attempt to cut scope. CPO cuts for focus; Tech Lead cuts for build speed; UX insists on enough to test real user behaviour
-4. The synthesis must answer: "What is the single assumption this POC tests?"
+4. Devil's Advocate checks: does the POC itself incur legal or compliance exposure? (e.g. storing real PII in a throwaway system, violating a platform's ToS during testing)
+5. The synthesis must answer: "What is the single assumption this POC tests?"
 
 **Output**: `07-poc-scope.md` in the project folder
 
-**Gate**: The POC tests exactly one primary hypothesis. All personas support.
+**Gate**: The POC tests exactly one primary hypothesis. All personas support. DA confirms no compliance exposure from the POC itself.
 
 ---
 

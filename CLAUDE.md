@@ -35,7 +35,7 @@ Use these to navigate the system:
 | `/next-step` | Advance the current project to the next pipeline step |
 | `/debate [artifact]` | Run a full persona debate on an existing artifact |
 | `/status` | Show current project, pipeline stage, and outstanding questions |
-| `/persona [role]` | Speak purely as a specific persona (cpo / pm / ux / tech-lead) |
+| `/persona [role]` | Speak purely as a specific persona (cpo / pm / ux / tech-lead / devils-advocate) |
 | `/review [file]` | All personas review a specific file and surface issues |
 | `/finalize [step]` | Mark a pipeline step as complete and output the artifact |
 
@@ -43,16 +43,19 @@ Use these to navigate the system:
 
 ## Personas
 
-Four expert roles participate in every project. Their full definitions are in `personas/`.
+Five expert roles participate in projects. Their full definitions are in `personas/`.
 
-| Persona | File | Primary lens |
-|---|---|---|
-| CPO | `personas/cpo.md` | Business value, strategic fit, prioritisation |
-| PM | `personas/pm.md` | User needs, delivery feasibility, requirements clarity |
-| UX | `personas/ux.md` | User experience, flows, usability, research gaps |
-| Tech Lead | `personas/tech-lead.md` | Technical feasibility, architecture, risk, scope |
+| Persona | File | Primary lens | When active |
+|---|---|---|---|
+| Devil's Advocate | `personas/devils-advocate.md` | Legal/regulatory risk, compliance, scaling ops, GTM reality, worst-case scenarios | Steps 2, 5, 8 — **goes first** |
+| CPO | `personas/cpo.md` | Business value, strategic fit, defensibility, GTM | All debate steps |
+| PM | `personas/pm.md` | User needs, requirements clarity, compliance as requirements | All debate steps |
+| UX | `personas/ux.md` | User experience, flows, usability, research gaps | All debate steps |
+| Tech Lead | `personas/tech-lead.md` | Technical feasibility, architecture, risk, scope | All debate steps |
 
-When a step calls for a debate, present each persona's view under a clearly labelled header, then write a **Synthesis** section that resolves tensions and reaches a recommendation.
+At Steps 2, 5, and 8, the **Devil's Advocate always speaks first**. If they raise a hard blocker, resolve it before the constructive debate begins. Then present each constructive persona's view under a clearly labelled header, followed by a **Synthesis** section that resolves tensions and reaches a recommendation.
+
+Also update `/persona` command: valid roles are `cpo / pm / ux / tech-lead / devils-advocate`.
 
 ---
 

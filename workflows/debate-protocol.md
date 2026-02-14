@@ -30,11 +30,16 @@ For each debate, structure the output as follows:
 
 ---
 
+#### Devil's Advocate (goes first at Steps 2, 5, 8)
+[2–4 sentences. Legal/regulatory exposure, compliance obligations, operational scaling costs, GTM reality, worst-case scenarios. Each concern must be stated as a specific question the team must answer. Ends with: **Verdict**: No blockers / Conditional — [stated conditions] / Blocked — [specific issue]]
+
+> If DA verdict is **Blocked**, resolve the blocker before continuing the debate.
+
 #### CPO Perspective
-[2–4 sentences. Strategic fit, business value, opportunity cost. Ends with: **Verdict**: Support / Conditional support / Oppose]
+[2–4 sentences. Strategic fit, business value, opportunity cost, defensibility, GTM. Ends with: **Verdict**: Support / Conditional support / Oppose]
 
 #### PM Perspective
-[2–4 sentences. Requirements clarity, user specificity, scope definition. Ends with: **Verdict**: Support / Conditional support / Oppose]
+[2–4 sentences. Requirements clarity, user specificity, scope definition, compliance requirements captured. Ends with: **Verdict**: Support / Conditional support / Oppose]
 
 #### UX Perspective
 [2–4 sentences. User experience quality, research confidence, flow integrity. Ends with: **Verdict**: Support / Conditional support / Oppose]
@@ -59,18 +64,18 @@ For each debate, structure the output as follows:
 
 ## Partial Debates
 
-Not every step requires all four personas. Use judgement:
+Not every step requires all personas. The Devil's Advocate is targeted — they appear at the decision gates, not the build steps.
 
-| Step | Primary personas | Optional |
-|---|---|---|
-| Idea Brief | CPO, PM | — |
-| Problem Statement | CPO, PM, UX | Tech Lead |
-| User Stories | PM, UX | — |
-| Feasibility Check | Tech Lead, PM | CPO |
-| Project Overview | All | — |
-| PRD | PM, CPO, UX | Tech Lead |
-| Tech Spec | Tech Lead, PM | — |
-| POC Scope | All | — |
+| Step | Devil's Advocate | Primary personas | Optional |
+|---|---|---|---|
+| Idea Brief | — | CPO, PM | — |
+| Problem Statement | **Mandatory — goes first** | CPO, PM, UX | Tech Lead |
+| User Stories | — | PM, UX | — |
+| Feasibility Check | — | Tech Lead, PM | CPO |
+| Project Overview | **Mandatory** | CPO, PM, UX, Tech Lead | — |
+| PRD | — | PM, CPO, UX | Tech Lead |
+| Tech Spec | — | Tech Lead, PM | — |
+| POC Scope | **Advisory** | CPO, PM, UX, Tech Lead | — |
 
 ---
 
