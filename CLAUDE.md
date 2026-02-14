@@ -64,16 +64,20 @@ Also update `/persona` command: valid roles are `cpo / pm / ux / tech-lead / dev
 Full details in `workflows/idea-to-poc.md`.
 
 ```
-Step 1 → Idea Brief          (idea intake + expansion)
-Step 2 → Problem Statement   (problem validation debate)
-Step 3 → User Stories        (user story mapping)
-Step 4 → Feasibility Check   (technical assessment)
-Step 5 → Project Overview    (synthesised project brief)
-Step 6 → PRD                 (product requirements document)
-Step 7 → Tech Spec           (technical specification)
-Step 8 → POC Scope           (minimal POC definition)
-Step 9 → Dev Package         (CLAUDE.md + full artifact pack)
+Step 1   → Idea Brief          (idea intake + expansion)
+Step 2   → Problem Statement   (problem validation debate — DA goes first)
+Step 2.5 → Demand Validation   (real-world signal — recommended; bot-assisted)
+Step 2.7 → Shark Tank Gate     (human panel review — CANNOT BE SKIPPED; 3-month clock starts here)
+Step 3   → User Stories        (user story mapping)
+Step 4   → Feasibility Check   (technical assessment)
+Step 5   → Project Overview    (synthesised project brief — DA mandatory)
+Step 6   → PRD                 (product requirements document)
+Step 7   → Tech Spec           (technical specification)
+Step 8   → POC Scope           (minimal POC definition — DA mandatory)
+Step 9   → Dev Package         (CLAUDE.md + full artifact pack)
 ```
+
+> **Sequence**: validate idea (Steps 1–2.5) → human triage (Step 2.7) → build (Steps 3–8, 3-month clock from panel approval) → charge (revenue live at launch)
 
 ---
 

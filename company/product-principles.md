@@ -1,53 +1,87 @@
 # Product Principles
 
-> These are the standing rules that govern product decisions. When personas debate, these break ties and filter options. Fill these in to reflect how your team actually thinks about building product.
+These are the standing rules that govern product decisions across all incubated products. When personas debate, these break ties and filter options. They are not aspirational — they are constraints.
 
 ---
 
 ## Core Principles
 
-### 1. [Principle Name]
-[One sentence description.]
-**In practice this means**: [Concrete example of how this shows up in decisions]
+### 1. Revenue is the measure of success
+Every product must generate revenue from the day it launches. PMF is not measured by users, downloads, or "traction" — it's measured by whether people pay, and whether they come back. If a product can't charge at MVP, the problem or the solution isn't clear enough yet.
 
-### 2. [Principle Name]
-[One sentence description.]
-**In practice this means**: [Concrete example]
-
-### 3. [Principle Name]
-[One sentence description.]
-**In practice this means**: [Concrete example]
-
-> Add as many as needed. 4–7 is a good range — too few is vague, too many means none of them matter.
+**In practice this means**: A revenue model is defined and active before a single line of product code is written. If pricing is TBD, the scope is incomplete. The CPO will not approve a PRD without a monetisation section.
 
 ---
 
-## Example Principles for SaaS Startups
+### 2. Validate demand before starting the build clock
+Pre-MVP demand validation (waitlists, social teasers, design partner conversations, pre-sales) is not the same as revenue — but it is how you confirm revenue is possible before investing 3 months building something nobody wants. These are **sequential**, not competing: validate → build → charge.
 
-If you're unsure where to start, consider these common ones and adapt them:
+**In practice this means**: Before user stories are written and the build clock starts, the team must produce at least one real-world demand signal — signups, design partner conversations with explicit interest, or a pre-sale commitment. This is Step 2.5 in the pipeline. If you can't generate interest at zero cost, that's a signal the problem or the framing is wrong — fix it before building.
 
-- **Speed over perfection** — Ship learning loops fast. A rough feature that teaches us something beats a polished one that teaches us nothing.
-- **Don't build what you can configure** — Prefer using existing tools, APIs, or no-code before building from scratch.
-- **One user, one job** — Each feature should solve a single, specific job for a specific type of user.
-- **Earn complexity** — Start simple. Add complexity only when the simple version has proven its value.
-- **Data before decisions** — No feature enters the roadmap without a stated hypothesis and a measurable outcome.
+**This does NOT contradict revenue-at-MVP**: Demand signals (signups, LOIs) gathered before build are the pipeline that converts to paying customers on launch day. Pre-sales collected in Step 2.5 become Day 1 revenue. Building the waitlist *is* part of the work.
+
+---
+
+### 3. 3 months from greenlit idea to a paying user
+The 3-month clock starts when demand is validated and the project is greenlit to build — not from first idea. This is intentional: demand validation happens before the clock starts. Once the clock is running, scope is cut to fit the timeline, not the other way around.
+
+**In practice this means**: The POC scope (Step 8) is the forcing function. If it can't be shipped in 3 months by a lean team using in-house expertise, it gets cut. "But it's a dependency for the real feature" is a scope problem, not an exception.
+
+---
+
+### 3. 100%+ gross margin is a product design constraint, not a finance metric
+Software scales. Services don't. Every product decision that introduces a human-in-the-loop, a managed operation, or a high-touch support requirement is a product design failure if it's on the critical path to delivering value. Margin is designed in, not optimised later.
+
+**In practice this means**: If supporting 10x users requires 10x headcount, the product is broken. Automation, self-serve, and clear UX aren't nice-to-haves — they're margin protection. The Tech Lead and PM will flag any architecture or workflow that scales linearly with users as a risk.
+
+---
+
+### 4. Compliance is a design input, not a legal review
+In our markets — DeFi, financial instruments, tokenised assets, cross-border payments — the regulatory environment shapes what can be built and how. Engaging compliance after the PRD is written is expensive. Engaging it after the product ships is catastrophic.
+
+**In practice this means**: The Devil's Advocate surfaces regulatory and compliance concerns at Step 2. The compliance resource is consulted before the technical architecture is finalised. Any product touching user funds, financial instruments, or regulated geographies has compliance requirements as first-class items in the PRD.
+
+---
+
+### 5. Ship to learn, not to impress
+A working product in front of 5 real users beats a polished demo seen by no one. The POC's job is to answer one question: does this hypothesis hold? Everything else is waste until that question is answered.
+
+**In practice this means**: POCs are explicitly allowed to be rough. No CI/CD, hardcoded data, secret URLs instead of auth — these are fine. The only quality bar that matters is: "Can a real user test the core value proposition?" If yes, ship it.
+
+---
+
+### 6. Build the differentiator. Integrate everything else.
+We have deep in-house expertise in EVM/Solidity, full-stack web, and DeFi mechanics. That expertise should be spent on what makes the product unique. Rebuilding auth, payments, analytics, or infrastructure from scratch wastes that advantage.
+
+**In practice this means**: The Tech Lead's default answer to commodity capabilities is "integrate it." The build/buy/partner section of the tech spec must justify every custom build. Existing Web3 primitives (oracles, bridges, existing wallet SDKs) are preferred over reinventing.
+
+---
+
+### 7. One product, one monetisation model (at MVP)
+Don't mix revenue models within a single POC. Don't charge a subscription AND take transaction fees AND sell data all at once. Prove one works first. Multiple revenue streams are a scaling problem, not a launch strategy.
+
+**In practice this means**: The PRD includes exactly one monetisation model, clearly defined, with pricing and unit economics sketched. If a second model is compelling, it goes in the "v2 considerations" section, not scope.
 
 ---
 
 ## Anti-Patterns We Avoid
 
-[Things your team has learned NOT to do. These help personas flag when a proposal is heading in a known bad direction.]
-
-1. [Anti-pattern 1 — e.g. "Building for the loudest customer voice"]
-2. [Anti-pattern 2 — e.g. "Scope creep through 'just add one more thing'"]
-3. [Anti-pattern 3]
+1. **"We'll monetise later"** — revenue at MVP is non-negotiable. Pre-MVP demand validation (signups, teasers, pre-sales) is fine and encouraged — but when the product ships, it charges. These are not the same thing.
+2. **Scope creep through "just one more feature"** — every addition costs 3-month timeline. There is no free scope.
+3. **"We'll deal with regulation later"** — you won't, and it'll cost 10x more when you're forced to.
+4. **Building for the loudest voice** — enterprise customer, loudest investor, or most vocal early user shapes scope if you let it. The hypothesis and the ICP define scope.
+5. **Technically impressive, commercially irrelevant** — the team can build extraordinary things. That doesn't mean they should. "We could build this" is never a reason.
+6. **Service businesses disguised as products** — if delivering value requires hiring people as it scales, revisit the model before building.
+7. **Confusing a large market with a winnable one** — addressable market is meaningless without a clear entry wedge and a reason we can win.
 
 ---
 
 ## Build vs Buy vs Partner
 
-Default stance on sourcing capabilities:
+| Approach | When to use |
+|---|---|
+| **Build** | Core differentiating logic only — smart contracts with unique mechanics, novel protocol integrations, the specific thing that makes the product defensible |
+| **Buy / integrate** | Everything commodity — auth (use Clerk/Auth.js), payments (use Stripe/crypto rails), analytics, infrastructure, monitoring, email. Also: existing Web3 primitives (oracles, bridges, existing wallet SDKs) |
+| **Partner** | Distribution — new chain partnerships for launch timing, exchange listings for liquidity, community partnerships for user acquisition. Don't build distribution from scratch when ecosystem relationships shortcut it. |
 
-- **Build**: [When do you build in-house? e.g. core differentiating features]
-- **Buy/integrate**: [When do you use off-the-shelf? e.g. auth, payments, analytics]
-- **Partner**: [When do you go to market with a partner? e.g. distribution channels]
+**Default stance**: If it's not the core value proposition, integrate it. The 3-month constraint makes this mandatory, not just preferred.

@@ -48,6 +48,84 @@ Reference `workflows/debate-protocol.md` for how to run debates.
 
 ---
 
+## Step 2.5 — Demand Validation (Recommended before full spec work)
+
+**Purpose**: Before committing to user stories, PRD, and technical spec, get real-world signal that people want this and will pay for it. This is not about building anything — it's the cheapest possible test of market demand.
+
+**Critical distinction**:
+- Step 2 validated the **problem** — is this a real pain worth solving?
+- Step 2.5 validates **demand** — will people pay someone to solve it?
+These are different. Teams regularly convince themselves a problem is real while failing to find anyone who'll part with money to fix it.
+
+**This step can be skipped only if** the team already has strong existing demand evidence (e.g. direct customer requests, existing user base with expressed need, signed LOIs). If skipping, document the evidence in `debate-log.md` and proceed.
+
+**Inputs**
+- `02-problem-statement.md`
+- Named target user from ICP
+
+**Techniques** — choose what fits the idea and market:
+
+| Technique | What it tests | Signal to collect |
+|---|---|---|
+| Landing page + waitlist | Does the value prop resonate enough to act? | Signup rate, ICP quality of signups |
+| Social teaser | Does the problem/solution generate conversation? | Engagement, shares, inbound DMs |
+| Design partner outreach | Will specific named people commit early? | Verbal/written interest, willing to pay signal |
+| Pre-sale or LOI | Will people pay before the product exists? | $ committed, or signed letter of intent |
+| Community post | Does the target community recognise and engage with the problem? | Replies, upvotes, "this is exactly my problem" responses |
+
+**Output**: Demand signal record logged directly in `debate-log.md` — no separate template. Include:
+- Technique(s) used
+- Raw numbers (signups, responses, conversations)
+- Verbatim quotes (paste them; don't paraphrase)
+- Willingness to pay signal — specific and attributed
+- Surprises — what you learned that wasn't in the problem statement
+
+**Gate** — at least one of:
+- [ ] 20+ genuine signups from target ICP (not friends/colleagues/colleagues' friends)
+- [ ] Meaningful engagement with relevant audience on teaser content
+- [ ] 3+ design partner conversations with explicit strong interest
+- [ ] 1+ pre-sale, LOI, or clear verbal commitment to pay
+
+If none of these is achievable, **escalate before proceeding**. Inability to generate any demand signal at zero cost is itself a signal.
+
+**Connection to revenue-at-MVP**: Demand signals gathered here are the evidence base for your pricing and launch strategy. Pre-sales and LOIs from this step convert directly to revenue on MVP day. The 3-month build clock should start only after this gate passes.
+
+---
+
+## Step 2.7 — Shark Tank Gate (Human Review)
+
+**Purpose**: A structured human review panel evaluates the fleshed-out idea and decides go / go with conditions / no-go before the team invests in full spec work. The bot generates the memo; humans make the call.
+
+**Why this exists**: Steps 1–2.5 are cheap — the bot does most of the work and the team does lightweight validation. Steps 3–9 are expensive — full spec, tech review, and build. The shark tank gate prevents that investment from going into ideas that won't survive business scrutiny.
+
+**Inputs**
+- All outputs from Steps 1–2.5: `01-idea-brief.md`, `02-problem-statement.md`, demand validation log
+- `company/vision.md`, `company/target-market.md`, `company/product-principles.md`
+
+**Process**
+1. Bot generates the draft shark tank memo using `templates/02b-shark-tank-memo.md`, populated from prior step outputs
+2. Persona pre-review before human panel (each contributes to their section):
+   - **Devil's Advocate** — populates and critiques Section 8 (Regulatory & Legal). Flags any unresolved compliance questions as explicit panel issues. Verdict: No blockers / Conditional / Blocked
+   - **CPO** — populates and critiques Sections 4 (Market), 5 (GTM), 6 (Business Model), 12–13 (Strategic Fit, Adoption). Challenges pricing, margin, and defensibility claims
+   - **Tech Lead** — populates and critiques Section 3 (Solution, Tech review, Audit). Flags any technical unknowns that would affect the 3-month timeline estimate
+   - **PM** — reviews the memo for internal consistency: do all sections align? Are there gaps or contradictions between problem, solution, market, and traction?
+3. Bot outputs a completed memo with persona commentary surfaced as inline "Panel Prep Notes" at the end of each section
+4. Human panel reviews, scores, and returns a verdict using the Panel Review section of the memo
+5. Bot records the panel verdict and any conditions in `debate-log.md`
+6. If **Go with conditions**: conditions become required inputs to Step 3. Bot tracks them explicitly.
+7. If **No-go**: project is closed. Bot records reasoning in the debate log for future reference.
+
+**Output**: `02b-shark-tank-memo.md` in the project folder, with panel verdict recorded
+
+**Gate**:
+- Panel verdict is **Go** or **Go with conditions**
+- All conditions (if any) are documented and acknowledged by the team before Step 3 begins
+- **3-month build clock starts here** — the day the panel approves, the countdown begins
+
+**This step cannot be skipped.** The panel exists to provide human judgement that the bot cannot replace — pattern matching against real business experience, political/strategic context, and allocation decisions across the portfolio.
+
+---
+
 ## Step 3 — User Stories
 
 **Purpose**: Map out who benefits and how — in specific, testable terms.

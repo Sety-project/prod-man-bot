@@ -70,12 +70,16 @@ Not every step requires all personas. The Devil's Advocate is targeted — they 
 |---|---|---|---|
 | Idea Brief | — | CPO, PM | — |
 | Problem Statement | **Mandatory — goes first** | CPO, PM, UX | Tech Lead |
+| Demand Validation (2.5) | — | PM (reviews signals) | CPO |
+| **Shark Tank Memo (2.7)** | **Mandatory — owns Section 8** | CPO (market/GTM/fit), Tech Lead (tech review) | PM (consistency check) |
 | User Stories | — | PM, UX | — |
 | Feasibility Check | — | Tech Lead, PM | CPO |
 | Project Overview | **Mandatory** | CPO, PM, UX, Tech Lead | — |
 | PRD | — | PM, CPO, UX | Tech Lead |
 | Tech Spec | — | Tech Lead, PM | — |
 | POC Scope | **Advisory** | CPO, PM, UX, Tech Lead | — |
+
+> **Note on Shark Tank Memo**: This is a pre-population and critique exercise, not a standard debate. Each persona contributes to their assigned sections AND adds a **Panel Prep Note** — a short paragraph surfacing the 1–2 questions or risks the human panel should probe. The bot packages these notes alongside the memo before it goes to the panel.
 
 ---
 
