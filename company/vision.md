@@ -8,7 +8,7 @@ To build the financial and digital infrastructure that gives everyday people acc
 
 ## Mission
 
-We incubate and ship products at the intersection of blockchain technology, digital ownership, and real-world utility — targeting markets where incumbents are complacent, access is restricted, or new technology creates an opening that didn't exist before.
+We use our technology expertise to build products that solve real problems better than existing alternatives — using blockchain where it creates genuine advantage, web2 or AI where they're faster and simpler, and always targeting markets where incumbents are complacent, access is restricted, or new technology creates an opening that didn't exist before. Products can be B2C, B2B, or B2B2C and can serve any sector — including finance, enterprise, government, and regulators — where the company's skills create an unfair advantage.
 
 ---
 
@@ -27,7 +27,7 @@ We incubate and ship products at the intersection of blockchain technology, digi
 1. **MVP within 3 months of kickoff** — every incubated product must have a working, user-testable MVP in market within 3 months of the project being greenlit. No exceptions without explicit sign-off. Scope must be cut to meet this, not the other way around.
 2. **Revenue from day one of MVP** — every product must have a monetisation model active at MVP launch. We are not building audiences or platforms that "monetise later." If it doesn't make money at MVP, it doesn't ship.
 3. **100%+ gross margin is a design constraint** — we build software, protocols, and platforms. Products where delivering value requires proportional human effort (services, managed operations, high-touch support) are not products — they are agencies. If margin compresses with scale, fix the product.
-4. **Establish PMF signals across at least [X] products by year end** — validated by: retention, willingness to pay, or meaningful engagement in target segment.
+4. **Hit funnel targets**: ideation 100+ ideas reviewed, POC/market test 10–15, MVP launch 5–10, PMF signal ~5 products by year end. Not every idea will survive — the funnel is the point.
 5. **Build reusable infrastructure consciously** — where multiple products share components (wallet integration, identity, smart contracts, audit relationships), consolidate rather than rebuild in parallel.
 
 > **Company-level north star**: Portfolio revenue across incubated products — how much combined recurring or transactional revenue is live and growing by end of year.
@@ -48,10 +48,10 @@ We incubate and ship products at the intersection of blockchain technology, digi
 
 The company is placing chips on the following assumptions. New product ideas should connect to at least one:
 
-1. **Web3 adoption reaches mainstream users in the next 2–3 years** — products that abstract complexity (wallets, onboarding, UX) while delivering real utility will capture the transition wave.
-2. **Tokenisation of real-world assets is a structural market shift** — commodities, real estate, loyalty points, art, and gaming assets will increasingly live on-chain. Being early in categories gives distribution and credibility advantages.
-3. **New L1/L2 chains launch constantly and need ecosystem products** — our ability to move fast and partner at launch creates recurring first-mover opportunities. Speed and relationships are the moat here, not technology exclusivity.
-4. **Underserved geographies are the next frontier** — markets where TradFi infrastructure is poor, expensive, or absent represent real demand for blockchain-native financial products if regulatory conditions allow entry.
+1. **Blockchain adds genuine value in specific, defined contexts** — on-chain immutability, permissionless access, programmable settlement, and digital ownership are real advantages for tokenised assets, DeFi, gaming economies, and cross-border settlement. In other cases, web2 is faster, cheaper, and better. We choose based on fit, not ideology. Crypto-native users are a real addressable market today; mainstream web3 adoption is speculative and not a planning assumption.
+2. **Tokenisation of real-world assets is a structural market shift** — commodities, real estate, loyalty points, art, and gaming assets will increasingly live on-chain. Being early in categories gives distribution and credibility advantages. This is already proven by the DEX.
+3. **New L1/L2 chains launch constantly and need ecosystem products** — our ability to move fast and partner at launch creates recurring first-mover opportunities. Speed and relationships are the moat, not technology exclusivity.
+4. **Underserved geographies and underserved institutions** — markets where TradFi infrastructure is poor or absent, and institutions (including regulators and public authorities) where existing software is outdated or missing, both represent real demand if the regulatory conditions allow entry.
 
 ---
 
@@ -84,7 +84,7 @@ Products can target:
 
 **Option A — Underserved geographies**: New or emerging markets where TradFi infrastructure is weak, expensive, or absent. Regulatory landscape must be assessed first (use the Devil's Advocate and the compliance resource). High ceiling, higher friction to enter.
 
-**Option B — Mature markets, new entrant angle**: Established markets where the product can be meaningfully differentiated — either by leveraging blockchain where incumbents haven't, or by cannibalising a specific customer segment with a better/cheaper/faster experience.
+**Option B — Mature markets, new entrant angle**: Established markets where the product can be meaningfully differentiated — by applying technology (blockchain, AI, better software) where incumbents haven't, by serving a segment the incumbent ignores, or by simply being faster and cheaper at a job incumbents do expensively.
 
 There is no default. Each new product must make an explicit case for which of these it is, and why the company can win there.
 
@@ -101,10 +101,12 @@ Strongest fit (existing expertise reduces execution risk):
 Also viable if the idea is strong:
 - AI-adjacent products, developer tooling, B2B infrastructure
 - Consumer apps in underserved markets (payments, savings, access)
+- GovTech / RegTech — software for regulators, public authorities, or compliance functions
+- Web2 products where web3 would add unnecessary complexity
 
-Weakest fit (higher risk without new hires):
-- Pure Web2 SaaS without a blockchain or technology differentiation angle
-- Highly regulated industries (healthcare, insurance) without a clear compliance path
+Weakest fit (higher risk — not impossible, but flag it):
+- Ideas requiring deep domain expertise we don't have (healthcare, insurance, education) without a clear compliance path and a domain expert on the team
+- Products that could be built by any competent dev shop with no advantage from our specific skills
 
 ---
 

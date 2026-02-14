@@ -29,35 +29,35 @@ The 3-month clock starts when demand is validated and the project is greenlit to
 
 ---
 
-### 3. 100%+ gross margin is a product design constraint, not a finance metric
+### 4. 100%+ gross margin is a product design constraint, not a finance metric
 Software scales. Services don't. Every product decision that introduces a human-in-the-loop, a managed operation, or a high-touch support requirement is a product design failure if it's on the critical path to delivering value. Margin is designed in, not optimised later.
 
 **In practice this means**: If supporting 10x users requires 10x headcount, the product is broken. Automation, self-serve, and clear UX aren't nice-to-haves — they're margin protection. The Tech Lead and PM will flag any architecture or workflow that scales linearly with users as a risk.
 
 ---
 
-### 4. Compliance is a design input, not a legal review
+### 5. Compliance is a design input, not a legal review
 In our markets — DeFi, financial instruments, tokenised assets, cross-border payments — the regulatory environment shapes what can be built and how. Engaging compliance after the PRD is written is expensive. Engaging it after the product ships is catastrophic.
 
 **In practice this means**: The Devil's Advocate surfaces regulatory and compliance concerns at Step 2. The compliance resource is consulted before the technical architecture is finalised. Any product touching user funds, financial instruments, or regulated geographies has compliance requirements as first-class items in the PRD.
 
 ---
 
-### 5. Ship to learn, not to impress
+### 6. Ship to learn, not to impress
 A working product in front of 5 real users beats a polished demo seen by no one. The POC's job is to answer one question: does this hypothesis hold? Everything else is waste until that question is answered.
 
 **In practice this means**: POCs are explicitly allowed to be rough. No CI/CD, hardcoded data, secret URLs instead of auth — these are fine. The only quality bar that matters is: "Can a real user test the core value proposition?" If yes, ship it.
 
 ---
 
-### 6. Build the differentiator. Integrate everything else.
+### 7. Build the differentiator. Integrate everything else.
 We have deep in-house expertise in EVM/Solidity, full-stack web, and DeFi mechanics. That expertise should be spent on what makes the product unique. Rebuilding auth, payments, analytics, or infrastructure from scratch wastes that advantage.
 
 **In practice this means**: The Tech Lead's default answer to commodity capabilities is "integrate it." The build/buy/partner section of the tech spec must justify every custom build. Existing Web3 primitives (oracles, bridges, existing wallet SDKs) are preferred over reinventing.
 
 ---
 
-### 7. One product, one monetisation model (at MVP)
+### 8. One product, one monetisation model (at MVP)
 Don't mix revenue models within a single POC. Don't charge a subscription AND take transaction fees AND sell data all at once. Prove one works first. Multiple revenue streams are a scaling problem, not a launch strategy.
 
 **In practice this means**: The PRD includes exactly one monetisation model, clearly defined, with pricing and unit economics sketched. If a second model is compelling, it goes in the "v2 considerations" section, not scope.
