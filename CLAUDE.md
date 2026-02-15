@@ -90,6 +90,7 @@ projects/[project-slug]/
 ├── CLAUDE.md              # Generated from templates/08-project-CLAUDE.md
 ├── 01-idea-brief.md
 ├── 02-problem-statement.md
+├── 02b-shark-tank-memo.md
 ├── 03-user-stories.md
 ├── 04-project-overview.md
 ├── 05-prd.md
