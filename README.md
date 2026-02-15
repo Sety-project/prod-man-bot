@@ -1,0 +1,144 @@
+# Product Manager Bot
+
+An AI-powered product management system that guides ideas from a single sentence through to a developer-ready POC package. It uses structured multi-persona debates to pressure-test every decision.
+
+Built on [Claude Code](https://docs.anthropic.com/en/docs/claude-code) — no app to install, no server to run. The entire system is a set of markdown prompts, templates, and workflow definitions that shape Claude's behaviour when you open this folder.
+
+---
+
+## Prerequisites
+
+- **Claude Code CLI** installed and authenticated. Follow [Anthropic's setup guide](https://docs.anthropic.com/en/docs/claude-code/overview) if you haven't already.
+- A terminal (macOS Terminal, iTerm, Warp, VS Code integrated terminal, etc.)
+
+---
+
+## Getting Started
+
+### 1. Clone the repo
+
+```bash
+git clone <repo-url>
+cd prod-man-bot
+```
+
+### 2. Launch Claude Code
+
+From the `prod-man-bot` directory, run:
+
+```bash
+claude
+```
+
+Claude reads the `CLAUDE.md` file automatically and becomes the PM bot. You're ready to go.
+
+### 3. Start a new project
+
+```
+/new-project A loyalty points marketplace for DeFi users
+```
+
+The bot will create a project folder under `projects/`, generate an idea brief, and run the first debate.
+
+### 4. Advance through the pipeline
+
+```
+/next-step
+```
+
+This moves your project to the next stage. The bot checks gate criteria before advancing and will tell you what's missing if you're not ready.
+
+---
+
+## Commands
+
+These are the slash commands you'll use day-to-day. Type them directly into the Claude Code prompt.
+
+| Command | What it does |
+|---|---|
+| `/new-project [idea]` | Start a new project from a one-line idea. Creates the project folder, generates an idea brief, and kicks off the first debate. |
+| `/next-step` | Advance the current project to the next pipeline step. Checks gate criteria first — won't let you skip ahead if conditions aren't met. |
+| `/status` | Show where your project is: current step, what's done, outstanding conditions, and the specific next action needed. |
+| `/debate [artifact]` | Run a full persona debate on an artifact (e.g. `/debate 02-problem-statement.md`). Useful for re-examining decisions. |
+| `/review [file]` | All five personas review a file and surface issues. Returns prioritised concerns. |
+| `/finalize [step]` | Mark a pipeline step as complete. Verifies gate criteria are met before closing. Step 2.7 (Shark Tank) requires a human panel verdict. |
+| `/persona [role]` | Make the bot speak as a single persona for the rest of the conversation. Roles: `cpo`, `pm`, `ux`, `tech-lead`, `devils-advocate`. |
+
+---
+
+## The Pipeline
+
+Every project moves through these steps in order. The bot enforces the sequence.
+
+```
+Step 1    Idea Brief              Expand a one-liner into a structured brief
+Step 2    Problem Statement       Validate the problem is real and worth solving
+Step 2.5  Demand Validation       Gather real-world signals (landing pages, design partners, etc.)
+Step 2.7  Shark Tank Gate         Human panel go/no-go decision — CANNOT be skipped
+Step 3    User Stories            Map who benefits and how, with acceptance criteria
+Step 4    Feasibility Check       Technical reality check
+Step 5    Project Overview        Synthesised brief pulling together all prior work
+Step 6    PRD                     Full product requirements document
+Step 7    Tech Spec               Architecture, data model, integrations
+Step 8    POC Scope               Smallest buildable version to test the core hypothesis
+Step 9    Dev Package             Developer-ready handoff with generated CLAUDE.md
+```
+
+**Key rules:**
+- The Devil's Advocate persona always speaks first at Steps 2, 5, and 8. A hard blocker stops progress until resolved.
+- Step 2.7 (Shark Tank) requires a real human panel vote. The bot generates a memo but cannot finalise this step itself.
+- The 3-month build clock starts when the panel approves at Step 2.7.
+
+---
+
+## Where Things Live
+
+```
+prod-man-bot/
+├── CLAUDE.md                  System prompt — defines how the bot behaves
+├── company/                   Company context (vision, market, principles)
+├── personas/                  The five expert personas used in debates
+├── workflows/                 Pipeline definition and debate protocol
+├── templates/                 Templates for every artifact
+├── projects/                  All project work lives here
+│   └── [project-slug]/
+│       ├── 01-idea-brief.md
+│       ├── ...
+│       ├── debate-log.md
+│       └── actions/           Action packs for human-driven work
+└── .claude/commands/          Slash command definitions
+```
+
+---
+
+## Typical Workflow
+
+1. **`/new-project [idea]`** — Bot creates the idea brief and runs an initial debate.
+2. **`/next-step`** — Bot generates the problem statement. Devil's Advocate goes first.
+3. **`/next-step`** — Bot produces a demand validation action pack for you to execute.
+4. Come back with your findings. **`/finalize 2.5`** when you have the evidence.
+5. **`/next-step`** — Bot generates the Shark Tank memo. Schedule your panel.
+6. After the panel votes, tell the bot the verdict. **`/finalize 2.7`** with the outcome.
+7. **`/next-step`** repeatedly through Steps 3-8, debating and refining at each stage.
+8. **`/finalize 9`** — The bot outputs the full dev package with a generated `CLAUDE.md` for handoff.
+
+---
+
+## Action Packs
+
+At certain pipeline steps, the bot generates **action packs** — structured task lists for work that humans need to do outside the bot (demand validation, vendor sourcing, scheduling panels, etc.). These are saved to `projects/[project-slug]/actions/` and include checklists, time-boxes, and success criteria.
+
+---
+
+## Customising
+
+- **Company context**: Edit files in `company/` to match your organisation's vision, target market, and product principles.
+- **Personas**: Modify files in `personas/` to adjust expertise, tone, or concerns.
+- **Templates**: Edit files in `templates/` to change the structure of generated artifacts.
+- **Pipeline**: Edit `workflows/idea-to-poc.md` to add, remove, or reorder steps.
+
+---
+
+## Handing Off to Developers
+
+Point developers to `projects/[project-slug]/CLAUDE.md`. If they use Claude Code, opening that folder gives them full context to start building.
