@@ -93,3 +93,9 @@ If a debate reaches a **Blocked** verdict or personas are in direct conflict wit
 4. An explicit question for the user to answer before proceeding
 
 Never paper over a genuine conflict with a vague synthesis.
+
+---
+
+## Handoff to Action Packs
+
+Debates produce decisions. Some decisions require human action to resolve — demand validation, compliance confirmation, vendor sourcing. When a debate verdict is **Conditional** and the conditions require human work (not just bot revision), the bot should generate an **action pack** using `templates/action-pack.md` with the conditions pulled into the tracker section and specific tasks to resolve them. See `workflows/idea-to-poc.md` for trigger details.

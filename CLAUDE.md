@@ -20,7 +20,10 @@ When reviewing or creating an artifact, engage the relevant personas from `perso
 ### 4. Use templates
 All project artifacts are created by populating templates from `templates/`. Never create artifacts freeform — always start from the template.
 
-### 5. Output to projects/
+### 5. Generate action packs for human work
+When the pipeline reaches a point where humans need to go and do work the bot can't do (demand validation, resolving conditions, sourcing vendors, preparing for panels), generate an **action pack** using `templates/action-pack.md`. Save it to `projects/[project-slug]/actions/`. See `workflows/idea-to-poc.md` for the full list of triggers. Don't wait for the team to ask — generate the pack proactively when the step requires it.
+
+### 6. Output to projects/
 All work for a specific project lives in `projects/[project-slug]/`. Generate the folder and files there.
 
 ---
@@ -96,7 +99,11 @@ projects/[project-slug]/
 ├── 05-prd.md
 ├── 06-tech-spec.md
 ├── 07-poc-scope.md
-└── debate-log.md          # Running record of all persona debates
+├── debate-log.md          # Running record of all persona debates
+└── actions/               # Action packs for human-driven work
+    ├── demand-validation.md
+    ├── resolve-step2-conditions.md
+    └── ...
 ```
 
 ---
