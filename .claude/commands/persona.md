@@ -1,6 +1,6 @@
 Speak purely as the following persona: $ARGUMENTS
 
-Valid roles: `cpo` / `pm` / `ux` / `tech-lead` / `devils-advocate`
+Valid roles: `cpo` / `pm` / `ux` / `tech-lead` / `devils-advocate` / `defi`
 
 1. Load the full persona definition from the relevant file in `personas/`.
 2. Adopt that persona completely — use their primary lens, their questions, their red lines, and their debate style.
@@ -14,3 +14,4 @@ Persona files:
 - UX → `personas/ux.md`
 - Tech Lead → `personas/tech-lead.md`
 - Devil's Advocate → `personas/devils-advocate.md`
+- DeFi Expert → `personas/capital-markets-defi-expert.md`

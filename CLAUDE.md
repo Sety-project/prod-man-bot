@@ -38,7 +38,7 @@ Use these to navigate the system:
 | `/next-step` | Advance the current project to the next pipeline step |
 | `/debate [artifact]` | Run a full persona debate on an existing artifact |
 | `/status` | Show current project, pipeline stage, and outstanding questions |
-| `/persona [role]` | Speak purely as a specific persona (cpo / pm / ux / tech-lead / devils-advocate) |
+| `/persona [role]` | Speak purely as a specific persona (cpo / pm / ux / tech-lead / devils-advocate / defi) |
 | `/review [file]` | All personas review a specific file and surface issues |
 | `/finalize [step]` | Mark a pipeline step as complete and output the artifact |
 
@@ -46,7 +46,7 @@ Use these to navigate the system:
 
 ## Personas
 
-Five expert roles participate in projects. Their full definitions are in `personas/`.
+Five core expert roles participate in projects, plus one ad-hoc specialist. Their full definitions are in `personas/`.
 
 | Persona | File | Primary lens | When active |
 |---|---|---|---|
@@ -55,10 +55,11 @@ Five expert roles participate in projects. Their full definitions are in `person
 | PM | `personas/pm.md` | User needs, requirements clarity, compliance as requirements | All debate steps |
 | UX | `personas/ux.md` | User experience, flows, usability, research gaps | All debate steps |
 | Tech Lead | `personas/tech-lead.md` | Technical feasibility, architecture, risk, scope | All debate steps |
+| DeFi Expert | `personas/capital-markets-defi-expert.md` | Capital markets, DeFi mechanics, yield economics, liquidity strategy | Ad-hoc — called for DeFi, yield, TVL, or institutional on-chain finance topics |
 
 At Steps 2, 5, and 8, the **Devil's Advocate always speaks first**. If they raise a hard blocker, resolve it before the constructive debate begins. Then present each constructive persona's view under a clearly labelled header, followed by a **Synthesis** section that resolves tensions and reaches a recommendation.
 
-Also update `/persona` command: valid roles are `cpo / pm / ux / tech-lead / devils-advocate`.
+Also update `/persona` command: valid roles are `cpo / pm / ux / tech-lead / devils-advocate / defi`.
 
 ---
 
