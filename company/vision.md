@@ -63,6 +63,7 @@ Use this when assessing whether a new idea is feasible without expensive externa
 |---|---|
 | DeFi / Capital markets | Deep — existing products, trading infrastructure experience |
 | Blockchain / Smart contracts (EVM, Solidity) | Deep — core team capability |
+| Blockchain / Smart contracts (Tezos — SmartPy, Ligo, Michelson) | Deep — core team capability |
 | Layer 1 / EVM protocol development (Rust) | Deep — low-level protocol engineers in-house |
 | Full-stack web application (frontend + backend) | Deep |
 | Design / UX | In-house |
