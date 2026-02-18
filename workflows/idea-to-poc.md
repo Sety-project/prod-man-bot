@@ -48,7 +48,7 @@ Some pipeline steps require the team to go and do work that the bot cannot do �
 2. Expand into an initial brief using `templates/01-idea-brief.md`
 3. Do NOT debate yet — just capture and expand
 
-**Output**: `01-idea-brief.md` in the project folder
+**Output**: `01-idea-brief.md` in the project folder. Also create `index.md` — the project index with a 2–3 bullet summary of the idea/problem, pipeline status table, and links to all artifacts. Update `index.md` at the end of every subsequent step.
 
 **Gate**: Brief is complete and user confirms it captures the intent correctly.
 
