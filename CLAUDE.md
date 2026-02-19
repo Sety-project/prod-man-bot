@@ -70,6 +70,7 @@ Full details in `workflows/idea-to-poc.md`.
 ```
 Step 1   → Idea Brief          (idea intake + expansion)
 Step 2   → Problem Statement   (problem validation debate — DA goes first)
+Step 2.3 → Quick Business Case (bot-generated — competitive, margin, strategic fit filter)
 Step 2.5 → Demand Validation   (real-world signal — recommended; bot-assisted)
 Step 2.7 → Shark Tank Gate     (human panel review — CANNOT BE SKIPPED; 3-month clock starts here)
 Step 3   → User Stories        (user story mapping)
@@ -81,7 +82,7 @@ Step 8   → POC Scope           (minimal POC definition — DA mandatory)
 Step 9   → Dev Package         (CLAUDE.md + full artifact pack)
 ```
 
-> **Sequence**: validate idea (Steps 1–2.5) → human triage (Step 2.7) → build (Steps 3–8, 3-month clock from panel approval) → charge (revenue live at launch)
+> **Sequence**: validate idea (Steps 1–2) → business case filter (Step 2.3) → demand validation (Step 2.5) → human triage (Step 2.7) → build (Steps 3–8, 3-month clock from panel approval) → charge (revenue live at launch)
 
 ---
 
@@ -94,7 +95,8 @@ projects/[project-slug]/
 ├── CLAUDE.md              # Generated from templates/08-project-CLAUDE.md
 ├── 01-idea-brief.md
 ├── 02-problem-statement.md
-├── 02b-shark-tank-memo.md
+├── 02.3-quick-business-case.md
+├── 02.7-shark-tank-memo.md
 ├── 03-user-stories.md
 ├── 04-project-overview.md
 ├── 05-prd.md

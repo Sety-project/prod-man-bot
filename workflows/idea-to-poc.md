@@ -76,12 +76,54 @@ Some pipeline steps require the team to go and do work that the bot cannot do �
 
 ---
 
+## Step 2.3 — Quick Business Case (Bot-generated, no human effort)
+
+**Purpose**: Before spending team time on demand validation, answer the questions the bot can answer for free: is this a viable business for us? This step filters projects on commercial fundamentals — competitive position, margin viability, strategic fit — so that demand validation bandwidth is spent only on projects worth testing.
+
+**Critical distinction**:
+- Step 2 validated the **problem** — is this real pain worth solving?
+- Step 2.3 validates the **business** — can we build a viable, defensible product here?
+- Step 2.5 validates **demand** — will people pay someone to solve it?
+
+Teams regularly validate a real problem then discover the market is crowded, the margins don't work, or the company has no wedge. This step catches that before humans lift a finger.
+
+**Inputs**
+- `02-problem-statement.md`
+- `company/vision.md` (strategic bets, margin constraints, expertise table)
+- `company/target-market.md` (market entry mode, segment fit)
+- `company/product-principles.md`
+
+**Process**
+1. Bot generates the quick business case using `templates/02.3-quick-business-case.md`
+2. **Competitive landscape**: Name the top 3–5 competitors or alternatives. State their model, pricing, and weakness. Identify the company's specific wedge — why we win.
+3. **Revenue & margin sketch**: Propose a revenue model. Back-of-napkin unit economics at 100 and 1,000 customers. Validate against the 100%+ gross margin constraint.
+4. **Strategic fit scorecard**: Score the project across four dimensions (Demand Confidence, Strategic Leverage, Revenue Velocity, Competitive Window) on a 1–5 scale with named anchors. See `docs/scorecard.md` for the scoring methodology.
+5. **Tech Lead gut check**: T-shirt size (S/M/L) for 3-month MVP feasibility. Flag any skills outside the in-house expertise table.
+6. Bot classifies the project: **Strong** / **Weak** / **Conditional**
+
+**Output**: `02.3-quick-business-case.md` in the project folder
+
+**Gate** — three binary filters (pass/fail):
+- [ ] **Margin**: Revenue model structurally supports 100%+ gross margin
+- [ ] **Buildable**: Lean team can ship MVP in 3 months with in-house expertise
+- [ ] **Wedge**: Specific, defensible reason we win vs. top 2 competitors
+
+Classification:
+- **Strong** (all filters pass, no scorecard dimension below 2): Proceed to demand validation
+- **Conditional** (filters pass but business case depends on an assumption demand validation could resolve): Proceed with that specific question framed
+- **Weak** (any filter fails, or business case is structurally shaky): Kill or park. Do not proceed to demand validation.
+
+**Portfolio ranking**: When multiple projects pass this gate, rank by minimum scorecard dimension (ascending risk), then break ties by sum. See `docs/scorecard.md` for full methodology. This determines the **order** in which projects enter demand validation — strongest bets first.
+
+---
+
 ## Step 2.5 — Demand Validation (Recommended before full spec work)
 
 **Purpose**: Before committing to user stories, PRD, and technical spec, get real-world signal that people want this and will pay for it. This is not about building anything — it's the cheapest possible test of market demand.
 
 **Critical distinction**:
 - Step 2 validated the **problem** — is this a real pain worth solving?
+- Step 2.3 validated the **business** — is this viable and defensible for us?
 - Step 2.5 validates **demand** — will people pay someone to solve it?
 These are different. Teams regularly convince themselves a problem is real while failing to find anyone who'll part with money to fix it.
 
@@ -133,7 +175,7 @@ If none of these is achievable, **escalate before proceeding**. Inability to gen
 - `company/vision.md`, `company/target-market.md`, `company/product-principles.md`
 
 **Process**
-1. Bot generates the draft shark tank memo using `templates/02b-shark-tank-memo.md`, populated from prior step outputs
+1. Bot generates the draft shark tank memo using `templates/02.7-shark-tank-memo.md`, populated from prior step outputs
 2. Persona pre-review before human panel (each contributes to their section):
    - **Devil's Advocate** — populates and critiques Section 8 (Regulatory & Legal). Flags any unresolved compliance questions as explicit panel issues. Verdict: No blockers / Conditional / Blocked
    - **CPO** — populates and critiques Sections 4 (Market), 5 (GTM), 6 (Business Model), 12–13 (Strategic Fit, Adoption). Challenges pricing, margin, and defensibility claims
@@ -145,7 +187,7 @@ If none of these is achievable, **escalate before proceeding**. Inability to gen
 6. If **Go with conditions**: conditions become required inputs to Step 3. Bot tracks them explicitly.
 7. If **No-go**: project is closed. Bot records reasoning in the debate log for future reference.
 
-**Output**: `02b-shark-tank-memo.md` in the project folder, with panel verdict recorded
+**Output**: `02.7-shark-tank-memo.md` in the project folder, with panel verdict recorded
 
 **Gate**:
 - Panel verdict is **Go** or **Go with conditions**

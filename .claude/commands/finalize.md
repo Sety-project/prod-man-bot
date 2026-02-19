@@ -18,7 +18,8 @@ Step → Artifact mapping:
 - Step 1 → `01-idea-brief.md`
 - Step 2 → `02-problem-statement.md`
 - Step 2.5 → demand validation entry in `debate-log.md`
-- Step 2.7 → `02b-shark-tank-memo.md` (requires human panel verdict)
+- Step 2.3 → `02.3-quick-business-case.md`
+- Step 2.7 → `02.7-shark-tank-memo.md` (requires human panel verdict)
 - Step 3 → `03-user-stories.md`
 - Step 4 → feasibility notes in `debate-log.md`
 - Step 5 → `04-project-overview.md`

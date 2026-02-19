@@ -10,7 +10,8 @@ projects/
     ├── CLAUDE.md              ← Entry point for Claude Code implementation
     ├── 01-idea-brief.md
     ├── 02-problem-statement.md
-    ├── 02b-shark-tank-memo.md
+    ├── 02.3-quick-business-case.md
+    ├── 02.7-shark-tank-memo.md
     ├── 03-user-stories.md
     ├── 04-project-overview.md
     ├── 05-prd.md
