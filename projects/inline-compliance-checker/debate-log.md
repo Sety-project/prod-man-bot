@@ -268,3 +268,24 @@ All filters pass, no dimension below 2, competitive gap is real. Proceed to dema
 ### CPO Note
 This passes the business case filter cleanly. The competitive window score (4) is the strongest argument for acting now — MiCA full enforcement in July 2026 means crypto companies need compliance tooling this year, and nobody else is serving them. The weakest link is Demand Confidence (3) — purely internal validation. Step 2.5 must upgrade this to a 4 (direct signal from target users) or the project should be deprioritised against alternatives with stronger demand evidence.
 
+---
+
+### Step 2.3 Revision: Seat Count & Pricing Model (2026-02-19)
+
+**Issue**: The original unit economics assumed 10 comms/marketing seats per org. Research into actual company sizes found this is optimistic for the beachhead.
+
+**Research findings**:
+- Bitpanda (~900 employees): 35-person marketing team (~4% of headcount)
+- Bitvavo (~500 employees): est. 15–25 marketing/comms
+- Tezos Foundation (~64 employees): est. 3–5 comms team
+- Pattern: marketing/comms is ~4–6% of total headcount at crypto companies
+- At beachhead targets (50–150 employees), the realistic seat count is **4–8 people** (including compliance team, legal, and executives who write public content)
+
+**Impact**: At per-seat pricing of $25/user/month, a 4-seat beachhead org pays only $100/month. This is marginal — need 50+ orgs to reach meaningful revenue, not 10.
+
+**Resolution**: Revised business case to explore per-org tiered pricing ($199/month for up to 10 seats) alongside per-seat. Both models will be tested in demand validation conversations. Discussion guide updated with explicit questions on team size (Q7) and pricing model preference (Q8–9).
+
+**Artifacts updated**:
+- `02.3-quick-business-case.md`: Seat count analysis, pricing model comparison table, revised unit economics and revenue projections
+- `actions/demand-validation.md`: Discussion guide updated — added team size question (Q7), split WTP into open-ended (Q8) and model comparison (Q9), added team size and pricing model fields to results capture
+

@@ -64,17 +64,21 @@ We're building a productised version of Quimby — a browser extension that chec
 > 4. **Bypass behaviour**: "Does content ever go out without compliance review? What happens when it does?"
 > 5. **Current tools**: "What tools does your compliance team use today? Any automated checking, or is it all manual?"
 > 6. **Reaction to concept**: "Imagine a browser extension that checks text as you write — in Gmail, Google Docs, wherever — against your compliance rules. It highlights issues, explains why, and suggests fixes. The compliance team gets an audit trail of every check. What's your reaction?"
-> 7. **Willingness to pay**: "If this existed and worked well, what would it be worth to your team? Would $25/user/month be reasonable, or is that too high/too low?"
-> 8. **Objections**: "What would stop you from adopting something like this? What would need to be true for you to trust it?"
-> 9. **Jurisdiction pressure**: "Which jurisdictions' regulations affect your communications the most — EU/MiCA, UK/FCA, US/SEC, Dubai/VARA, or something else?"
-> 10. **Compliance trend**: "Has your compliance burden on marketing and comms increased or decreased over the past year? What's driving that?"
-> 11. **Multi-jurisdiction**: "Do you have separate review processes for content targeting different jurisdictions, or is it one process for everything?"
-> 12. **Data sensitivity**: "If a tool like this processed your text through a cloud API, what would your requirements be around data residency and retention? Would EU-hosted processing be a requirement for you?"
+> 7. **Team size**: "How many people on your team write content that goes through compliance review? Just marketing, or also IR, BD, legal, executives?" _(Critical — validates seat count assumption. Record the exact number and roles.)_
+> 8. **Willingness to pay (open)**: "If this existed and worked well, what would it be worth to your team? What would you expect to pay for something like this?" _(Let them anchor first — don't lead with a number.)_
+> 9. **Willingness to pay (test models)**: "We're considering two pricing approaches. Which feels right for your team? (a) Per user — $25/month per person who uses the extension, or (b) Per organisation — $199/month flat for up to 10 users, $399/month for up to 25." _(Record which model they prefer and why. If they counter with a different number, record that.)_
+> 10. **Objections**: "What would stop you from adopting something like this? What would need to be true for you to trust it?"
+> 11. **Jurisdiction pressure**: "Which jurisdictions' regulations affect your communications the most — EU/MiCA, UK/FCA, US/SEC, Dubai/VARA, or something else?"
+> 12. **Compliance trend**: "Has your compliance burden on marketing and comms increased or decreased over the past year? What's driving that?"
+> 13. **Multi-jurisdiction**: "Do you have separate review processes for content targeting different jurisdictions, or is it one process for everything?"
+> 14. **Data sensitivity**: "If a tool like this processed your text through a cloud API, what would your requirements be around data residency and retention? Would EU-hosted processing be a requirement for you?"
 
 **Results** (filled in by team):
 
 - Status: [ ] Not started / [ ] In progress / [ ] Done
 - Conversations completed: ___ / 5
+- **Team sizes reported**: ___ (record exact number + roles per conversation)
+- **Pricing model preference**: ___ per-seat vs ___ per-org (tally across conversations)
 - Key quotes / evidence: ___
 - Willingness to pay signal: ___
 - Objections raised: ___
