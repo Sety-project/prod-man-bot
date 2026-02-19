@@ -66,6 +66,10 @@ We're building a productised version of Quimby — a browser extension that chec
 > 6. **Reaction to concept**: "Imagine a browser extension that checks text as you write — in Gmail, Google Docs, wherever — against your compliance rules. It highlights issues, explains why, and suggests fixes. The compliance team gets an audit trail of every check. What's your reaction?"
 > 7. **Willingness to pay**: "If this existed and worked well, what would it be worth to your team? Would $25/user/month be reasonable, or is that too high/too low?"
 > 8. **Objections**: "What would stop you from adopting something like this? What would need to be true for you to trust it?"
+> 9. **Jurisdiction pressure**: "Which jurisdictions' regulations affect your communications the most — EU/MiCA, UK/FCA, US/SEC, Dubai/VARA, or something else?"
+> 10. **Compliance trend**: "Has your compliance burden on marketing and comms increased or decreased over the past year? What's driving that?"
+> 11. **Multi-jurisdiction**: "Do you have separate review processes for content targeting different jurisdictions, or is it one process for everything?"
+> 12. **Data sensitivity**: "If a tool like this processed your text through a cloud API, what would your requirements be around data residency and retention? Would EU-hosted processing be a requirement for you?"
 
 **Results** (filled in by team):
 
