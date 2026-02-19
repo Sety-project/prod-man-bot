@@ -236,3 +236,35 @@ Key decisions made:
 ### Artifacts updated
 - `02-problem-statement.md`: Target user, data handling, defensibility, risk severity, evidence table, research gaps all updated.
 
+---
+
+## Step 2.3 — Quick Business Case (2026-02-19)
+
+**Artifact**: `02.3-quick-business-case.md`
+
+### Binary Filters
+
+| Filter | Verdict |
+|---|---|
+| Margin (100%+ gross) | **Pass** — per-seat SaaS, ~90% gross margin, AI API costs are cents per check |
+| Buildable (3-month MVP) | **Pass** — T-shirt M, Quimby codebase accelerates, all skills in-house |
+| Wedge (defensible vs. top 2) | **Pass** — only inline browser extension with crypto-specific compliance rules; Norm AI is enterprise-only/no extension, Grammarly is not compliance-grade |
+
+### Strategic Fit Scorecard
+
+| Dimension | Score | Key factor |
+|---|---|---|
+| Demand Confidence | 3 | Internal validation (Quimby), no external WTP yet |
+| Strategic Leverage | 3 | Reinforcing — uses existing codebase + network, but not core DeFi |
+| Revenue Velocity | 4 | Day-one revenue, identified early customers via network |
+| Competitive Window | 4 | MiCA July 2026 deadline, FCA enforcement active, no crypto-specific competitor |
+
+**Min: 3 | Sum: 14**
+
+### Classification: **Strong**
+
+All filters pass, no dimension below 2, competitive gap is real. Proceed to demand validation — the specific question to validate is willingness to pay at $20–40/user/month among crypto compliance heads.
+
+### CPO Note
+This passes the business case filter cleanly. The competitive window score (4) is the strongest argument for acting now — MiCA full enforcement in July 2026 means crypto companies need compliance tooling this year, and nobody else is serving them. The weakest link is Demand Confidence (3) — purely internal validation. Step 2.5 must upgrade this to a 4 (direct signal from target users) or the project should be deprioritised against alternatives with stronger demand evidence.
+
