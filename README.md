@@ -63,6 +63,8 @@ These are the slash commands you'll use day-to-day. Type them directly into the 
 | `/review [file]` | All five personas review a file and surface issues. Returns prioritised concerns. |
 | `/finalize [step]` | Mark a pipeline step as complete. Verifies gate criteria are met before closing. Step 2.7 (Shark Tank) requires a human panel verdict. |
 | `/persona [role]` | Make the bot speak as a single persona for the rest of the conversation. Roles: `cpo`, `pm`, `ux`, `tech-lead`, `devils-advocate`, `defi`. |
+| `/briefing [project]` | Generate a 2-slide stakeholder briefing from current pipeline artifacts. |
+| `/revalidate [project]` | Assess the impact of changed company context or workflow on an existing project; replays from the earliest affected step. |
 
 ---
 
@@ -73,6 +75,7 @@ Every project moves through these steps in order. The bot enforces the sequence.
 ```
 Step 1    Idea Brief              Expand a one-liner into a structured brief
 Step 2    Problem Statement       Validate the problem is real and worth solving
+Step 2.3  Quick Business Case     Bot-generated filter: competitive landscape, margin, strategic fit
 Step 2.5  Demand Validation       Gather real-world signals (landing pages, design partners, etc.)
 Step 2.7  Shark Tank Gate         Human panel go/no-go decision — CANNOT be skipped
 Step 3    User Stories            Map who benefits and how, with acceptance criteria
@@ -115,12 +118,13 @@ prod-man-bot/
 
 1. **`/new-project [idea]`** — Bot creates the idea brief and runs an initial debate.
 2. **`/next-step`** — Bot generates the problem statement. Devil's Advocate goes first.
-3. **`/next-step`** — Bot produces a demand validation action pack for you to execute.
-4. Come back with your findings. **`/finalize 2.5`** when you have the evidence.
-5. **`/next-step`** — Bot generates the Shark Tank memo. Schedule your panel.
-6. After the panel votes, tell the bot the verdict. **`/finalize 2.7`** with the outcome.
-7. **`/next-step`** repeatedly through Steps 3-8, debating and refining at each stage.
-8. **`/finalize 9`** — The bot outputs the full dev package with a generated `CLAUDE.md` for handoff.
+3. **`/next-step`** — Bot generates the Quick Business Case (competitive, margin, strategic fit filter).
+4. **`/next-step`** — Bot produces a demand validation action pack for you to execute.
+5. Come back with your findings. **`/finalize 2.5`** when you have the evidence.
+6. **`/next-step`** — Bot generates the Shark Tank memo. Schedule your panel.
+7. After the panel votes, tell the bot the verdict. **`/finalize 2.7`** with the outcome.
+8. **`/next-step`** repeatedly through Steps 3-8, debating and refining at each stage.
+9. **`/finalize 9`** — The bot outputs the full dev package with a generated `CLAUDE.md` for handoff.
 
 ---
 
