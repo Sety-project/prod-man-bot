@@ -360,6 +360,31 @@ If none of these is achievable, **escalate before proceeding**. Inability to gen
 
 ---
 
+## Revalidation
+
+Projects don't exist in a vacuum. Company vision shifts, product principles get refined, target markets narrow or expand, and this workflow itself evolves. When inputs change after a project has started, use `/revalidate [project]` to assess impact and replay affected steps.
+
+**How it works**: The bot uses `git diff` to compare `company/`, `workflows/`, `templates/`, and `personas/` between the commit when the project was last touched and `HEAD`. It maps each change to the pipeline steps that consume that input, then produces an impact assessment with a recommended replay point.
+
+**Four change types**:
+
+| Change type | What it means | What the bot does |
+|---|---|---|
+| **Company context** (vision, principles, target market) | Strategic inputs have shifted — project assumptions may no longer hold | Impact assessment → replay from earliest affected step with full debates |
+| **Personas** (questions, red lines, debate style) | How debates are run has changed — existing debate conclusions may differ under updated lenses | Re-run debates at steps where the changed persona is active (see "When active" in Personas table) |
+| **Workflow** (pipeline process, debate protocol) | Process rules changed — existing steps may have been run under old rules | Flag which steps were run under old rules; recommend re-running if the change is material |
+| **Templates** (artifact structure) | Artifact format evolved — existing artifacts may be missing new sections | Identify missing sections → offer to backfill without re-running debates (template drift) |
+
+**What's never overwritten**:
+- **Demand validation results** (Step 2.5) — real-world data is preserved; flag if the changed context means the wrong question was tested
+- **Shark Tank verdict** (Step 2.7) — human decisions are preserved; recommend re-presenting to the panel if revalidation suggests the verdict may not hold
+
+**Revalidation is logged** in `debate-log.md` with trigger, replay scope, and key changes in output.
+
+See `.claude/commands/revalidate.md` for the full process.
+
+---
+
 ## Pipeline Status Tracking
 
 When `/status` is called, display:
