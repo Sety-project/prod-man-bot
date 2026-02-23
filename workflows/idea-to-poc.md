@@ -65,7 +65,7 @@ Some pipeline steps require the team to go and do work that the bot cannot do �
 
 **Process**
 1. Draft the problem statement using `templates/02-problem-statement.md`
-2. **Devil's Advocate goes first** — before the constructive debate begins, DA reviews the idea for category-level blockers: regulated space, platform risk, obvious legal exposure, operational impossibility. If DA raises a hard blocker, resolve it before proceeding to the full debate.
+2. **Devil's Advocate goes first** — before the constructive debate begins, DA reviews the idea for category-level blockers: regulated space, platform risk, obvious legal exposure, operational impossibility. DA might consult Compliance for external advice if required. If DA or Compliance raise a hard blocker, resolve it before proceeding to the full debate.
 3. Run the **full constructive debate** (CPO, PM, UX, optional: Tech Lead) per `workflows/debate-protocol.md`
 4. Revise based on debate synthesis
 5. Surface any open questions requiring user input

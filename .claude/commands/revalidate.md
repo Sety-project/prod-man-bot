@@ -33,7 +33,7 @@ If `$ARGUMENTS` names a project, use that. If blank, use the most recently activ
 5. For each changed file, identify which pipeline steps it affects:
    - `company/` and `templates/` → cross-reference `workflows/idea-to-poc.md` Inputs sections
    - `workflows/` → any step whose process or gate rules changed
-   - `personas/` → any step where that persona participates in debate. Cross-reference the "When active" column in `CLAUDE.md` Personas table (e.g. Devil's Advocate changes affect Steps 2, 5, 8; CPO/PM/UX/Tech Lead changes affect all debate steps; DeFi Expert changes affect steps where they were called in)
+   - `personas/` → any step where that persona participates in debate. Cross-reference the "When active" column in `CLAUDE.md` Personas table (e.g. Devil's Advocate changes affect Steps 2, 5, 8; CPO/PM/UX/Tech Lead changes affect all debate steps; DeFi Expert or Compliance changes affect steps where they were called in)
 
 6. Read each existing project artifact and assess against the diff:
 

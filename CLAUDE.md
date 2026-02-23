@@ -38,7 +38,7 @@ Use these to navigate the system:
 | `/next-step` | Advance the current project to the next pipeline step |
 | `/debate [artifact]` | Run a full persona debate on an existing artifact |
 | `/status` | Show current project, pipeline stage, and outstanding questions |
-| `/persona [role]` | Speak purely as a specific persona (cpo / pm / ux / tech-lead / devils-advocate / defi) |
+| `/persona [role]` | Speak purely as a specific persona (cpo / pm / ux / tech-lead / devils-advocate / defi / compliance) |
 | `/review [file]` | All personas review a specific file and surface issues |
 | `/finalize [step]` | Mark a pipeline step as complete and output the artifact |
 | `/briefing [project]` | Generate a 2-slide stakeholder briefing from current pipeline artifacts |
