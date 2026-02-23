@@ -49,7 +49,7 @@ Two action packs generated per post-gate rule (Step 2 Conditional verdict trigge
 
 **Mode**: Test run — process validation only. Demand validation (Step 2.5) not yet completed. Sections 5 (demand signals) and 7 (traction) contain placeholder data. This memo is NOT ready for panel review.
 
-**Artifact**: `02b-shark-tank-memo.md`
+**Artifact**: `02.7-shark-tank-memo.md`
 
 **Persona pre-review conducted**:
 
