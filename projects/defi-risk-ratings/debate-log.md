@@ -228,3 +228,100 @@ Current criteria don't capture Risk Manager churn. Added recommendation: *"Risk 
 **Purpose**: Before committing to user stories, PRD, and tech spec, get real-world signal that DeFi users want stake-backed risk ratings and that protocols would pay to integrate them.
 
 Action pack generated: `actions/demand-validation.md`
+
+---
+
+### Tech Lead Re-Review — Post-Tezos Expertise Update
+
+**Date**: 2026-02-18
+**Trigger**: Re-review of all project artifacts following addition of Tezos (SmartPy/Ligo/Michelson) as deep in-house capability in `company/vision.md`.
+
+#### Overall Assessment
+
+Original technical assessment holds. Blockchain is justified, testnet-only red line stands, L2 deployment and multisig oracle remain correct calls. 8–10 week estimate is still tight but feasible with current scope.
+
+#### New Items Raised
+
+**1. Chain selection must be an explicit decision (Severity: Medium — resolve by Step 7)**
+
+Tezos is now confirmed as deep in-house capability, which means the EVM L2 default needs to be a conscious choice, not an assumption. Assessment:
+
+- **EVM L2 recommended for POC.** The protocols we're rating are overwhelmingly EVM-based. Target users (Segment 2) hold assets on EVM chains. Building on Tezos while rating EVM protocols creates cross-chain UX friction that kills adoption.
+- **Tezos formal verification advantage is real** — Michelson is designed for it, and it's relevant for a staking/slashing contract. But it's a v2 mainnet-hardening consideration, not a POC priority.
+- **Tezos-native product (rating Tezos DeFi protocols) is a separate opportunity** — flag it, don't conflate it with this POC.
+
+**2. Token-readiness = interface abstraction only, not token infra (Severity: Medium — scope guard for Step 7)**
+
+DeFi Expert's conditions 5–8 correctly flag that architecture should not preclude a future token. Concrete guidance for the build:
+
+- **DO**: Use ERC-20 interface pattern for staking asset (not hardcoded). ~2 hours additional design.
+- **DO**: Separate reward distribution contract from staking/slashing logic.
+- **DO NOT**: Build governance migration, token contracts, or fee switches. These are v2. Multisig admin key is fine for POC.
+
+Risk: "architecture must not preclude a token" can become "build half a token system." That's scope creep. POC accepts a single ERC-20 (USDC on testnet) with a swappable interface. Full stop.
+
+**3. Slashing oracle contract needs an early spike (Severity: High — schedule risk)**
+
+Mechanism is well-defined (3-of-5 multisig, 7-day challenge, on-chain evidence, $100K threshold). But the smart contract implementation has unresolved design questions:
+
+- How does the challenge window work on-chain? Timelock on slash tx? Separate dispute contract?
+- Default behaviour if multisig is unresponsive during the 7-day window?
+- Exploit report submission format — on-chain calldata, IPFS hash, or off-chain with on-chain attestation?
+
+**Recommendation**: Schedule a 2–3 day spike of the slashing oracle contract in the first week of Step 3–4 work. If the oracle is harder than expected, we find out before it eats the timeline.
+
+**4. Indexer/subgraph dependency unspecified (Severity: Low — resolve at Step 7)**
+
+Original review noted "read queries via off-chain indexer; only writes on-chain" but no artifact specifies:
+
+- Which indexer (The Graph subgraph, Ponder, custom)?
+- What data needs indexing (rating submissions, stake amounts, slashing events, challenge states, aggregated scores)?
+- Latency requirements — if a protocol is exploited and the dashboard still shows "Safe" due to indexer lag, that's a credibility problem.
+
+Standard dependency. Needs a line in the Tech Spec.
+
+**5. Consider 1–2 Tezos protocol conversations in demand validation (Severity: Low — during Step 2.5)**
+
+Demand validation pack targets EVM protocols exclusively. Correct for the primary market. But Tezos DeFi protocols (Plenty, Youves, Kolibri, SpicySwap) have fewer risk tooling options — less competition, potentially easier first customers. Trade-off: smaller market, smaller revenue potential.
+
+Not recommending a chain change. But 1–2 Tezos protocol conversations during existing outreach is a low-cost signal test. If Tezos protocols are desperate for risk tooling and EVM protocols are lukewarm, that's important strategic data.
+
+#### Items Summary
+
+| # | Item | Severity | Resolve by |
+|---|---|---|---|
+| 1 | Chain selection — explicit decision (recommend EVM L2) | Medium | Step 7 |
+| 2 | Token-readiness — interface abstraction only | Medium | Step 7 (scope guard) |
+| 3 | Slashing oracle spike — schedule early | High | First week of build |
+| 4 | Indexer choice and data model | Low | Step 7 |
+| 5 | Tezos ecosystem demand signal | Low | Step 2.5 (now) |
+
+**None of these block Step 2.5.** Items 1–4 must be addressed by Step 7. Item 5 is a tactical suggestion for the demand validation team.
+
+---
+
+## Revalidation — 2026-02-23
+
+**Trigger**: Pipeline workflow updated since project last touched (2026-02-18). Key changes:
+- `workflows/idea-to-poc.md`: New Step 2.3 (Quick Business Case) added between Steps 2 and 2.5. Throwaway prototype technique added to Step 2.5. Shark Tank memo template renamed. Revalidation section added.
+- `templates/02.3-quick-business-case.md`: NEW template for the Quick Business Case step.
+- `templates/stakeholder-briefing.md`: NEW template for on-demand stakeholder briefings.
+- `templates/02.7-shark-tank-memo.md`: Renamed from `02b-shark-tank-memo.md` (content unchanged).
+- `company/vision.md`: Tezos (SmartPy/Ligo/Michelson) added as deep in-house capability (already assessed in Tech Lead re-review of 2026-02-18 — no additional impact).
+
+**Replayed from**: Step 2.3 (new step — artifact was missing entirely)
+
+**Impact assessment**:
+- Steps 1–2: Still valid — no re-evaluation needed
+- Step 2.3: Invalidated (missing) — generated during this revalidation
+- Step 2.5: Needs re-evaluation — assessed throwaway prototype eligibility → **not recommended**. Existing demand validation approach confirmed as correct. Action pack does not need updating.
+
+**Key outputs**:
+1. `02.3-quick-business-case.md` generated — formalises the business case analysis that was partially done during Step 2 gate resolution
+2. **Classification**: Conditional — all binary filters pass, scorecard sum 12 (min 2 on Revenue Velocity)
+3. **Prototype assessment**: Not recommended — value prop is structural (stake-backed accountability), not experiential. B2B outreach and user interviews are the correct validation techniques.
+4. **Demand validation conditions from Step 2.3**: Two questions must be resolved: (a) will 3+ protocol teams verbally commit to paid API integration? (b) will 5+ qualified analysts express willingness to stake $2K+? These align with the existing action pack's gate criteria — no change needed.
+5. **Scorecard**: Demand Confidence 3, Strategic Leverage 4, Revenue Velocity 2, Competitive Window 3. Revenue Velocity is the weakest axis (marketplace cold start).
+6. **Template drift**: `stakeholder-briefing.md` template is new but not needed until generated on demand — no backfill required. Shark Tank memo rename is filename-only — no content impact.
+
+**No changes to demand validation action pack required.** The project continues at Step 2.5 as before, with the Quick Business Case now formalised as a retroactive artifact.

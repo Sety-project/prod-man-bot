@@ -20,6 +20,7 @@
 |---|---|---|
 | 1 | [Idea Brief](01-idea-brief.md) | Complete |
 | 2 | [Problem Statement](02-problem-statement.md) | Complete |
+| 2.3 | [Quick Business Case](02.3-quick-business-case.md) | Complete (generated during revalidation 2026-02-23) |
 | 2.5 | Demand Validation | In progress — action pack issued |
 | 2.7 | Shark Tank Memo | Not started |
 | 3 | User Stories | Not started |
