@@ -12,7 +12,7 @@
 |---|---|---|
 | 1 | Idea Brief | Complete (Conditional) |
 | 2 | Problem Statement | Complete |
-| 2.3 | Quick Business Case | Complete |
+| 2.3 | Quick Business Case | Review |
 | 2.5 | Demand Validation | Action pack generated — awaiting team execution |
 | 2.7 | Shark Tank Gate | Not started |
 | 3 | User Stories | Not started |
