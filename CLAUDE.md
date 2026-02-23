@@ -41,6 +41,7 @@ Use these to navigate the system:
 | `/persona [role]` | Speak purely as a specific persona (cpo / pm / ux / tech-lead / devils-advocate / defi) |
 | `/review [file]` | All personas review a specific file and surface issues |
 | `/finalize [step]` | Mark a pipeline step as complete and output the artifact |
+| `/briefing [project]` | Generate a 2-slide stakeholder briefing from current pipeline artifacts |
 
 ---
 
@@ -103,6 +104,7 @@ projects/[project-slug]/
 ├── 06-tech-spec.md
 ├── 07-poc-scope.md
 ├── debate-log.md          # Running record of all persona debates
+├── stakeholder-briefing.md # 2-slide exec summary, regenerated on demand
 └── actions/               # Action packs for human-driven work
     ├── demand-validation.md
     ├── resolve-step2-conditions.md
