@@ -96,15 +96,18 @@ Teams regularly validate a real problem then discover the market is crowded, the
 **Process**
 1. Bot generates the quick business case using `templates/02.3-quick-business-case.md`
 2. **Competitive landscape**: Name the top 3–5 competitors or alternatives. State their model, pricing, and weakness. Identify the company's specific wedge — why we win.
-3. **Revenue & margin sketch**: Propose a revenue model. Back-of-napkin unit economics at 100 and 1,000 customers. Validate against the 100%+ gross margin constraint.
-4. **Strategic fit scorecard**: Score the project across four dimensions (Demand Confidence, Strategic Leverage, Revenue Velocity, Competitive Window) on a 1–5 scale with named anchors. See `docs/scorecard.md` for the scoring methodology.
-5. **Tech Lead gut check**: T-shirt size (S/M/L) for 3-month MVP feasibility. Flag any skills outside the in-house expertise table.
-6. **Prototype validation assessment** (Tech Lead): Evaluate whether this idea is a candidate for prototype-as-validation at Step 2.5. Recommend a throwaway prototype over traditional demand validation when ALL of the following are true:
+3. **Revenue & margin sketch**: Propose a revenue model. Back-of-napkin unit economics at 100 and 1,000 customers. Validate against the 100%+ gross margin constraint. Include a bottom-up TAM estimate (price × addressable segment size).
+4. **Why Now?**: Name the structural shift (technology, regulation, economics, behaviour) that makes this viable now. State what happens if we wait 12 months.
+5. **Strategic fit scorecard**: Score the project across four dimensions (Demand Confidence, Strategic Leverage, Revenue Velocity, Competitive Window) on a 1–5 scale with named anchors. See `docs/scorecard.md` for the scoring methodology.
+6. **Tech Lead gut check**: T-shirt size (S/M/L) for 3-month MVP feasibility. Flag any skills outside the in-house expertise table. Include a Buy/Build/Partner breakdown and minimum viable team.
+7. **Prototype validation assessment** (Tech Lead): Evaluate whether this idea is a candidate for prototype-as-validation at Step 2.5. Recommend a throwaway prototype over traditional demand validation when ALL of the following are true:
    - The core value prop is **experience-dependent** — users need to interact with it to understand the value (e.g. a visualisation, an interactive tool, a workflow automation)
    - A working prototype can be built in **≤1 week** with in-house skills and existing tools/APIs
    - The key validation question is **behavioural** ("will users actually do X?") rather than attitudinal ("do users want X?")
    If recommended, state: what to build, what to measure, and the 1-sentence validation question it answers. This feeds directly into Step 2.5's technique selection.
-7. Bot classifies the project: **Strong** / **Weak** / **Conditional**
+8. Bot classifies the project: **Strong** / **Weak** / **Conditional**
+
+**Source traceability**: All factual claims in the business case must include `[Source: ...]` tags. Missing data must be marked `[DATA GAP: what's needed]`. See template for full convention.
 
 **Output**: `02.3-quick-business-case.md` in the project folder
 
