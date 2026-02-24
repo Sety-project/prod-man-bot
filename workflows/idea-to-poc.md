@@ -45,8 +45,14 @@ Some pipeline steps require the team to go and do work that the bot cannot do �
 
 **Process**
 1. Restate the idea in one sentence
-2. Expand into an initial brief using `templates/01-idea-brief.md`
-3. Do NOT debate yet — just capture and expand
+2. **Product shape disambiguation** — before expanding the brief, separate the underlying problem from the product shape implied by the 1-liner:
+   - Restate the problem without a product type attached (who has the pain, what the pain is, what consequence it has)
+   - Name the product shape the 1-liner implies — explicitly, so it can be evaluated rather than inherited
+   - Enumerate 2–3 alternative shapes that could address the same problem; note in one sentence why each is deprioritised for this run
+   - If the 1-liner uses an analogy to an existing category ("like invoice factoring", "a Shopify for X"), identify where the analogy holds and where it misleads — a bad analogy propagates through regulatory, competitive, and technical framing downstream
+   - Populate the Product Shape Disambiguation section of `templates/01-idea-brief.md`
+3. Expand into a full initial brief using the remaining sections of `templates/01-idea-brief.md`
+4. Do NOT debate yet — just capture and expand
 
 **Output**: `01-idea-brief.md` in the project folder. Also create `index.md` — the project index with a 2–3 bullet summary of the idea/problem, pipeline status table, and links to all artifacts. Update `index.md` at the end of every subsequent step.
 
@@ -65,7 +71,7 @@ Some pipeline steps require the team to go and do work that the bot cannot do �
 
 **Process**
 1. Draft the problem statement using `templates/02-problem-statement.md`
-2. **Devil's Advocate goes first** — before the constructive debate begins, DA reviews the idea for category-level blockers: regulated space, platform risk, obvious legal exposure, operational impossibility. DA might consult Compliance for external advice if required. If DA or Compliance raise a hard blocker, resolve it before proceeding to the full debate.
+2. **Devil's Advocate goes first** — before the constructive debate begins, DA reviews the idea for category-level blockers: regulated space, platform risk, obvious legal exposure, operational impossibility. DA also checks the product shape: *"Is the shape chosen at Step 1 the right one for this problem, or did an analogy in the 1-liner foreclose better alternatives?"* DA might consult Compliance for external advice if required. If DA or Compliance raise a hard blocker, resolve it before proceeding to the full debate.
 3. Run the **full constructive debate** (CPO, PM, UX, optional: Tech Lead) per `workflows/debate-protocol.md`
 4. Revise based on debate synthesis
 5. Surface any open questions requiring user input

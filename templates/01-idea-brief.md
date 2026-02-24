@@ -31,6 +31,29 @@
 
 ---
 
+## Product Shape Disambiguation
+
+> Before expanding this idea, strip the product type from the 1-liner and enumerate the shapes that could address the underlying problem. This prevents asset class, user, or competitive analysis from being filtered through an implicit product shape that was never consciously chosen.
+>
+> If the 1-liner uses an analogy to an existing product category (e.g. "like Uber for X", "similar to invoice factoring", "a Shopify for Y"), name explicitly where the analogy holds and where it misleads. A misleading analogy shapes regulatory, technical, and competitive framing downstream.
+
+**The underlying problem** (no product type, no solution):
+> [What pain exists in the world? State it without referencing a product, technology, or mechanism. Subject + verb + consequence. e.g. "Wine merchants cannot access working capital against bonded inventory without slow, bank-dependent trade finance — leaving capital locked for months."]
+
+**Shapes that could address this problem**:
+
+| Shape | Description | Best suited if... | Deprioritised because... |
+|---|---|---|---|
+| [Shape A — the implied one] | [what this product type does] | [conditions under which this is the right choice] | — (chosen) |
+| [Shape B] | | | [brief reason] |
+| [Shape C] | | | [brief reason] |
+
+**Shape chosen for this pipeline run**: [Name + one-sentence rationale — why this shape, for this problem, for this company, now]
+
+**Analogy check**: [If the 1-liner used an analogy — where does it hold, where does it mislead? If no analogy was used, write "None."]
+
+---
+
 ## Initial Assumptions
 
 List the key assumptions embedded in this idea (do not validate them yet — that's Step 2):
