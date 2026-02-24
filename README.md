@@ -126,6 +126,15 @@ prod-man-bot/
 8. **`/next-step`** repeatedly through Steps 3-8, debating and refining at each stage.
 9. **`/finalize 9`** — The bot outputs the full dev package with a generated `CLAUDE.md` for handoff.
 
+NB: the Bot is flexible enough that you can ask ad-hoc questions or give instructions out of phase if you want, e.g.:
+
+
+```
+bot> Pipeline status: Step 1 complete. Ready for Step 2 — but the compliance resource and BD motion should be initiated before that debate begins, not after.
+
+human> pls get @personas/compliance.md and @personas/capital-markets-defi-expert.md to take a look
+```
+
 ---
 
 ## Action Packs
