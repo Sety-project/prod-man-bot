@@ -89,6 +89,7 @@ If we solve this problem, we expect:
   - AI accuracy is too low — false positives annoy writers into ignoring the tool, or false negatives create false confidence
   - Crypto/blockchain companies don't have enough content volume to justify the cost ($20–40/user/month × team size must be less than the cost of the compliance bottleneck)
   - The browser extension is technically unreliable across target platforms (Gmail, Outlook) and breaks frequently
+  - Platform-native AI (Copilot in Outlook M365, Gemini in Gmail) ships compliance rule checking as a native feature before we establish rule library depth and customer audit trail lock-in — removing the primary form factor advantage of the extension
 
 ---
 
@@ -120,11 +121,40 @@ Three angles beyond "we have Quimby":
 ### 5. Audit trail scope
 **Core to MVP.** The audit trail is the buyer's (compliance head's) primary value — "prove that content was checked." The writer gets inline checking; the buyer gets the audit record. Both must be present at launch.
 
+### 6. Embedded knowledge model (added in revalidation, 2026-02-25)
+
+The revalidation debate (DA AI displacement risk check) requires the team to articulate where value is embedded — beyond features. This is the answer.
+
+**The embedded knowledge is the crypto compliance rule library — but only if it is built and maintained as Version B, not Version A:**
+
+- **Version A (data entry — not a moat)**: Summaries of regulation text structured as rules. Any team with regulatory knowledge can produce this by reading MiCA, the FCA handbook, VARA guidance, and SEC marketing rules. Fast to build, fast to replicate.
+- **Version B (embedded knowledge — the actual commitment)**: Rules that encode enforcement-informed interpretation — what regulators have actually penalised, not just what the text says — plus jurisdictional edge cases, safe harbour language derived from case precedent, and continuous updates as regulatory guidance evolves post-enforcement. This takes genuine compliance expertise to build and becomes more accurate and complete over time as enforcement patterns emerge. It cannot be shortcut by reading the same regulation text, and it accumulates value as MiCA enforcement cycles reveal how regulators interpret ambiguous requirements in practice.
+
+**The rule maintenance model (Version B commitment):**
+- Regulatory monitoring: track published guidance, enforcement actions, and consultation papers from EBA, ESMA (MiCA), FCA, VARA, and SEC on an ongoing basis — at minimum monthly, with immediate response to enforcement events
+- Accuracy feedback loop: flagged false positives and false negatives from users are reviewed and used to refine rules; edge cases reported by customers are encoded and shared across the rule library
+- Expertise requirement: rule curation requires a compliance professional (in-house or retained) with working knowledge of crypto communications requirements — not just a developer reading regulation text
+
+**Why the MiCA July 2026 enforcement deadline matters**: The first enforcement cycle will surface real-world regulatory interpretation of MiCA communication rules that is not in the regulation text. Being the team actively tracking and encoding that enforcement knowledge, continuously, is the durable differentiator. A competitor who starts in August 2026 cannot shortcut two years of enforcement observation.
+
+**18-month risk**: If Microsoft Copilot or Google Gemini adds native compliance rule checking before we establish the rule library and audit trail lock-in, the browser extension form factor loses its advantage. The defence is rule depth and customer audit trail switching costs — both require building, not waiting. This is a time-sensitive window, not a durable position by default.
+
+### 7. Compliance launch constraints (added in revalidation, 2026-02-25)
+
+Compliance persona review confirms the product is not itself a regulated financial product. Four conditions must be met at launch — not deferred:
+
+1. **ToS disclaimer**: Terms of service must explicitly state that the tool assists the writer but does not constitute compliance sign-off; regulatory responsibility remains entirely with the customer organisation. This is non-negotiable for EU/UK regulated entity customers.
+2. **EU AI Act documentation**: Under Regulation (EU) 2024/1689, the product should be documented as a limited-risk AI system (writing assistance, human oversight required, not autonomous decision-making). System limitations and the requirement for human review must be visible in the product UI and terms — not buried in the EULA.
+3. **DPA at launch**: All EU and UK customers require a Data Processing Agreement under GDPR (Regulation (EU) 2016/679). Process-and-discard architecture (no text retention after check completion) is the required default.
+4. **EU-hosted processing**: Confirmed as a launch constraint for EU/UK customers (not a roadmap item). This was previously acknowledged — this entry confirms the constraint is hardened, not softened.
+
 ---
 
 ## Debate Record
 
 _Populated during Step 2 debate — see `debate-log.md`_
+
+**Original debate (2026-02-18):**
 
 | Persona | Verdict | Key concern |
 |---|---|---|
@@ -133,4 +163,14 @@ _Populated during Step 2 debate — see `debate-log.md`_
 | PM | Support | Accuracy baseline evaluation needed before/during demand validation |
 | UX | Support | Include user interviews in demand validation; prioritise explanation quality |
 
-**Gate**: [x] Debate complete [x] CPO supports [x] Proceed to Step 2.5 approved
+**Revalidation debate (2026-02-25) — DA AI displacement + Compliance backstop + CPO embedded knowledge:**
+
+| Persona | Verdict | Key concern |
+|---|---|---|
+| Devil's Advocate | Conditional | AI displacement risk — embedded knowledge argument must be made explicitly (rule maintenance model, Version B commitment); platform-native AI 18-month risk flagged; previous conditions (platform dependency, data residency, ToS, AI provider ToS) remain in force |
+| Compliance | Conditional support | Four launch constraints confirmed (ToS disclaimer, EU AI Act documentation, DPA, EU hosting) — non-negotiable before first paying customer |
+| CPO | Conditional support | Defensibility must be articulated as Version B rule maintenance / knowledge accumulation model; "we have the rules first" is a head start, not a position |
+| PM | Support | Fifth falsification condition added (platform-native AI displacement); demand validation should probe whether value is in form factor or rule library |
+| UX | Support | Accuracy quality as accumulated embedded knowledge — supports the Version B framing |
+
+**Gate**: [x] Debate complete [x] Conditions met (embedded knowledge model written up in Section 6; Compliance constraints written up in Section 7) [x] Proceed to Step 2.5 approved

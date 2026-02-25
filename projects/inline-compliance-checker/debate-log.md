@@ -4,6 +4,170 @@
 
 ---
 
+## Step 2.7 — Shark Tank Memo Generated
+
+**Date**: 2026-02-25
+**Status**: Memo generated and ready for human panel review. Bot halting — cannot proceed past Step 2.7 without panel go/no-go.
+
+**Pre-review flags for panel**:
+1. AI displacement risk — Version B rule library commitment requires named compliance consultant confirmed before build start
+2. Platform-native AI (Copilot/Gemini) is an 18-month risk, not hypothetical — panel should ask for a monitoring plan
+3. Year-1 ARR is small (~$30-384k); strategic case is about leverage + beachhead, not absolute revenue
+4. Compliance closes clean — vendor-side risk low-moderate; 4 launch constraints (ToS, AI Act, DPA, EU hosting) are standard software obligations
+
+**Awaiting**: Human panel review and go/no-go decision. Return verdict to advance to Step 3.
+
+---
+
+## Revalidation — 2026-02-25
+
+**Trigger**: Two commits since last project work (`c42c262`):
+- `personas/compliance.md` — new Compliance persona added (ad-hoc, regulatory backstop)
+- `personas/devils-advocate.md` — new "AI Displacement Risk" question block + new red line: no project proceeds past Step 2 without articulating where value is embedded
+- `personas/cpo.md` — embedded knowledge lens + new red line rejecting pure-feature defensibility arguments
+- `personas/tech-lead.md` — 18-month AI replication test added
+- `company/product-principles.md` — "Build above the line" principle (Principle 7): weekend project test, 18-month test, embedded knowledge criterion
+- `templates/01-idea-brief.md` — Product Shape Disambiguation section + 3 new Strategic Signals fields
+- `templates/02.3-quick-business-case.md` — AI displacement risk section
+- `workflows/idea-to-poc.md` — Step 1 shape disambiguation required; Step 2 DA checks shape + may consult Compliance
+
+**Replayed from**: Step 1 (template backfill, no debate), Step 2 (full debate re-run)
+
+**Key changes in output vs. previous version**:
+- Step 1: Product Shape Disambiguation section added; AI replication test / embedded knowledge signal / 18-month durability signals populated
+- Step 2: DA raises AI displacement risk as a conditional blocker; Compliance persona added — provides regulatory backstop with four launch constraints; CPO requires embedded knowledge argument to be made concretely before Step 2 is closed; falsification conditions in problem statement updated to include platform-native AI displacement scenario
+
+---
+
+## Debate: Problem Statement — Step 2 (Revalidation, 2026-02-25)
+
+**Date**: 2026-02-25
+**Reason for re-run**: DA persona updated with AI displacement risk questions and new red line; Compliance persona added as backstop; CPO persona updated with embedded knowledge lens; workflow updated to require DA product shape check at Step 2
+**Participating personas**: Devil's Advocate (first), Compliance, CPO, PM, UX
+
+---
+
+### Devil's Advocate
+
+**Product shape check**
+
+The browser extension choice is defensible — the logic (copy-paste kills adoption, inline is the right UX unlock, beachhead companies have no IT procurement gates) is sound. However, the "productise Quimby" framing did foreclose explicit consideration of one alternative worth naming: selling the intelligence layer (the rule-checking API) rather than the writer-facing UX. If the rule library is the real asset, the distribution model for that asset isn't necessarily a browser extension — it's an API sold to compliance platforms, email systems, or enterprise communication tools. That's a different business entirely. Not a blocker for this run, but the team should consciously not foreclose this as a pivot option if the extension GTM stalls.
+
+The native plugin risk (Outlook add-in vs. DOM injection extension) was correctly deprioritised for speed. It needs a near-term escalation trigger: if any beachhead prospect raises IT policy as a procurement block, the timeline for building an Outlook add-in or Gmail add-on moves from "v2" to "critical path."
+
+**AI Displacement Risk — running the four questions**
+
+1. **Dev agency replication test**: YES. A competent developer with agentic tooling can build an LLM-powered browser extension that checks text against plain-language rules in days. This is not a hard engineering problem — it is a standard application of a foundation model to a defined task. Grammarly's core functionality was replicable early on; what made it a business was distribution, accuracy, and trust accumulation over time. The technical moat here is not the code.
+
+2. **Value location**: The browser extension UI and the LLM checking logic are features. The candidate embedded knowledge is the crypto compliance rule library: MiCA communication requirements, FCA crypto promotion rules, SEC marketing guidance, VARA mandatory frameworks. These are the right candidate. But "rule library" covers a wide range of things. A shallow rule library (bullet-pointed summaries of regulations) is a data entry project — any team can read the same regulation texts. A deep rule library (encoding jurisdictional edge cases, safe harbour language, enforcement-informed red lines, and evolving guidance from regulators as they publish it) requires ongoing compliance expertise to maintain. The team has not yet stated which of these it is committing to.
+
+3. **Custom build economics**: A 200-person crypto company with a 5-person engineering team could commission a basic custom compliance checker — browser extension, LLM integration, rule management UI — for £15-40k one-time. At £199-399/month SaaS pricing, payback is 38-200 months. This is not an immediate objection for the beachhead (where the cost is zero via existing network), but it becomes a pricing power problem as the customer size and technical sophistication grows. The ongoing maintenance argument (rule updates as MiCA full enforcement hits, FCA guidance changes, etc.) is the correct response — but it must be made explicitly, not assumed.
+
+4. **18-month test**: This is the most acute risk. Microsoft Copilot in M365 (Outlook) and Google Gemini in Gmail both already provide writing assistance and style compliance. The product hop from "style guide compliance" to "regulatory rule compliance" is short — it requires custom rule configuration and some regulatory domain knowledge, both of which Microsoft and Google have the resources to acquire. If either platform ships "custom compliance rules" as a native feature in the next 12-18 months, the browser extension model loses its primary distribution and UX advantage. The rule library depth — if genuinely maintained — is the only durable defence.
+
+**Verdict**: **Conditional** — I am not raising a hard blocker. The problem is real, the wedge is real, and the beachhead timing is genuine (MiCA full enforcement July 2026 is a forcing function). But I require the team to answer one question before I consider Step 2 closed: *"What is the specific rule maintenance model that makes this library accumulate value over time, and why is it not a data entry project that a well-resourced competitor could replicate by reading the same regulations?"* The answer needs to name: (a) who is responsible for rule maintenance and on what cadence; (b) what feedback mechanism from usage improves accuracy over time; (c) what specifically about our rule encoding requires compliance expertise that can't be shortcut by a foundation model trained on regulation text. If the answer to (c) is "nothing," this is a head-start play, not an embedded knowledge play — and it must be priced and resourced accordingly.
+
+Previous conditions (platform dependency plan, data residency as launch constraint, liability disclaimer in ToS, AI provider ToS review) remain in force.
+
+---
+
+### Compliance
+
+**Regulatory backstop — this product, not its customers**
+
+This is a B2B SaaS tool sold to regulated entities, not itself a regulated financial product. The regulatory classification questions shift accordingly: the exposure is vendor liability, AI regulation, and data processing — not financial services authorisation.
+
+**1. Vendor-side authorisation risk**
+
+Under MiCA (Regulation (EU) 2023/1114 — https://eur-lex.europa.eu/eli/reg/2023/1114/oj) and FSMA 2000 (Financial Services and Markets Act 2000 — https://www.legislation.gov.uk/ukpga/2000/8/contents), providing software tools to regulated entities does not itself trigger financial services authorisation. We are a software vendor, not a compliance service provider, as long as the product's positioning and terms of service are clear: the tool assists the writer; it does not constitute compliance sign-off; the customer organisation retains full regulatory responsibility for its communications. This must be in the ToS from day one — not a legal clean-up task.
+
+**2. EU AI Act classification**
+
+The EU AI Act (Regulation (EU) 2024/1689 — https://eur-lex.europa.eu/eli/reg/2024/1689/oj, entered into force August 2024) classifies AI systems by risk level. An AI tool used by financial services firms to assist with communications compliance sits in a grey zone. It is not clearly high-risk (the definition under Annex III covers AI systems used in employment, critical infrastructure, and law enforcement — not writing assistance tools). However, if customers come to rely on it as a decision-making input for regulatory compliance, the risk classification may shift. The safe path: document the system's limitations explicitly (the tool flags for review, it does not approve; accuracy is not guaranteed; human oversight is required). This documentation should be part of the product UI and ToS, not just a legal disclaimer buried in the EULA.
+
+**3. Data processing obligations**
+
+Communications being checked will include personal data (customer names, transaction references, personal financial information in investor updates) and potentially market-sensitive information. Under GDPR (Regulation (EU) 2016/679 — https://eur-lex.europa.eu/eli/reg/2016/679/oj), the customer is the data controller; we are the data processor. A Data Processing Agreement (DPA) is a legal requirement for all EU and UK customers, not a nice-to-have. EU-hosted processing is a launch requirement for EU/UK-regulated entities (already noted in the problem statement — confirming this is correctly classified as a hard constraint, not a roadmap item). Process-and-discard architecture (no retention after check completion) is the right default; document it.
+
+**4. FCA and own marketing**
+
+The FCA's first crypto marketing enforcement action (Feb 2026) targeted offshore platforms marketing crypto assets to UK users. Our product is a compliance tool, not a crypto asset — but our marketing will reference crypto companies, MiCA, FCA rules, and regulatory compliance. If our own marketing copy includes performance claims about regulatory outcomes ("stay compliant," "never miss a violation"), that language could be read as financial promotion in certain contexts. Keep marketing claims factual and tool-focused, not outcome-focused.
+
+**Risk tier**: Low-Moderate for vendor-side exposure, contingent on the four conditions below being met at launch.
+
+**Launch constraints (non-negotiable before any paying customer):**
+1. ToS must explicitly disclaim compliance sign-off and state that regulatory responsibility remains with the customer
+2. EU AI Act classification documented in product design — system limitations visible in UI and terms
+3. DPA in place for all EU/UK customers; process-and-discard as default data handling
+4. EU-hosted processing infrastructure for EU customers (already acknowledged as a launch constraint)
+
+**Closing assessment**: **Legally Defensible in U.S. & EU** — with the four conditions above met at launch. Risk is low provided positioning is tool, not advisor.
+
+---
+
+### CPO
+
+The AI displacement risk raised by DA is the right strategic question and it exposes a gap in how the defensibility argument has been framed. The existing business case describes defensibility as "moderate" and a "speed-and-vertical-depth play, not a structural moat." That is an honest assessment — but under current product principles, it is not a sufficient answer. A race to market is a head start, not a position.
+
+**What is the embedded knowledge argument, specifically?**
+
+The crypto compliance rule library is the right candidate. But "rule library" needs to be unpacked. There are two versions of this asset:
+
+- **Version A — shallow**: Summaries of regulation text structured as rules. Fast to build. Any team with regulatory knowledge can produce this by reading MiCA, the FCA handbook, and VARA guidance. This is a data entry project and has no durable moat.
+
+- **Version B — deep**: Rules that encode enforcement-informed interpretation (what the regulator has actually penalised, not just what the text says), jurisdictional edge cases (what "risk warning" language satisfies FCA but not MiCA, and vice versa), safe harbour language derived from legal precedent, and ongoing updates as regulatory guidance evolves post-enforcement. This takes genuine compliance expertise to build and maintain — it is not shortcuttable by reading the regulation text, and it becomes more accurate and complete over time as enforcement patterns emerge.
+
+Version B is genuinely embedded knowledge. Version A is not. The team must commit to Version B — and that means naming a rule maintenance model at launch, not at scale: who monitors regulatory guidance updates, on what cadence, and what mechanism captures accuracy improvements from usage (flagged false positives/negatives, customer-reported edge cases).
+
+**Why the MiCA July 2026 deadline matters here**: The first enforcement cycle will surface real-world interpretation of MiCA communication rules — what the regulator accepts and what it penalises. Being the team that is tracking and encoding that enforcement knowledge, continuously, is a service layer that takes time to build and cannot be replicated by reading the same document. That is the embedded knowledge argument.
+
+**My condition**: I will support the project proceeding to Step 2.5 and beyond, but the embedded knowledge argument — specifically: "we are committing to Version B rule maintenance, here is the model" — must be stated explicitly in the problem statement before Step 2 is closed. This is not a Step 4 concern; it determines whether this is a product or a head start.
+
+**Verdict**: Conditional support — embedded knowledge argument must be made explicitly.
+
+---
+
+### PM
+
+No new concerns on the problem statement itself — it remains well-structured and specific. Two additions:
+
+**1. Add AI displacement as a falsification condition**
+
+The Hypothesis section lists four falsification conditions. A fifth should be added: *"The browser extension model is superseded by platform-native AI (Copilot in Outlook, Gemini in Gmail) adding compliance rule checking before we establish rule library depth and customer audit trail lock-in."* This is not pessimism — it is honest risk registration. Demand validation conversations should probe how much of the value the buyer attributes to the inline form factor vs. the rule library — if it's primarily form factor, displacement risk is high; if it's primarily the rule content and maintenance, we have a stronger position even if the delivery mechanism changes.
+
+**2. Demand validation scope**
+
+The existing action pack is solid. One addition worth making explicit in the next validation conversation: ask compliance heads *"If your email client added native compliance rule checking tomorrow, would you still pay for a separate tool?"* The answer reveals whether the rule library is genuinely the value or whether we're riding a platform gap that will close.
+
+**Verdict**: Support with the above additions.
+
+---
+
+### UX
+
+The product shape disambiguation correctly identifies the adversarial vs. assistive distinction — the gateway/blocking model is the wrong form factor for the same reason a speed camera is less effective than a speed advisory sign. Supporting the extension approach.
+
+On AI displacement: the UX layer (inline highlighting, explanations, one-click fixes) is replicable, but it is also the hardest part to get right at the quality level that drives daily habit. Grammarly's moat was never the grammar engine — it was the experience of the correction being helpful rather than annoying. The same quality bar applies here: a compliant checker that flags too many false positives will be turned off. That accuracy quality — achieved through iteration on real usage — is itself a form of embedded knowledge that accumulates.
+
+**Verdict**: Support.
+
+---
+
+### Synthesis
+
+The revalidation debate surfaces one substantive new concern (AI displacement risk / embedded knowledge) and confirms one clean regulatory bill of health (Compliance). The problem statement's core framing — problem, evidence, scope, hypothesis — remains sound and does not need to be rewritten. Two things need to be added and one condition must be resolved before Step 2 is formally closed.
+
+**What to add to the problem statement:**
+1. Fifth falsification condition: platform-native AI displacement scenario
+2. Compliance launch constraints as a named section in "Addressing Step 1 Conditions" (ToS disclaimer, AI Act classification, DPA, EU hosting — all confirmed as hard constraints, not roadmap items)
+
+**What must be resolved before Step 2 is closed:**
+The embedded knowledge question. The team must state the rule maintenance model (Version B, not Version A) before the project proceeds. This does not require a full spec — it requires a paragraph stating: who maintains the rules, on what cadence, and what mechanism captures ongoing accuracy improvements. This belongs in the problem statement, not deferred to the tech spec.
+
+**Updated gate**: Debate complete. Proceed to Step 2.5 **conditional on**: embedded knowledge argument added to problem statement (rule maintenance model stated). Compliance conditions acknowledged as launch constraints. These were not present in the previous Step 2 closure — they must be present before Step 2.7.
+
+---
+
 ## Debate: Idea Brief — Step 1
 
 **Date**: 2026-02-18

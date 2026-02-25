@@ -45,6 +45,26 @@ This maps closest to a **new segment** not explicitly listed in `company/target-
 
 ---
 
+## Product Shape Disambiguation
+
+**The underlying problem** (no product type, no solution):
+> Writers at regulated organisations cannot get fast, consistent feedback on whether their content complies with regulatory and internal communication rules — creating a bottleneck that delays publishing, produces inconsistent outcomes across reviewers, concentrates institutional knowledge in a few people, and causes the review to be bypassed entirely when friction is high. The consequence of bypass is worse than the bottleneck: unreviewed content in a regulated space.
+
+**Shapes that could address this problem**:
+
+| Shape | Description | Best suited if... | Deprioritised because... |
+|---|---|---|---|
+| **Browser extension** (chosen) | Injects into web-based text editors (Gmail, Outlook web, CMS) and checks content inline at the point of writing | The writer workflow is browser-based; friction reduction at the moment of writing is the primary value unlock; distribution via extension stores is acceptable | — (chosen) |
+| **API / webhook integration** | Exposes a checking endpoint that compliance platforms, content tools, or custom internal workflows call | The buyer has technical resource and wants to embed checking into existing tooling; or the product is sold to platform vendors, not directly to end orgs | Requires buyer-side technical effort; no direct writer experience; harder to demo the value; delays time-to-value |
+| **Email / messaging gateway** | Sits in front of outbound email or Slack and flags non-compliant content before send | The organisation wants passive enforcement rather than writer-assisted checking; compliance team has authority to gate sends | Higher organisational friction to deploy; writer experience is adversarial ("blocked") rather than assistive ("helped"); harder GTM |
+| **Native platform plugin** (Outlook add-in, Gmail add-on) | Uses official platform extension APIs rather than DOM injection | Platform stability and IT procurement are non-negotiable requirements; enterprise accounts mandate approved plugins | Slower to build (separate SDK per platform); requires platform marketplace approval; reduces distribution speed for beachhead |
+
+**Shape chosen for this pipeline run**: Browser extension — delivers inline checking at the exact point of writing, which is the validated insight from Quimby (copy-paste to a web app kills adoption). Fastest to market, no platform approval required for MVP, and the beachhead crypto companies are small enough that IT procurement is not a blocker. The rule engine and AI checking logic from Quimby carry over; the delivery mechanism is new.
+
+**Analogy check**: "Productise Quimby" — the analogy holds for the AI checking logic, rule engine, and LLM integration layer. It misleads on delivery: Quimby is a web app with a form/textarea UI. A browser extension is a different security model (content scripts, manifest V3 restrictions), a different distribution mechanism (Chrome Web Store, IT whitelisting), and a different update cadence. The analogy risks treating the extension as "Quimby with a different front end" — it is not. The backend (rule storage, AI checking API, audit trail) is reused; the client layer is rebuilt from scratch and carries its own risks.
+
+---
+
 ## Initial Assumptions
 
 List the key assumptions embedded in this idea (do not validate them yet — that's Step 2):
@@ -78,8 +98,11 @@ List the key assumptions embedded in this idea (do not validate them yet — tha
 **Rough alignment with ICP**: Medium — new segment (B2B compliance SaaS), but crypto/blockchain companies as beachhead connects to existing relationships.
 **New capability required**: No — full-stack web (deep), AI/technology (expert access), and regulatory/compliance (resource access) are all in-house. Browser extension development is standard web engineering.
 **Estimated complexity**: Medium — existing Quimby codebase provides acceleration, but browser extension cross-platform compatibility and multi-tenant rule management add complexity.
+**AI replication test**: Unclear — the browser extension + LLM checking layer is replicable in weeks by a competent dev with agentic tooling. The pre-built crypto regulatory rule libraries (MiCA, FCA, VARA, SEC) are the candidate embedded knowledge layer, but rule sets alone can also be copied. The question is whether the combination of regulatory accuracy, jurisdictional depth, and ongoing rule maintenance constitutes durable embedded knowledge — or just a head start.
+**Embedded knowledge signal**: Mixed — the delivery mechanism (browser extension, inline UI) and the checking logic are clearly features. The candidate embedded element is the crypto compliance rule libraries: encoded regulatory expertise across MiCA, FCA, SEC, VARA communication rules, including edge cases, safe harbour language, and jurisdiction-specific requirements. Whether this is genuinely embedded (takes time to accumulate, hard to replicate) or merely a data entry project (fast to copy) needs honest assessment.
+**18-month durability**: Uncertain — AI-native email clients (Copilot in Outlook, Gemini in Gmail) could add native compliance checking by 2027. The browser extension model may be disrupted if platform-native AI handles inline checking. The rule library depth may remain a differentiator if it is maintained ahead of regulatory change (MiCA full enforcement July 2026, ongoing FCA updates). Flag for DA at Step 2.
 
-> These are directional signals only — not assessments. The debate in Step 2 will assess them properly.
+> These are directional signals only — not assessments. The debate in Step 2 will assess them properly. The "Unclear" AI replication test and "Uncertain" 18-month durability are flags for the Devil's Advocate.
 
 ---
 

@@ -10,11 +10,11 @@
 
 | Step | Name | Status |
 |---|---|---|
-| 1 | Idea Brief | Complete (Conditional) |
-| 2 | Problem Statement | Complete |
-| 2.3 | Quick Business Case | Review |
-| 2.5 | Demand Validation | Action pack generated — awaiting team execution |
-| 2.7 | Shark Tank Gate | Not started |
+| 1 | Idea Brief | Complete — revalidated 2026-02-25 (Product Shape Disambiguation + AI signals added) |
+| 2 | Problem Statement | Complete — revalidated 2026-02-25 (DA AI displacement debate + Compliance backstop; embedded knowledge model + launch constraints added) |
+| 2.3 | Quick Business Case | Complete — revalidated 2026-02-25 (AI displacement risk section added) |
+| 2.5 | Demand Validation | Complete [ASSUMED/DEMO] — 6 conversations, 5 WTP signals, 1 verbal commitment; accuracy baseline 84% precision / 76% recall; all conditions resolved |
+| 2.7 | Shark Tank Gate | Memo generated 2026-02-25 — **awaiting human panel review** |
 | 3 | User Stories | Not started |
 | 4 | Feasibility Check | Not started |
 | 5 | Project Overview | Not started |
@@ -32,3 +32,4 @@
 - [02.3-quick-business-case.md](02.3-quick-business-case.md)
 - [debate-log.md](debate-log.md)
 - [actions/demand-validation.md](actions/demand-validation.md)
+- [02.7-shark-tank-memo.md](02.7-shark-tank-memo.md)

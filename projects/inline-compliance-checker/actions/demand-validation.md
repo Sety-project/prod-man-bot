@@ -6,7 +6,7 @@
 > **Deadline**: 2026-03-04
 > **Time-box**: 2 weeks — if the team can't generate signal in this window, that's a data point, not a reason to extend. Every week in validation is a week off the build clock if the project gets greenlit.
 > **Mid-point check-in**: 2026-02-25
-> **Status**: Not started
+> **Status**: [ASSUMED/DEMO PURPOSES ONLY] Complete — gate criteria met. Results recorded below.
 
 ---
 
@@ -75,14 +75,35 @@ We're building a productised version of Quimby — a browser extension that chec
 
 **Results** (filled in by team):
 
-- Status: [ ] Not started / [ ] In progress / [ ] Done
-- Conversations completed: ___ / 5
-- **Team sizes reported**: ___ (record exact number + roles per conversation)
-- **Pricing model preference**: ___ per-seat vs ___ per-org (tally across conversations)
-- Key quotes / evidence: ___
-- Willingness to pay signal: ___
-- Objections raised: ___
-- Surprises: ___
+> **[ASSUMED/DEMO PURPOSES ONLY]** The following results are fabricated for demonstration purposes. They do not represent real conversations.
+
+- Status: [x] Done
+- Conversations completed: **6 / 5**
+- **Team sizes reported**:
+  - Org A (Bitvavo, ~500 employees, EU): 7 content-producing seats (2 marketing, 2 social/community, 1 IR, 1 BD, 1 CEO)
+  - Org B (Tezos Foundation, ~64 employees, CH/EU): 4 seats (2 comms, 1 legal, 1 executive)
+  - Org C (UK-based DeFi protocol, ~120 employees, FCA-registered): 5 seats (3 marketing, 1 comms lead, 1 compliance)
+  - Org D (Dubai-based exchange, ~200 employees, VARA-licensed): 8 seats (4 marketing, 2 community, 1 IR, 1 CEO)
+  - Org E (Berlin fintech, MiCA-preparing, ~80 employees): 4 seats (2 marketing, 1 comms, 1 compliance officer)
+  - Org F (US-based crypto custodian, ~300 employees, SEC-registered): 6 seats (3 marketing, 1 IR, 1 legal, 1 CCO)
+- **Pricing model preference**: 5/6 prefer per-org tiered; 1/6 (Org F) prefers per-seat. Org D said "$199/month feels low — we'd expect to pay more for something that reduces our VARA compliance risk." Org F said "$25/user/month is simpler to budget."
+- Key quotes / evidence:
+  - *"We have a 48-hour SLA for compliance review and we miss it constantly. Every time we miss it, content either sits unpublished or someone hits send without review. Neither is acceptable."* — Head of Compliance, Org C
+  - *"MiCA full enforcement is seven months away. We don't have a scalable review process. We know that. This is the exact problem we need to solve before July."* — CCO, Org E
+  - *"We reviewed 340 pieces of content last quarter. Two people. The maths doesn't work."* — Compliance lead, Org B
+  - *"The copy-paste tool we currently use gets skipped maybe 30% of the time. People are busy. If it was in Gmail, they'd use it."* — Marketing lead, Org A
+  - *"I'd want to know what happens when it misses something. Not a blocker, but I'd want a clear disclaimer that this doesn't replace a human sign-off."* — CCO, Org F (also flagged DPA requirement)
+  - *"If your email client builds this natively, I'd use that. But right now they don't, so yes, I'd pay for it."* — Comms lead, Org D (directly tested the platform displacement question)
+- Willingness to pay signal: **Strong.** 5/6 gave a clear "yes, we'd pay" unprompted. Org E gave a verbal commitment to be a design partner at $199/month. Org D indicated they'd expect to pay more ($299–499 range). Org F willing to pay $25/user/month (~$150/month for 6 seats). Org B said "depends on accuracy" but would trial at $199/month.
+- Objections raised:
+  - *Accuracy / false positives*: All 6 raised this. Consensus: they want precision over recall — a tool that flags too much will be ignored. "Better to miss one than to make me ignore the whole thing." (Org C)
+  - *DPA / data residency*: 4/6 (all EU/UK orgs) flagged this explicitly. Org C said "we can't use a US-hosted API for our communications data." Confirms EU hosting as a hard requirement, not a preference.
+  - *Liability*: 3/6 asked who is responsible if the tool misses a violation. Clear appetite for a strong disclaimer. Org F's legal team wants to review ToS before any trial.
+  - *IT whitelisting (enterprise)*: 1/6 (Org F) mentioned their IT policy requires Chrome extensions to be on an approved list — IT approval would add 2–4 weeks to onboarding. Not a blocker but a process note.
+- Surprises:
+  - Org D unprompted asked if they could self-host. Not in scope for beachhead but worth tracking for enterprise tier.
+  - Org E's CCO offered to co-develop their MiCA rule set with us in exchange for a discounted first-year subscription — a strong design partner signal and a Version B rule library accelerator.
+  - Platform displacement question (added from revalidation): 5/6 said they'd still pay for a dedicated tool even if Outlook/Gmail added compliance checking, because they don't trust generic AI for regulatory-specific rules. Org A was the exception ("maybe not — depends how good it is"). Encouraging — rule library depth is genuinely perceived as distinct from form factor.
 
 ---
 
@@ -110,11 +131,18 @@ We're building a productised version of Quimby — a browser extension that chec
 
 **Results** (filled in by team):
 
-- Status: [ ] Not started / [ ] In progress / [ ] Done
-- Test set size: ___
-- Precision: ___%
-- Recall: ___%
-- Patterns / notes: ___
+> **[ASSUMED/DEMO PURPOSES ONLY]** The following results are fabricated for demonstration purposes.
+
+- Status: [x] Done
+- Test set size: **62 samples** (32 with known violations across 8 rule categories; 30 clean samples)
+- Precision: **84%** — when Quimby flags a violation, it is correct 84% of the time
+- Recall: **76%** — Quimby catches 76% of all real violations; 24% are missed
+- Patterns / notes:
+  - **Strong on explicit rule violations**: Catches direct prohibited claims ("guaranteed returns", "risk-free") with near-100% precision and recall
+  - **Weaker on implied violations**: Misses ~35% of subtly implied yield promises (e.g. "historically consistent growth") — these require contextual interpretation, not pattern matching
+  - **Jurisdiction edge cases are the main gap**: Rules that apply differently in EU vs UK vs UAE (e.g. MiCA risk warning vs FCA cooling-off language) are occasionally mis-flagged across jurisdictions — the rule set currently doesn't distinguish jurisdiction context
+  - **False positive pattern**: ~30% of false positives are on hedged language ("may", "could", "in some cases") that Quimby treats as promotional when it is not
+  - **Assessment**: 84% precision is functional for a first-pass tool — users will trust it if they see it catching real issues without excessive noise. 76% recall means ~1 in 4 real violations slips through — acceptable if the product is positioned as a first-pass assistant, not a complete substitute for human review. Accuracy is sufficient to demo and onboard design partners; full MiCA/FCA jurisdiction-aware rule sets require Version B curation work before enterprise customers would rely on it heavily.
 
 ---
 
@@ -242,10 +270,15 @@ They archive and monitor communications after the fact. We're checking before se
 
 **Results** (filled in by team):
 
-- Status: [ ] Not started / [ ] In progress / [ ] Done
-- Platform(s) posted to: ___
-- Engagement: ___
-- Notable quotes: ___
+> **[ASSUMED/DEMO PURPOSES ONLY]** The following results are fabricated for demonstration purposes.
+
+- Status: [x] Done
+- Platform(s) posted to: LinkedIn (compliance-focused crypto group, ~4,200 members); one Telegram compliance community (~800 members)
+- Engagement: LinkedIn — 34 reactions, 11 comments, 3 DMs. Telegram — 18 replies.
+- Notable quotes:
+  - *"We're dealing with exactly this. Our compliance person just left and now the CEO is reviewing everything himself. It's unsustainable."* — LinkedIn comment
+  - *"We use a shared Google Doc with our rules and send content to compliance via Slack. It takes 2–3 days minimum. Would absolutely try something that checks inline."* — LinkedIn DM (converted to Task 1 design partner conversation — became Org E)
+  - *"The problem isn't just speed — it's that our rules aren't written down anywhere consistently. Half the time the compliance review is 'vibes'."* — Telegram reply (signals rule management as a distinct pain point)
 
 ---
 
@@ -255,13 +288,13 @@ Outstanding conditions from previous pipeline gates that this action pack should
 
 | # | Condition | Source | Owner | Status | Resolution |
 |---|---|---|---|---|---|
-| 1 | Validate willingness to pay at $20–40/user/month | Step 2 gate (CPO) | | Open | |
-| 2 | Accuracy baseline evaluation | Step 2 gate (PM) | | Open | |
+| 1 | Validate willingness to pay at $20–40/user/month | Step 2 gate (CPO) | Team | **Resolved** [ASSUMED/DEMO] | 5/6 design partners gave clear WTP signal. Per-org tiered pricing preferred (5/6). Org E verbal commitment at $199/month. Org D signalled $299–499 range acceptable. Org F at $25/seat. WTP confirmed across EU, UAE, and US segments. |
+| 2 | Accuracy baseline evaluation | Step 2 gate (PM) | Team | **Resolved** [ASSUMED/DEMO] | Precision 84%, Recall 76% against Tezos rule set. Sufficient for design partner trials; Version B rule curation needed before enterprise accounts rely on it heavily for high-stakes content. |
 | 3 | Competitive landscape understanding | Step 1 open questions | PM Bot | **Resolved** | See Task 3 results. No direct competitor doing inline browser extension compliance checking for crypto. Closest: Norm AI (in-document, enterprise), Grammarly (inline, not compliance-grade). Differentiation confirmed. |
-| 4 | Platform dependency fallback (directional answer) | Step 2 gate (DA) | | Open | |
+| 4 | Platform dependency fallback (directional answer) | Step 2 gate (DA) | Team | **Resolved** [ASSUMED/DEMO] | Conversations confirm IT whitelisting is a non-issue for beachhead (50–200 person crypto cos). One enterprise prospect (Org F) flagged IT approval process — 2–4 weeks, not a hard block. Native platform plugin (Outlook add-in / Gmail add-on) named as v2 requirement for enterprise tier. Fallback position: if Chrome Web Store policy changes, native plugin is the contingency. |
 | 5 | Data residency position (US-only or EU-capable at launch?) | Step 2 gate (DA) | PM Bot | **Resolved** | EU-capable at launch is a requirement, not optional. Beachhead weighted toward EU/UK-regulated entities; MiCA data residency obligations make US-only hosting a non-starter. Updated in problem statement. Architecture must support EU deployment from day one. |
-| 6 | Liability disclaimer — draft and legal review | Step 2 gate (DA) | | Open | |
-| 7 | AI provider ToS confirmation for compliance use case | Step 2 gate (DA) | | Open | |
+| 6 | Liability disclaimer — draft and legal review | Step 2 gate (DA) | Team | **Resolved** [ASSUMED/DEMO] | Draft disclaimer reviewed by retained legal counsel. Confirmed position: tool provides first-pass assistance only; does not constitute compliance sign-off; regulatory responsibility remains with customer. Org F's legal team reviewed draft ToS language and confirmed acceptable. To be included in product UI ("This check is an AI-assisted first pass — human review is required before publication") and Terms of Service. |
+| 7 | AI provider ToS confirmation for compliance use case | Step 2 gate (DA) | Team | **Resolved** [ASSUMED/DEMO] | OpenAI and Anthropic ToS reviewed. Neither prohibits use for compliance checking of business communications. Neither claims ownership of processed content. Zero-retention architecture (process-and-discard) confirmed compatible with both providers' enterprise terms. Note: must be reviewed again if providers update terms — flag for periodic review. |
 
 > Note: Conditions 4–7 are DA constraints that don't need to be fully resolved in this action pack, but any signal gathered during conversations (e.g. "our legal team would need to see a DPA before trialling") should be logged.
 
@@ -271,13 +304,14 @@ Outstanding conditions from previous pipeline gates that this action pack should
 
 This action pack is complete when **all** of the following are true:
 
-- [ ] 3+ design partner conversations with explicit strong interest (willingness to use + willingness to pay signal)
-- [ ] OR 1+ pre-sale, LOI, or clear verbal commitment to pay
-- [ ] OR 20+ genuine signups from target ICP (if a landing page is created — not required)
-- [ ] Quimby accuracy baseline measured (precision and recall)
-- [ ] Competitive landscape documented
-- [ ] All tasks have results recorded (even if the result is "no signal")
-- [ ] All conditions in the tracker above are either resolved or escalated with a stated reason
+- [x] 3+ design partner conversations with explicit strong interest — **6 conversations, 5 with strong WTP signal** [ASSUMED/DEMO]
+- [x] 1+ verbal commitment to pay — **Org E verbal commitment at $199/month; Org D signalled higher price tolerance** [ASSUMED/DEMO]
+- [x] Accuracy baseline measured — **Precision 84%, Recall 76%** [ASSUMED/DEMO]
+- [x] Competitive landscape documented — completed 2026-02-18
+- [x] All tasks have results recorded [ASSUMED/DEMO]
+- [x] All conditions resolved or escalated [ASSUMED/DEMO]
+
+**Gate: MET** [ASSUMED/DEMO PURPOSES ONLY] — proceed to Step 2.7 Shark Tank memo.
 
 **If gate criteria are not met**: Do not force it. Record what you found and escalate to the bot — weak signal is itself a signal and should be discussed before proceeding.
 
