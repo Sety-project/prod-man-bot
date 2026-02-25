@@ -80,8 +80,11 @@ List the key assumptions embedded in this idea (do not validate them yet — tha
 **Rough alignment with ICP**: High / Medium / Low / Unknown
 **New capability required**: Yes / No / Unknown
 **Estimated complexity**: High / Medium / Low / Unknown
+**AI replication test**: Could a competent dev with agentic tooling demo a credible version of this on a weekend and post it to Twitter? Yes / No / Unclear
+**Embedded knowledge signal**: Does the value live in accumulated knowledge, data, or expertise — or purely in features? Knowledge / Features / Mixed / Unclear
+**18-month durability**: Will this still be above the AI replication line in 18 months, assuming continued model capability improvements? Likely / Uncertain / Unlikely / Unknown
 
-> These are directional signals only — not assessments. The debate in Step 2 will assess them properly.
+> These are directional signals only — not assessments. The debate in Step 2 will assess them properly. Any "Yes" on AI replication test, "Features" on embedded knowledge, or "Unlikely" on 18-month durability is a flag for the Devil's Advocate at Step 2.
 
 ---
 

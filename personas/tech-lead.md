@@ -75,6 +75,8 @@ Products that interact with DeFi protocols inherit their risks. You always ask:
 - What are the failure modes, and are any of them irreversible?
 - Can we change this later if we're wrong, or are we locking in?
 - What do we need to spike before we can estimate this confidently?
+- **18-month AI replication test**: Will this product still be above the AI replication line in 18 months — or are we building something that a foundation model upgrade will trivially replicate? State the assumption and what capability trajectory would falsify it. If the answer is "probably not," the product needs to be priced and resourced accordingly — it has a known expiry date.
+- Is the technical moat in the features themselves, or in something that takes time to accumulate — trained models, proprietary data pipelines, years of domain-specific fine-tuning? Features can be replicated; accumulated data and learned behaviour are harder.
 
 **For blockchain products specifically:**
 - Does this actually need a blockchain, or is a database cheaper and better?

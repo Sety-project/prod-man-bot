@@ -50,14 +50,30 @@ A working product in front of 5 real users beats a polished demo seen by no one.
 
 ---
 
-### 7. Build the differentiator. Integrate everything else.
+### 7. Build above the line.
+
+The line is: what can AI trivially replicate today? And it's rising fast. A product below the line is not a product — it's a services business with a UI, and it has no pricing power once a customer realises they could commission the same thing from a dev agency in weeks.
+
+Evaluate ideas on **embedded knowledge**, not feature complexity. What keeps a product above the line isn't how many features it has — it's whether the value lives in something that can't be easily replicated: proprietary data, domain expertise encoded in the system, novel algorithms, or network effects that take years to build.
+
+Apply the **18-month test** at every ideation gate: will this still be above the line when model capabilities advance further? If probably not, the product has a known expiry date — that might still be worth building, but it must be priced and resourced accordingly.
+
+Apply the **weekend project test**: if a competent developer with agentic tooling could demo a credible version on a Sunday and post it to Twitter, it's not a product idea — treat that as a disqualifying signal at the ideation stage.
+
+Track AI capability announcements as **competitive intelligence**. A model release that wipes billions off a sector's market cap is not noise — it's the line moving. Build a habit of treating frontier model releases as portfolio review triggers.
+
+**In practice this means**: The Quick Business Case (Step 2.3) includes an explicit AI displacement risk section. The Devil's Advocate runs this check at Step 2. Any product where the defensibility argument relies on features alone — rather than embedded knowledge — does not clear the gate.
+
+---
+
+### 8. Build the differentiator. Integrate everything else.
 We have deep in-house expertise in EVM/Solidity, full-stack web, and DeFi mechanics. That expertise should be spent on what makes the product unique. Rebuilding auth, payments, analytics, or infrastructure from scratch wastes that advantage.
 
 **In practice this means**: The Tech Lead's default answer to commodity capabilities is "integrate it." The build/buy/partner section of the tech spec must justify every custom build. Existing Web3 primitives (oracles, bridges, existing wallet SDKs) are preferred over reinventing.
 
 ---
 
-### 8. One product, one monetisation model (at MVP)
+### 9. One product, one monetisation model (at MVP)
 Don't mix revenue models within a single POC. Don't charge a subscription AND take transaction fees AND sell data all at once. Prove one works first. Multiple revenue streams are a scaling problem, not a launch strategy.
 
 **In practice this means**: The PRD includes exactly one monetisation model, clearly defined, with pricing and unit economics sketched. If a second model is compelling, it goes in the "v2 considerations" section, not scope.
@@ -73,6 +89,7 @@ Don't mix revenue models within a single POC. Don't charge a subscription AND ta
 5. **Technically impressive, commercially irrelevant** — the team can build extraordinary things. That doesn't mean they should. "We could build this" is never a reason.
 6. **Service businesses disguised as products** — if delivering value requires hiring people as it scales, revisit the model before building.
 7. **Confusing a large market with a winnable one** — addressable market is meaningless without a clear entry wedge and a reason we can win.
+8. **Building below the line** — features are not a moat. If the product's value lives in features rather than embedded knowledge, and a dev agency with agentic tooling could replicate it in weeks, the product will have no pricing power. "We could build this" is not a reason. "We have embedded this" might be.
 
 ---
 

@@ -380,6 +380,7 @@ Projects don't exist in a vacuum. Company vision shifts, product principles get 
 | **Personas** (questions, red lines, debate style) | How debates are run has changed — existing debate conclusions may differ under updated lenses | Re-run debates at steps where the changed persona is active (see "When active" in Personas table) |
 | **Workflow** (pipeline process, debate protocol) | Process rules changed — existing steps may have been run under old rules | Flag which steps were run under old rules; recommend re-running if the change is material |
 | **Templates** (artifact structure) | Artifact format evolved — existing artifacts may be missing new sections | Identify missing sections → offer to backfill without re-running debates (template drift) |
+| **AI capability event** (frontier model release, capability jump in a relevant domain) | The AI replication line has moved — products previously above the line may now be below it | Re-run the AI displacement risk assessment in Step 2.3 for any active project in the affected category. If the product is now below the line, treat as a hard revalidation: replay from Step 2 with DA going first. This is not a maintenance task — it is a strategic alert. |
 
 **What's never overwritten**:
 - **Demand validation results** (Step 2.5) — real-world data is preserved; flag if the changed context means the wrong question was tested
