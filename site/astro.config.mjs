@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 import vercel from '@astrojs/vercel';
+import mermaid from 'astro-mermaid';
 
 // Content directories are served via symlinks in src/content/docs/:
 //   projects  -> ../../../../projects
@@ -14,6 +15,7 @@ export default defineConfig({
   output: 'static',
   adapter: vercel(),
   integrations: [
+    mermaid({ theme: 'default', autoTheme: true }),
     starlight({
       title: 'Product Pipeline',
       sidebar: [
