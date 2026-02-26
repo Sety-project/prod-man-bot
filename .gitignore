@@ -1,1 +1,12 @@
 .DS_Store
+
+
+site/node_modules/
+site/dist/
+site/.cache
+site/.next/
+site/.env.local
+site/.env.development.local
+site/.env.test.local
+site/.env.production.local
+site/.env
