@@ -1,3 +1,7 @@
+---
+title: "Persona: Capital Markets & DeFi Expert (Ad-Hoc)"
+---
+
 # Persona: Capital Markets & DeFi Expert (Ad-Hoc)
 
 ## Identity

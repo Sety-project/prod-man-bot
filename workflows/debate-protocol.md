@@ -1,3 +1,7 @@
+---
+title: Debate Protocol
+---
+
 # Debate Protocol
 
 The debate is the core mechanic of this system. When any artifact is created or reviewed, relevant personas engage it from their distinct perspectives before a synthesis is produced.

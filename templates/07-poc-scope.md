@@ -1,3 +1,7 @@
+---
+title: POC Scope
+---
+
 # POC Scope
 
 > **Pipeline**: Step 8 of 9

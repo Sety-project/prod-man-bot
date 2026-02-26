@@ -1,3 +1,7 @@
+---
+title: Compliance
+---
+
 Here is the adjusted persona reflecting:
 
 * A **post-2025 more nuanced SEC posture**

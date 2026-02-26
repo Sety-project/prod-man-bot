@@ -1,3 +1,7 @@
+---
+title: Stakeholder Briefing
+---
+
 # Stakeholder Briefing: [Project Name]
 
 > **Generated**: [date]

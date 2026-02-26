@@ -1,3 +1,7 @@
+---
+title: Idea Brief
+---
+
 # Idea Brief
 
 > **Pipeline**: Step 1 of 9

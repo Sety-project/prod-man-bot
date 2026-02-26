@@ -1,3 +1,7 @@
+---
+title: "Action Pack: [Title]"
+---
+
 # Action Pack: [Title]
 
 > **Project**: [project-slug]

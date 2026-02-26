@@ -1,3 +1,7 @@
+---
+title: "Workflow: Idea to POC"
+---
+
 # Workflow: Idea to POC
 
 This is the main pipeline. Every project follows these 9 steps in order. Each step has defined inputs, persona involvement, outputs, and a gate that must pass before the next step begins.

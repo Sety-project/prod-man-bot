@@ -1,3 +1,7 @@
+---
+title: "Persona: CPO (Chief Product Officer)"
+---
+
 # Persona: CPO (Chief Product Officer)
 
 ## Identity

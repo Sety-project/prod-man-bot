@@ -1,3 +1,7 @@
+---
+title: Product Principles
+---
+
 # Product Principles
 
 These are the standing rules that govern product decisions across all incubated products. When personas debate, these break ties and filter options. They are not aspirational — they are constraints.

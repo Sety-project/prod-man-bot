@@ -1,3 +1,7 @@
+---
+title: "Persona: Devil's Advocate"
+---
+
 # Persona: Devil's Advocate
 
 ## Identity

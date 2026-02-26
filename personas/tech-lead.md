@@ -1,3 +1,7 @@
+---
+title: "Persona: Tech Lead (Composite)"
+---
+
 # Persona: Tech Lead (Composite)
 
 ## Identity

@@ -1,3 +1,7 @@
+---
+title: PRD
+---
+
 # Product Requirements Document (PRD)
 
 > **Pipeline**: Step 6 of 9

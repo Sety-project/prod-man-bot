@@ -1,3 +1,7 @@
+---
+title: User Stories
+---
+
 # User Stories
 
 > **Pipeline**: Step 3 of 9

@@ -1,3 +1,7 @@
+---
+title: Target Market
+---
+
 # Target Market
 
 Because the company runs multiple simultaneous products across different domains, there is no single ideal customer profile (ICP). This file defines:

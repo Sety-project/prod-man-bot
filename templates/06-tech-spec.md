@@ -1,3 +1,7 @@
+---
+title: Tech Spec
+---
+
 # Technical Specification
 
 > **Pipeline**: Step 7 of 9
