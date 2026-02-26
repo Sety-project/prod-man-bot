@@ -20,10 +20,6 @@ export default defineConfig({
       title: 'Product Pipeline',
       sidebar: [
         {
-          label: 'Projects',
-          autogenerate: { directory: 'projects' },
-        },
-        {
           label: 'Docs',
           items: [
             { label: 'Company', autogenerate: { directory: 'company' } },
@@ -31,6 +27,10 @@ export default defineConfig({
             { label: 'Workflows', autogenerate: { directory: 'workflows' } },
             { label: 'Templates', autogenerate: { directory: 'templates' } },
           ],
+        },
+        {
+          label: 'Projects',
+          autogenerate: { directory: 'projects' },
         },
       ],
       customCss: ['./src/styles/custom.css'],
