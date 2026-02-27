@@ -144,6 +144,16 @@ const boardGroups = STATUS_ORDER
   }))
   .filter(g => g.projects.length > 0);
 
+// ─── Board groups (by step) ───────────────────────────────────────────────────
+
+const stepGroups = STEP_ORDER
+  .map(step => {
+    const projs = projects.filter(p => p.current_step === step);
+    const stepName = projs[0]?.current_step_name ?? '';
+    return { key: step, label: `Step ${step}`, stepName, projects: projs };
+  })
+  .filter(g => g.projects.length > 0);
+
 // ─── Ranking (scored projects only, sorted per scorecard.md methodology) ──────
 
 const scoredProjects = projects
@@ -178,6 +188,13 @@ const DIM_LABELS: Record<string, string> = {
   revenue_velocity: 'RV',
   competitive_window: 'CW',
 };
+
+const DIM_TOOLTIPS: Record<string, string> = {
+  demand_confidence: 'Demand Confidence',
+  strategic_leverage: 'Strategic Leverage',
+  revenue_velocity: 'Revenue Velocity',
+  competitive_window: 'Competitive Window',
+};
 ---
 
 <div class="pb" id="project-board">
@@ -185,7 +202,7 @@ const DIM_LABELS: Record<string, string> = {
   <!-- ── Toolbar ──────────────────────────────────────────────────────────── -->
 
   <div class="pb-toolbar">
-    <div class="pb-views" role="tablist" aria-label="View mode">
+    <div class="pb-views not-content" role="tablist" aria-label="View mode">
       <button class="pb-view-btn active" data-view="board">Board</button>
       <button class="pb-view-btn" data-view="table">Table</button>
       <button class="pb-view-btn" data-view="ranking">Ranking</button>
@@ -198,76 +215,160 @@ const DIM_LABELS: Record<string, string> = {
     </div>
   </div>
 
-  <!-- ── Board view (kanban by status) ────────────────────────────────────── -->
+  <!-- ── Board view (kanban) ───────────────────────────────────────────────── -->
 
   <div class="pb-panel" id="pb-board">
-    <div class="pb-columns">
-      {boardGroups.map(group => (
-        <div class="pb-col" data-status-col={group.key}>
-          <div class="pb-col-header">
-            <span class={`pb-badge pb-badge--${group.key}`}>{group.label}</span>
-            <span class="pb-col-count">{group.projects.length}</span>
-          </div>
-          <div class="pb-cards">
-            {group.projects.map(p => (
-              <article class="pb-card" data-status={p.status} data-classification={p.scorecard?.classification ?? 'unscored'}>
-                <div class="pb-card-top">
-                  <a href={p.href} class="pb-card-title">{p.project_name}</a>
-                  {p.status_reason && (
-                    <span class="pb-card-reason" title={p.status_reason}>ⓘ</span>
-                  )}
-                </div>
 
-                <div class="pb-step-row">
-                  <span class="pb-step-num">Step {p.current_step}</span>
-                  <span class="pb-step-name">{p.current_step_name}</span>
-                </div>
+    <div class="pb-board-toolbar">
+      <div class="pb-board-group not-content" role="group" aria-label="Group by">
+        <span class="pb-board-group-label">Group by</span>
+        <button class="pb-group-btn active" data-board-group="status">Status</button>
+        <button class="pb-group-btn" data-board-group="step">Step</button>
+      </div>
+    </div>
 
-                <div class="pb-progress" title={`${p.progress}% through pipeline`}>
-                  <div class="pb-progress-fill" style={`width:${p.progress}%`}></div>
-                </div>
+    <!-- ── Grouped by status ────────────────────────────────────────────────── -->
 
-                {p.scorecard ? (
-                  <div class="pb-scorecard-block">
-                    <div class="pb-scorecard-top">
-                      {p.scorecard.classification && (
-                        <span class={`pb-badge pb-badge--${p.scorecard.classification}`}>
-                          {p.scorecard.classification}
-                        </span>
-                      )}
-                      {p.scorecard.min_score !== null && (
+    <div id="pb-board-status">
+      <div class="pb-columns">
+        {boardGroups.map(group => (
+          <div class="pb-col" data-status-col={group.key}>
+            <div class="pb-col-header">
+              <span class={`pb-badge pb-badge--${group.key}`}>{group.label}</span>
+              <span class="pb-col-count">{group.projects.length}</span>
+            </div>
+            <div class="pb-cards">
+              {group.projects.map(p => (
+                <article class="pb-card" data-status={p.status} data-classification={p.scorecard?.classification ?? 'unscored'}>
+                  <div class="pb-card-top">
+                    <a href={p.href} class="pb-card-title">{p.project_name}</a>
+                    {p.status_reason && (
+                      <span class="pb-card-reason" title={p.status_reason}>ⓘ</span>
+                    )}
+                  </div>
+
+                  <div class="pb-step-row">
+                    <span class="pb-step-num">Step {p.current_step}</span>
+                    <span class="pb-step-name">{p.current_step_name}</span>
+                  </div>
+
+                  <div class="pb-progress" title={`${p.progress}% through pipeline`}>
+                    <div class="pb-progress-fill" style={`width:${p.progress}%`}></div>
+                  </div>
+
+                  {(p.scorecard && p.scorecard.min_score !== null) ? (
+                    <div class="pb-scorecard-block">
+                      <div class="pb-scorecard-top">
+                        {p.scorecard.classification && (
+                          <span class={`pb-badge pb-badge--${p.scorecard.classification}`}>
+                            {p.scorecard.classification}
+                          </span>
+                        )}
                         <span class="pb-score-num">
                           min {p.scorecard.min_score} · sum {p.scorecard.total_score}
                         </span>
-                      )}
+                      </div>
+                      <div class="pb-dims">
+                        {Object.entries(p.scorecard.dimensions).map(([key, val]) => (
+                          <div class="pb-dim">
+                            <span class="pb-dim-label" title={DIM_TOOLTIPS[key] ?? key}>{DIM_LABELS[key] ?? key}</span>
+                            <span class="pb-dim-dots" set:html={dots(val)} />
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    <div class="pb-dims">
-                      {Object.entries(p.scorecard.dimensions).map(([key, val]) => (
-                        <div class="pb-dim">
-                          <span class="pb-dim-label">{DIM_LABELS[key]}</span>
-                          <span class="pb-dim-dots" set:html={dots(val)} />
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  p.current_step !== '?' && (
-                    <div class="pb-scorecard-placeholder">Not yet scored</div>
-                  )
-                )}
+                  ) : (
+                    p.current_step !== '?' && (
+                      <div class="pb-scorecard-placeholder">Not yet scored</div>
+                    )
+                  )}
 
-                {p.updated_at && (
-                  <div class="pb-card-footer">
-                    <span class="pb-updated">{p.updated_at}</span>
-                    <a href={p.href} class="pb-card-link">View →</a>
-                  </div>
-                )}
-              </article>
-            ))}
+                  {p.updated_at && (
+                    <div class="pb-card-footer">
+                      <span class="pb-updated">{p.updated_at}</span>
+                      <a href={p.href} class="pb-card-link">View →</a>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
+
+    <!-- ── Grouped by step ──────────────────────────────────────────────────── -->
+
+    <div id="pb-board-step" class="hidden">
+      <div class="pb-columns">
+        {stepGroups.map(group => (
+          <div class="pb-col" data-step-col={group.key}>
+            <div class="pb-col-header">
+              <div class="pb-step-col-heading">
+                <span class="pb-step-col-num">Step {group.key}</span>
+                <span class="pb-step-col-name">{group.stepName}</span>
+              </div>
+              <span class="pb-col-count">{group.projects.length}</span>
+            </div>
+            <div class="pb-cards">
+              {group.projects.map(p => (
+                <article class="pb-card" data-status={p.status} data-classification={p.scorecard?.classification ?? 'unscored'}>
+                  <div class="pb-card-top">
+                    <a href={p.href} class="pb-card-title">{p.project_name}</a>
+                    {p.status_reason && (
+                      <span class="pb-card-reason" title={p.status_reason}>ⓘ</span>
+                    )}
+                  </div>
+
+                  <div class="pb-step-row">
+                    <span class={`pb-badge pb-badge--${p.status}`}>{STATUS_LABELS[p.status] ?? p.status}</span>
+                  </div>
+
+                  <div class="pb-progress" title={`${p.progress}% through pipeline`}>
+                    <div class="pb-progress-fill" style={`width:${p.progress}%`}></div>
+                  </div>
+
+                  {(p.scorecard && p.scorecard.min_score !== null) ? (
+                    <div class="pb-scorecard-block">
+                      <div class="pb-scorecard-top">
+                        {p.scorecard.classification && (
+                          <span class={`pb-badge pb-badge--${p.scorecard.classification}`}>
+                            {p.scorecard.classification}
+                          </span>
+                        )}
+                        <span class="pb-score-num">
+                          min {p.scorecard.min_score} · sum {p.scorecard.total_score}
+                        </span>
+                      </div>
+                      <div class="pb-dims">
+                        {Object.entries(p.scorecard.dimensions).map(([key, val]) => (
+                          <div class="pb-dim">
+                            <span class="pb-dim-label" title={DIM_TOOLTIPS[key] ?? key}>{DIM_LABELS[key] ?? key}</span>
+                            <span class="pb-dim-dots" set:html={dots(val)} />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  ) : (
+                    p.current_step !== '?' && (
+                      <div class="pb-scorecard-placeholder">Not yet scored</div>
+                    )
+                  )}
+
+                  {p.updated_at && (
+                    <div class="pb-card-footer">
+                      <span class="pb-updated">{p.updated_at}</span>
+                      <a href={p.href} class="pb-card-link">View →</a>
+                    </div>
+                  )}
+                </article>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+
   </div>
 
   <!-- ── Table view ────────────────────────────────────────────────────────── -->
@@ -416,6 +517,20 @@ const DIM_LABELS: Record<string, string> = {
     });
   });
 
+  // ── Board group toggle ──────────────────────────────────────────────────────
+  const groupBtns   = root.querySelectorAll<HTMLButtonElement>('.pb-group-btn');
+  const boardStatus = root.querySelector<HTMLElement>('#pb-board-status')!;
+  const boardStep   = root.querySelector<HTMLElement>('#pb-board-step')!;
+
+  groupBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const group = btn.dataset.boardGroup!;
+      groupBtns.forEach(b => b.classList.toggle('active', b === btn));
+      boardStatus.classList.toggle('hidden', group !== 'status');
+      boardStep.classList.toggle('hidden', group !== 'step');
+    });
+  });
+
   // ── Hide killed toggle ──────────────────────────────────────────────────────
   const hideKilledCb = root.querySelector<HTMLInputElement>('#pb-hide-killed')!;
 
@@ -489,16 +604,20 @@ const DIM_LABELS: Record<string, string> = {
   }
 
   .pb-views {
-    display: flex;
+    display: inline-flex;
+    align-items: center;
     gap: 0.25rem;
     background: var(--sl-color-bg-nav);
     padding: 0.25rem;
     border-radius: 0.5rem;
     border: 1px solid var(--sl-color-border);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.06);
   }
 
   .pb-view-btn {
-    padding: 0.35rem 0.9rem;
+    display: flex;
+    align-items: center;
+    padding: 0.3rem 0.875rem;
     border: none;
     border-radius: 0.35rem;
     background: transparent;
@@ -506,12 +625,16 @@ const DIM_LABELS: Record<string, string> = {
     cursor: pointer;
     font-size: 0.8125rem;
     font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
     transition: background 0.15s, color 0.15s;
   }
   .pb-view-btn:hover { background: var(--sl-color-bg-sidebar); color: var(--sl-color-text); }
   .pb-view-btn.active {
-    background: var(--sl-color-accent);
-    color: var(--sl-color-white);
+    background: var(--sl-color-accent-high);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2);
   }
 
   .pb-controls { display: flex; align-items: center; gap: 1rem; }
@@ -565,6 +688,83 @@ const DIM_LABELS: Record<string, string> = {
   :global([data-theme="dark"]) .pb-badge--strong         { background: #14532d; color: #86efac; }
   :global([data-theme="dark"]) .pb-badge--conditional    { background: #451a03; color: #fcd34d; }
   :global([data-theme="dark"]) .pb-badge--weak           { background: #450a0a; color: #fca5a5; }
+
+  /* ── Board sub-toolbar ──────────────────────────────────────────────────── */
+
+  .pb-board-toolbar {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0.875rem;
+  }
+
+  .pb-board-group {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    background: var(--sl-color-bg-nav);
+    border: 1px solid var(--sl-color-border);
+    border-radius: 0.4rem;
+    padding: 0.2rem;
+  }
+
+  .pb-board-group-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sl-color-text-accent);
+    padding: 0 0.4rem 0 0.25rem;
+  }
+
+  .pb-group-btn {
+    display: flex;
+    align-items: center;
+    margin-top: 0;
+    padding: 0.2rem 0.65rem;
+    border: none;
+    border-radius: 0.25rem;
+    background: transparent;
+    color: var(--sl-color-text-accent);
+    cursor: pointer;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background 0.15s, color 0.15s;
+  }
+  .pb-group-btn:hover { background: var(--sl-color-bg-sidebar); color: var(--sl-color-text); }
+  .pb-group-btn.active {
+    background: var(--sl-color-accent-high);
+    color: #fff;
+    font-weight: 600;
+  }
+
+  /* ── Step column header ─────────────────────────────────────────────────── */
+
+  .pb-step-col-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    min-width: 0;
+  }
+
+  .pb-step-col-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--sl-color-text-accent);
+  }
+
+  .pb-step-col-name {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--sl-color-text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 180px;
+  }
 
   /* ── Board view ─────────────────────────────────────────────────────────── */
 
@@ -717,6 +917,7 @@ const DIM_LABELS: Record<string, string> = {
     text-transform: uppercase;
     letter-spacing: 0.03em;
     flex-shrink: 0;
+    cursor: help;
   }
 
   .pb-dim-dots { display: flex; gap: 2px; align-items: center; }
