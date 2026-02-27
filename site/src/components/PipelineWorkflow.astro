@@ -1,0 +1,295 @@
+---
+const phases = [
+  {
+    id: 'validate',
+    label: 'Phase 1 — Validate Idea',
+    accent: 'var(--sl-color-blue)',
+    steps: [
+      {
+        num: '1',
+        label: 'Idea Brief',
+        type: 'bot',
+        note: 'Expand raw idea into a structured brief. No debate yet.',
+        gate: 'User confirms intent',
+      },
+      {
+        num: '2',
+        label: 'Problem Statement',
+        type: 'debate',
+        note: 'DA goes first. Hard blockers resolved before constructive debate.',
+        gate: 'DA no blockers · CPO must not oppose',
+      },
+    ],
+  },
+  {
+    id: 'filter',
+    label: 'Phase 2 — Commercial Filter',
+    accent: 'var(--sl-color-orange, #f59e0b)',
+    steps: [
+      {
+        num: '2.3',
+        label: 'Quick Business Case',
+        type: 'bot',
+        note: 'Bot-generated. No human effort required.',
+        gate: 'Margin · Buildable · Wedge',
+        kill: 'Weak → Kill or park',
+      },
+      {
+        num: '2.5',
+        label: 'Demand Validation',
+        type: 'human',
+        note: 'Real-world signal. Can skip with strong existing evidence.',
+        gate: 'Demand signal met (signups / conversations / pre-sales)',
+      },
+      {
+        num: '2.7',
+        label: 'Shark Tank Gate',
+        type: 'panel',
+        note: 'Human panel. Cannot be skipped. 3-month build clock starts on Go.',
+        gate: 'Go · Go with conditions · No-go',
+        kill: 'No-go → Kill',
+        milestone: '⏱ 3-month build clock starts',
+      },
+    ],
+  },
+  {
+    id: 'build',
+    label: 'Phase 3 — Build',
+    accent: 'var(--sl-color-green, #10b981)',
+    steps: [
+      {
+        num: '3',
+        label: 'User Stories',
+        type: 'debate',
+        note: 'PM + UX debate.',
+        gate: 'Every story has acceptance criterion · PM + UX support',
+      },
+      {
+        num: '4',
+        label: 'Feasibility Check',
+        type: 'debate',
+        note: 'Tech Lead review. Spikes identified.',
+        gate: 'No critical blockers',
+      },
+      {
+        num: '5',
+        label: 'Project Overview',
+        type: 'debate',
+        note: 'All personas + DA mandatory.',
+        gate: 'All personas support · DA included · Success metric stated',
+      },
+      {
+        num: '6',
+        label: 'PRD',
+        type: 'debate',
+        note: 'CPO + PM + UX. Tech Lead reviews non-functional requirements.',
+        gate: 'PM approves completeness · No open TBDs',
+      },
+      {
+        num: '7',
+        label: 'Tech Spec',
+        type: 'debate',
+        note: 'Tech Lead + PM debate.',
+        gate: 'Tech Lead supports · All PRD requirements traceable',
+      },
+      {
+        num: '8',
+        label: 'POC Scope',
+        type: 'debate',
+        note: 'All personas + DA. Most contested step. Tests one hypothesis.',
+        gate: 'Single hypothesis · DA confirms no compliance exposure',
+      },
+      {
+        num: '9',
+        label: 'Dev Package',
+        type: 'bot',
+        note: 'CLAUDE.md + all artifacts. Developer-ready.',
+        gate: 'All 8 prior artifacts complete',
+      },
+    ],
+  },
+];
+
+const typeLabel: Record<string, string> = {
+  bot: 'Bot',
+  debate: 'Debate',
+  human: 'Human',
+  panel: 'Human Panel',
+};
+---
+
+<div class="pipeline">
+  {phases.map((phase, pi) => (
+    <div class="phase" style={`--phase-accent: ${phase.accent}`}>
+      <div class="phase-label">{phase.label}</div>
+      <div class="steps">
+        {phase.steps.map((step, si) => (
+          <div class="step-wrap">
+            <div class={`step step--${step.type}`}>
+              <div class="step-num">{step.num}</div>
+              <div class="step-body">
+                <div class="step-header">
+                  <span class="step-title">{step.label}</span>
+                  <span class={`step-badge badge--${step.type}`}>{typeLabel[step.type]}</span>
+                </div>
+                <div class="step-note">{step.note}</div>
+                <div class="step-gate">
+                  <span class="gate-icon">⬡</span>
+                  <span>{step.gate}</span>
+                </div>
+                {step.kill && (
+                  <div class="step-kill">✕ {step.kill}</div>
+                )}
+              </div>
+            </div>
+            {step.milestone && (
+              <div class="milestone">{step.milestone}</div>
+            )}
+            {(si < phase.steps.length - 1 || pi < phases.length - 1) && (
+              <div class="connector" />
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .pipeline {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    font-size: 0.875rem;
+    max-width: 720px;
+  }
+
+  .phase {
+    border: 1px solid var(--phase-accent);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 0.25rem;
+    background: color-mix(in srgb, var(--phase-accent) 5%, var(--sl-color-bg));
+  }
+
+  .phase-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--phase-accent);
+    margin-bottom: 0.75rem;
+  }
+
+  .steps {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .step-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .step {
+    display: flex;
+    gap: 0.75rem;
+    background: var(--sl-color-bg);
+    border: 1px solid var(--sl-color-border);
+    border-left: 3px solid var(--phase-accent);
+    border-radius: 6px;
+    padding: 0.6rem 0.75rem;
+  }
+
+  .step-num {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--phase-accent);
+    min-width: 2rem;
+    padding-top: 1px;
+    opacity: 0.9;
+  }
+
+  .step-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .step-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+
+  .step-title {
+    font-weight: 600;
+    color: var(--sl-color-text);
+  }
+
+  .step-badge {
+    font-size: 0.65rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 0.1rem 0.4rem;
+    border-radius: 3px;
+  }
+
+  .badge--bot     { background: color-mix(in srgb, #3b82f6 15%, transparent); color: #3b82f6; }
+  .badge--debate  { background: color-mix(in srgb, #8b5cf6 15%, transparent); color: #8b5cf6; }
+  .badge--human   { background: color-mix(in srgb, #f59e0b 15%, transparent); color: #f59e0b; }
+  .badge--panel   { background: color-mix(in srgb, #ef4444 15%, transparent); color: #ef4444; }
+
+  .step-note {
+    color: var(--sl-color-text-accent);
+    font-size: 0.8rem;
+    opacity: 0.85;
+  }
+
+  .step-gate {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.35rem;
+    font-size: 0.75rem;
+    color: var(--sl-color-text-accent);
+    opacity: 0.8;
+  }
+
+  .gate-icon {
+    opacity: 0.5;
+    font-size: 0.65rem;
+    padding-top: 1px;
+    flex-shrink: 0;
+  }
+
+  .step-kill {
+    font-size: 0.72rem;
+    color: #ef4444;
+    font-weight: 500;
+    margin-top: 0.1rem;
+  }
+
+  .connector {
+    width: 1px;
+    height: 6px;
+    background: var(--sl-color-border);
+    margin: 0 auto;
+    opacity: 0.6;
+  }
+
+  .milestone {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: #10b981;
+    background: color-mix(in srgb, #10b981 10%, var(--sl-color-bg));
+    border: 1px dashed #10b981;
+    border-radius: 4px;
+    padding: 0.2rem 0.5rem;
+    margin: 0.25rem 0;
+  }
+</style>

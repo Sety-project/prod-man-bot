@@ -62,7 +62,7 @@ These are the slash commands you'll use day-to-day. Type them directly into the 
 | `/debate [artifact]` | Run a full persona debate on an artifact (e.g. `/debate 02-problem-statement.md`). Useful for re-examining decisions. |
 | `/review [file]` | All five personas review a file and surface issues. Returns prioritised concerns. |
 | `/finalize [step]` | Mark a pipeline step as complete. Verifies gate criteria are met before closing. Step 2.7 (Shark Tank) requires a human panel verdict. |
-| `/persona [role]` | Make the bot speak as a single persona for the rest of the conversation. Roles: `cpo`, `pm`, `ux`, `tech-lead`, `devils-advocate`, `defi`. |
+| `/persona [role]` | Make the bot speak as a single persona for the rest of the conversation. Roles: `cpo`, `pm`, `ux`, `tech-lead`, `devils-advocate`, `defi`, `compliance`. |
 | `/briefing [project]` | Generate a 2-slide stakeholder briefing from current pipeline artifacts. |
 | `/revalidate [project]` | Assess the impact of changed company context or workflow on an existing project; replays from the earliest affected step. |
 
@@ -125,6 +125,15 @@ prod-man-bot/
 7. After the panel votes, tell the bot the verdict. **`/finalize 2.7`** with the outcome.
 8. **`/next-step`** repeatedly through Steps 3-8, debating and refining at each stage.
 9. **`/finalize 9`** — The bot outputs the full dev package with a generated `CLAUDE.md` for handoff.
+
+NB: the Bot is flexible enough that you can ask ad-hoc questions or give instructions out of phase if you want, e.g.:
+
+
+```
+bot> Pipeline status: Step 1 complete. Ready for Step 2 — but the compliance resource and BD motion should be initiated before that debate begins, not after.
+
+human> pls get @personas/compliance.md and @personas/capital-markets-defi-expert.md to take a look
+```
 
 ---
 

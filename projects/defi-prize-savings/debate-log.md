@@ -1,3 +1,7 @@
+---
+title: Debate Log — defi-prize-savings
+---
+
 # Debate Log — defi-prize-savings
 
 Running record of all persona debates for this project.

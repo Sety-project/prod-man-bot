@@ -1,11 +1,15 @@
+---
+title: "Action Pack: Resolve Step 2 Conditions"
+---
+
 # Action Pack: Resolve Step 2 Conditions
 
-> **Project**: defi-risk-ratings
-> **Pipeline step**: Step 2 — Problem Statement (gate conditions)
-> **Generated**: 2026-02-16
-> **Deadline**: 2026-03-02
-> **Time-box**: 2 weeks — the compliance inquiry is the critical path item. If the compliance resource cannot provide a preliminary opinion within 2 weeks, escalate.
-> **Mid-point check-in**: 2026-02-23
+> **Project**: defi-risk-ratings\
+> **Pipeline step**: Step 2 — Problem Statement (gate conditions)\
+> **Generated**: 2026-02-16\
+> **Deadline**: 2026-03-02\
+> **Time-box**: 2 weeks — the compliance inquiry is the critical path item. If the compliance resource cannot provide a preliminary opinion within 2 weeks, escalate.\
+> **Mid-point check-in**: 2026-02-23\
 > **Status**: All 4 conditions resolved. Ready to advance to Step 2.5 (Demand Validation).
 
 ---

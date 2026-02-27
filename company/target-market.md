@@ -1,6 +1,10 @@
+---
+title: Target Market
+---
+
 # Target Market
 
-Because the company runs multiple simultaneous products across different domains, there is no single ICP. This file defines:
+Because the company runs multiple simultaneous products across different domains, there is no single ideal customer profile (ICP). This file defines:
 
 1. The **market entry philosophy** that applies to all products
 2. The **known market segments** relevant to our domain expertise — each with ICP characteristics that new products can draw from or adapt

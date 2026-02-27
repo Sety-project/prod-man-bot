@@ -1,3 +1,7 @@
+---
+title: "Workflow: Idea to POC"
+---
+
 # Workflow: Idea to POC
 
 This is the main pipeline. Every project follows these 9 steps in order. Each step has defined inputs, persona involvement, outputs, and a gate that must pass before the next step begins.
@@ -45,8 +49,14 @@ Some pipeline steps require the team to go and do work that the bot cannot do �
 
 **Process**
 1. Restate the idea in one sentence
-2. Expand into an initial brief using `templates/01-idea-brief.md`
-3. Do NOT debate yet — just capture and expand
+2. **Product shape disambiguation** — before expanding the brief, separate the underlying problem from the product shape implied by the 1-liner:
+   - Restate the problem without a product type attached (who has the pain, what the pain is, what consequence it has)
+   - Name the product shape the 1-liner implies — explicitly, so it can be evaluated rather than inherited
+   - Enumerate 2–3 alternative shapes that could address the same problem; note in one sentence why each is deprioritised for this run
+   - If the 1-liner uses an analogy to an existing category ("like invoice factoring", "a Shopify for X"), identify where the analogy holds and where it misleads — a bad analogy propagates through regulatory, competitive, and technical framing downstream
+   - Populate the Product Shape Disambiguation section of `templates/01-idea-brief.md`
+3. Expand into a full initial brief using the remaining sections of `templates/01-idea-brief.md`
+4. Do NOT debate yet — just capture and expand
 
 **Output**: `01-idea-brief.md` in the project folder. Also create `index.md` — the project index with a 2–3 bullet summary of the idea/problem, pipeline status table, and links to all artifacts. Update `index.md` at the end of every subsequent step.
 
@@ -65,7 +75,7 @@ Some pipeline steps require the team to go and do work that the bot cannot do �
 
 **Process**
 1. Draft the problem statement using `templates/02-problem-statement.md`
-2. **Devil's Advocate goes first** — before the constructive debate begins, DA reviews the idea for category-level blockers: regulated space, platform risk, obvious legal exposure, operational impossibility. If DA raises a hard blocker, resolve it before proceeding to the full debate.
+2. **Devil's Advocate goes first** — before the constructive debate begins, DA reviews the idea for category-level blockers: regulated space, platform risk, obvious legal exposure, operational impossibility. DA also checks the product shape: *"Is the shape chosen at Step 1 the right one for this problem, or did an analogy in the 1-liner foreclose better alternatives?"* DA might consult Compliance for external advice if required. If DA or Compliance raise a hard blocker, resolve it before proceeding to the full debate.
 3. Run the **full constructive debate** (CPO, PM, UX, optional: Tech Lead) per `workflows/debate-protocol.md`
 4. Revise based on debate synthesis
 5. Surface any open questions requiring user input
@@ -374,6 +384,7 @@ Projects don't exist in a vacuum. Company vision shifts, product principles get 
 | **Personas** (questions, red lines, debate style) | How debates are run has changed — existing debate conclusions may differ under updated lenses | Re-run debates at steps where the changed persona is active (see "When active" in Personas table) |
 | **Workflow** (pipeline process, debate protocol) | Process rules changed — existing steps may have been run under old rules | Flag which steps were run under old rules; recommend re-running if the change is material |
 | **Templates** (artifact structure) | Artifact format evolved — existing artifacts may be missing new sections | Identify missing sections → offer to backfill without re-running debates (template drift) |
+| **AI capability event** (frontier model release, capability jump in a relevant domain) | The AI replication line has moved — products previously above the line may now be below it | Re-run the AI displacement risk assessment in Step 2.3 for any active project in the affected category. If the product is now below the line, treat as a hard revalidation: replay from Step 2 with DA going first. This is not a maintenance task — it is a strategic alert. |
 
 **What's never overwritten**:
 - **Demand validation results** (Step 2.5) — real-world data is preserved; flag if the changed context means the wrong question was tested
@@ -387,12 +398,112 @@ See `.claude/commands/revalidate.md` for the full process.
 
 ## Pipeline Status Tracking
 
-When `/status` is called, display:
+Every project has a `status.json` file in its project folder. This is the machine-readable source of truth consumed by the site app to show pipeline progress across the portfolio. It is created at `/new-project` and updated at every gate transition, step advance, and `/status` call.
+
+### Status Schema
+
+```json
+{
+  "project_name": "string",
+  "project_slug": "string",
+  "current_step": "string (e.g. '2.7')",
+  "current_step_name": "string (e.g. 'Shark Tank Gate')",
+  "next_step": "string | null",
+  "next_step_name": "string | null",
+  "status": "active | awaiting-human | paused | parked | killed | complete",
+  "status_reason": "string (one sentence; empty string if no special context needed)",
+  "updated_at": "YYYY-MM-DD",
+  "scorecard": {
+    "filters": {
+      "margin": "pass | fail | null",
+      "buildable": "pass | fail | null",
+      "wedge": "pass | fail | null"
+    },
+    "dimensions": {
+      "demand_confidence": "1–5 | null",
+      "strategic_leverage": "1–5 | null",
+      "revenue_velocity": "1–5 | null",
+      "competitive_window": "1–5 | null"
+    },
+    "min_score": "number | null",
+    "total_score": "number | null",
+    "classification": "strong | conditional | weak | null",
+    "scorecard_updated_at": "YYYY-MM-DD | null"
+  }
+}
+```
+
+**Scorecard field notes:**
+- All `scorecard` fields are `null` until Step 2.3 runs
+- `filters` reflect the three binary gates from `docs/scorecard.md` — any `fail` triggers a `killed` or `parked` status
+- `dimensions` reflect the four 1–5 strategic dimensions; see `docs/scorecard.md` for anchors
+- `min_score` and `total_score` are derived from `dimensions` — used for portfolio ranking
+- `classification` maps to the Step 2.3 gate result: `strong` (all filters pass, no dimension below 2), `conditional` (filters pass but a key assumption remains), or `weak` (any filter fails)
+- `scorecard_updated_at` tracks when scores last changed — updates at Step 2.3 (first population) and Step 2.5 (demand_confidence may update based on real signal)
+- `scorecard` is part of `status.json` so the site app can surface portfolio rankings without reading `02.3-quick-business-case.md`
+
+### Status Definitions
+
+| Status | Meaning | Typical trigger |
+|---|---|---|
+| `active` | In progress, advancing normally | Default; set when any gate passes |
+| `awaiting-human` | Blocked on human action — bot cannot advance without external input | Demand validation launched; Shark Tank memo sent to panel; action pack for unresolved conditions handed off |
+| `paused` | Temporarily halted by team decision — no external blocker | Team explicitly requests a pause |
+| `parked` | Deprioritized; not dead but not being worked — may be revisited | Conditional business case the team isn't ready to pursue; mild Shark Tank conditions the team defers |
+| `killed` | Definitively closed — not to be restarted without entering as a new project | Hard DA blocker unresolved at Step 2; Step 2.3 Weak classification (any filter fails); Shark Tank No-go |
+| `complete` | All pipeline steps done; dev package shipped | Step 9 gate passes |
+
+### Status Transition Table
+
+| Trigger | `status` | `current_step` | `next_step` | Notes on `status_reason` |
+|---|---|---|---|---|
+| `/new-project` — project folder created | `active` | `"1"` | `"2"` | `""` |
+| Step 1 gate passes | `active` | `"1"` | `"2"` | `""` |
+| Step 2 gate passes | `active` | `"2"` | `"2.3"` | `""` |
+| Step 2 hard DA blocker, unresolved | `killed` | `"2"` | `null` | DA's specific blocker in one sentence |
+| Step 2.3 classified Strong | `active` | `"2.3"` | `"2.5"` | `""` |
+| Step 2.3 classified Conditional | `active` | `"2.3"` | `"2.5"` | The assumption demand validation must resolve |
+| Step 2.3 classified Weak (any filter fails) | `killed` | `"2.3"` | `null` | Which filter(s) failed |
+| Step 2.3 Weak but team chooses to park, not kill | `parked` | `"2.3"` | `null` | Why parked rather than killed |
+| Demand validation action pack generated (Step 2.5 begins) | `awaiting-human` | `"2.5"` | `"2.7"` | `"Demand validation in progress"` |
+| Step 2.5 results logged, gate passes | `active` | `"2.5"` | `"2.7"` | `""` |
+| Shark Tank memo sent for panel review | `awaiting-human` | `"2.7"` | `"3"` | `"Awaiting Shark Tank panel verdict"` |
+| Shark Tank panel: Go | `active` | `"2.7"` | `"3"` | `""` |
+| Shark Tank panel: Go with conditions | `active` | `"2.7"` | `"3"` | `"Approved with conditions — see debate-log.md"` |
+| Shark Tank panel: No-go | `killed` | `"2.7"` | `null` | Panel's stated reason (one sentence) |
+| Step 3 gate passes | `active` | `"3"` | `"4"` | `""` |
+| Step 4 gate passes | `active` | `"4"` | `"5"` | `""` |
+| Step 5 gate passes | `active` | `"5"` | `"6"` | `""` |
+| Step 6 gate passes | `active` | `"6"` | `"7"` | `""` |
+| Step 7 gate passes | `active` | `"7"` | `"8"` | `""` |
+| Step 8 gate passes | `active` | `"8"` | `"9"` | `""` |
+| Step 9 complete | `complete` | `"9"` | `null` | `""` |
+| Team explicitly pauses | `paused` | _(unchanged)_ | _(unchanged)_ | Reason for pause |
+| Team explicitly parks | `parked` | _(unchanged)_ | `null` | Reason for parking |
+
+### When to Write `status.json`
+
+Write (create or overwrite) `status.json` whenever:
+- `/new-project` creates the project folder
+- `/status` is called — always refresh to reflect current state
+- `/next-step` advances the pipeline
+- `/finalize` marks a step complete
+- A gate verdict is recorded (pass, fail, conditional)
+- A project is set to `paused`, `parked`, or `killed`
+
+If the current step is ambiguous (e.g. `debate-log.md` is incomplete), write best-effort JSON and set `status_reason` to explain the uncertainty. Never leave `status.json` absent.
+
+### Human `/status` Output
+
+When `/status` is called, also display the human-readable summary:
 
 ```
 Project: [name]
+Slug: [project-slug]
+Status: [status]
 Current step: [step number and name]
 Completed steps: [list]
-Outstanding questions: [any unresolved escalations]
-Next action: [what needs to happen to advance]
+Outstanding conditions: [any unresolved conditions from debates or Shark Tank panel]
+Outstanding questions: [any unresolved escalations requiring user input]
+Next action: [specific thing that must happen to advance]
 ```

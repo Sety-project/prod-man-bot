@@ -1,0 +1,4 @@
+/* Hide the frontmatter-generated page title — each page has its own # h1 */
+h1#_top {
+  display: none;
+}

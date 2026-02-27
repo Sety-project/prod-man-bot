@@ -1,11 +1,15 @@
+---
+title: "Action Pack: [Title]"
+---
+
 # Action Pack: [Title]
 
-> **Project**: [project-slug]
-> **Pipeline step**: [step number and name]
-> **Generated**: [date]
-> **Deadline**: [date — when results are needed to keep the pipeline moving]
-> **Time-box**: [duration, e.g. "1 week" / "2 weeks"] — if the team can't generate signal in this window, that's a data point, not a reason to extend. Every week in validation is a week off the build clock if the project gets greenlit.
-> **Mid-point check-in**: [date — halfway through time-box]
+> **Project**: [project-slug]\
+> **Pipeline step**: [step number and name]\
+> **Generated**: [date]\
+> **Deadline**: [date — when results are needed to keep the pipeline moving]\
+> **Time-box**: [duration, e.g. "1 week" / "2 weeks"] — if the team can't generate signal in this window, that's a data point, not a reason to extend. Every week in validation is a week off the build clock if the project gets greenlit.\
+> **Mid-point check-in**: [date — halfway through time-box]\
 > **Status**: Not started / In progress / Complete
 
 ---

@@ -1,7 +1,11 @@
+---
+title: Debate Log
+---
+
 # Debate Log — DeFi Risk Ratings
 
-> **Project**: On-Chain Collaborative Risk Rating Platform
-> **Slug**: `defi-risk-ratings`
+> **Project**: On-Chain Collaborative Risk Rating Platform\
+> **Slug**: `defi-risk-ratings`\
 > **Started**: 2026-02-16
 
 ---
@@ -325,3 +329,145 @@ Not recommending a chain change. But 1–2 Tezos protocol conversations during e
 6. **Template drift**: `stakeholder-briefing.md` template is new but not needed until generated on demand — no backfill required. Shark Tank memo rename is filename-only — no content impact.
 
 **No changes to demand validation action pack required.** The project continues at Step 2.5 as before, with the Quick Business Case now formalised as a retroactive artifact.
+
+---
+
+## Revalidation — 2026-02-25
+
+**Trigger**: Multiple context and persona updates since last-touched commit (`ade3a88`, 2026-02-23).
+
+Key changes:
+- `company/product-principles.md`: Principle 7 replaced with "Build above the line" — AI replication line concept, 18-month test, weekend project test, anti-pattern #8 added ("Building below the line"). Step 2.3 now explicitly required to include AI displacement risk assessment.
+- `personas/devils-advocate.md`: New "AI Displacement Risk" section (5 questions). New hard red line: project cannot proceed past Step 2 if team cannot articulate where value is embedded.
+- `personas/cpo.md`: Two new evaluative questions on embedded knowledge and AI replication line. New red line: no defensibility argument accepted that relies purely on features.
+- `personas/tech-lead.md`: 18-month AI replication test added as required question. Technical moat question added.
+- `personas/compliance.md`: New persona — post-2025 posture, no longer defaults to "avoid the U.S.", mandatory crypto-forward jurisdiction mapping, strict citation requirements.
+- `templates/01-idea-brief.md`: Product Shape Disambiguation section added; 3 new strategic signals (AI replication test, embedded knowledge, 18-month durability).
+- `templates/02.3-quick-business-case.md`: AI displacement risk sub-section added (4-question framework).
+- `templates/02.7-shark-tank-memo.md`: Compliance added as backstop author for regulatory/legal section.
+- `workflows/idea-to-poc.md`: Product shape disambiguation required at Step 1. DA now checks product shape at Step 2 and may consult Compliance. AI capability event added as revalidation trigger type.
+
+**Replayed from**: Step 1 (template drift backfill) and Step 2 (targeted persona re-run)
+
+**What was done**:
+1. `01-idea-brief.md` — backfilled Product Shape Disambiguation section and 3 new strategic signals (template drift, no debate re-run)
+2. Step 2 — re-ran DA, CPO, and Tech Lead through new AI displacement lenses (see debate section below)
+3. `02.3-quick-business-case.md` — backfilled AI displacement risk section (template drift + updated analysis from Step 2 re-run)
+
+---
+
+### Step 2 Re-run — AI Displacement Risk Check (2026-02-25)
+
+**Trigger**: Updated DA, CPO, and Tech Lead personas. New AI displacement risk questions and red lines not applied in original Step 2 debate (2026-02-16).
+
+**Participating personas**: Devil's Advocate (mandatory, first), CPO, Tech Lead
+
+---
+
+#### Devil's Advocate — AI Displacement Risk
+
+**Question 1: Could a competent dev agency with agentic tooling build a working version of this in weeks?**
+
+Yes — the code. No — the product.
+
+A dev agency can replicate the smart contract mechanism (staking, slashing, scoring, oracle) in 2–4 weeks. The code is open-sourceable and the patterns are well-understood. But the code is not what this product sells. The product sells: (a) stake-backed ratings from Risk Managers with skin in the game, and (b) the credibility that comes from a network with track records. A new entrant starting from deployed code starts with zero staked capital, zero Risk Manager track records, and zero credibility. Those take months to accumulate. The mechanism is copyable; the network is not.
+
+**Assessment**: Low displacement risk on this dimension. The product is not defensible because the code is hard to build — it's defensible because the value accumulates in a way code doesn't capture.
+
+**Question 2: Where does the value live — in features, or in embedded knowledge?**
+
+Embedded knowledge. Specifically:
+- Risk Manager track records (who rated which protocols, with how much stake, with what historical accuracy — this is a proprietary reputation dataset that compounds over time)
+- Aggregate staked capital (functions as a credibility signal: the more capital behind ratings, the more users trust them — self-reinforcing)
+- Network effects of a two-sided marketplace (more Risk Managers → better coverage → more consumers → more fee revenue → more Risk Managers)
+
+The features — the dashboard, the staking form, the scoring display, the oracle — are commodity components. They are not the product; they are the interface to the product.
+
+**Assessment**: Value is in embedded knowledge. This is a strong answer. Features-as-moat would be disqualifying; accumulated reputation-as-moat is not.
+
+**Question 3: Could the target customer commission a custom build for less than our subscription cost?**
+
+A DeFi protocol could commission a custom internal rating system for less than $500–$2K/month. They'd get working software. They would not get:
+- A network of Risk Managers with proven track records and staked capital behind their ratings
+- The external credibility signal that stake-backed ratings from an independent platform carry
+- Any financial accountability — internal ratings have no slashing mechanism because the team is already paid
+
+The customer is not paying for the software. They're paying for the network and the credibility it carries. A custom build cannot replicate that. The question conflates code delivery with product delivery.
+
+**Assessment**: Low displacement risk. The product's pricing power comes from the network, not the software.
+
+**Question 4: 18-month test — will this still be above the AI replication line?**
+
+Honest assessment: **Likely, with a named risk vector.**
+
+AI is rapidly improving at smart contract vulnerability detection (Immunefi, Certora, and multiple research labs are deploying AI for code analysis). Within 18 months, AI may approach human-level smart contract auditing quality at near-zero marginal cost. If this happens, it compresses the analytical value of human Risk Manager assessments.
+
+However — and this is the critical structural point — the product's moat is not analytical quality. It is financial accountability. An AI cannot stake capital. An AI cannot be slashed. The staking/slashing mechanism is specifically AI-resistant: the product's credibility comes from the fact that the rater loses money if wrong, not from the sophistication of the analysis. Even if AI produces better protocol analysis for free, users who want *accountable* analysis — where someone has money on the line — must still use this platform.
+
+**Assumption stated**: The product remains above the line as long as users value financial accountability (skin-in-the-game) in addition to analytical quality. This is falsified if: AI produces broadly trusted, free protocol risk analysis AND users no longer care who backs it financially — i.e., analytical quality alone is sufficient for their decision-making. This is a plausible but medium-probability 18-month scenario.
+
+**Assessment**: Likely above the line. Risk vector is named and specific. Does not constitute a disqualifying signal at this stage — it is a monitoring item.
+
+**DA Red Line Check**: Can the team articulate where the value is embedded?
+
+Yes: Risk Manager track records, aggregate staked capital, two-sided marketplace network effects. These are not features — they are time-accumulated, economically-locked assets. The mechanism requires human economic skin in the game, which AI cannot replicate.
+
+**DA Verdict**: **Pass.** No AI displacement blocker. Named risk vector (AI closes analytical quality gap) is real but not disqualifying in an 18-month horizon given the financial accountability moat. Must be monitored as an ongoing condition: if a frontier model release produces broadly trusted, free smart contract risk analysis, trigger an immediate AI capability revalidation.
+
+---
+
+#### CPO — Embedded Knowledge and AI Replication Line
+
+**Where does the value live?**
+
+The value is in embedded knowledge: the reputation dataset (Risk Manager → protocol → stake → outcome history), the aggregate staked capital flywheel, and the network effects of the two-sided marketplace. These are not features — they are accumulated, time-locked assets that a competitor cannot shortcut with capital or engineering effort alone. First-mover advantage in a marketplace compounds specifically because this dataset must be earned, not bought.
+
+**Is this above the AI replication line?**
+
+Yes, structurally. The key insight: AI can improve analytical quality, but it cannot provide financial accountability. Our product's value proposition is explicitly that the rater has money on the line — not that the rater is smarter than an algorithm. This is a deliberately AI-resistant positioning. If AI improves to the point where analytical quality is free and abundant, we are the platform that still offers *accountable* analysis. That's a different product, not a weaker one.
+
+**Defensibility argument**:
+
+The defensibility argument does not rely on features. It relies on:
+1. Accumulated Risk Manager track records (proprietary dataset, takes years to build)
+2. Staked capital network effects (credibility compounds with scale)
+3. Financial accountability mechanism (structurally AI-resistant)
+
+This passes the CPO red line: the defensibility argument names what is embedded — reputation data, staked capital, and a mechanism that requires human economic participation — not features.
+
+**CPO Verdict**: **Confirmed.** Original Step 2 support stands and is reinforced by the AI displacement lens. The product is specifically positioned to remain above the line even as AI closes the analytical quality gap.
+
+---
+
+#### Tech Lead — 18-Month AI Replication Test
+
+**Will this product still be above the AI replication line in 18 months?**
+
+Focusing on the technical dimension: what parts of the product are AI-replicable and what parts are not?
+
+- **AI-replicable**: Smart contract vulnerability scanning (already competitive, improving fast). Risk scoring algorithms. Protocol TVL trend analysis. Quantitative risk metrics.
+- **Not AI-replicable**: Staked capital (requires economic commitment by a human or organisation). Slashing (requires an economic counterparty with assets at risk). Risk Manager reputation history (requires accumulated on-chain track record).
+
+The technical moat is not in the smart contract code — that's open-sourceable and pattern-replicable. The technical moat is in the indexed reputation data: the historical mapping of Risk Manager → protocol → stake amount → rating → outcome. This is a proprietary dataset that grows with every rating and every slashing event. After 18 months of operation, this dataset cannot be replicated by a new entrant regardless of AI capability.
+
+**18-month trajectory**: AI will improve at smart contract analysis. This makes the analytical input to a rating cheaper to produce, which could: (a) attract more Risk Managers (lower cost to produce a rating → lower required return → more supply), or (b) commoditise the analytical layer and shift the value entirely to the accountability layer. Either outcome is acceptable. The product remains above the line.
+
+**Architecture note**: The tech spec (Step 7) should explicitly design for data durability — the reputation dataset must be indexed and queryable in a way that makes it a durable, portable asset, not just a side-effect of on-chain transactions. This is a design requirement, not just a nice-to-have.
+
+**Tech Lead Verdict**: **Confirmed.** Technical moat is in the reputation dataset, not the code. 18-month durability: Likely. Architecture must treat the reputation dataset as a first-class product asset (add to Step 7 requirements).
+
+---
+
+#### Step 2 Re-run — Synthesis
+
+All three personas confirm the original Step 2 debate verdict under the new AI displacement lenses:
+
+- DA passes the product with no blockers. Named risk vector (AI closes analytical quality gap and users no longer care about accountability) is real but medium-probability in an 18-month horizon. Monitoring condition added.
+- CPO confirms defensibility argument is based on embedded knowledge (reputation data, staked capital, network effects), not features. Passes new red line.
+- Tech Lead confirms technical moat is in the reputation dataset, not the code. Adds architecture requirement: treat reputation dataset as a first-class product asset.
+
+**New monitoring condition** (carries forward to Step 5 and beyond): Track frontier model releases for smart contract analysis capability. If a model release produces broadly trusted, free protocol risk analysis, trigger an immediate AI capability revalidation per the updated `workflows/idea-to-poc.md` protocol.
+
+**New Step 7 requirement**: Reputation dataset must be indexed as a durable, queryable, first-class product asset — not incidentally reconstructable from on-chain events.
+
+**Gate status**: Still Conditional. All original Step 2 conditions remain resolved (see original debate record). No new blockers raised. Project continues at Step 2.5.

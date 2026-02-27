@@ -38,7 +38,7 @@ Use these to navigate the system:
 | `/next-step` | Advance the current project to the next pipeline step |
 | `/debate [artifact]` | Run a full persona debate on an existing artifact |
 | `/status` | Show current project, pipeline stage, and outstanding questions |
-| `/persona [role]` | Speak purely as a specific persona (cpo / pm / ux / tech-lead / devils-advocate / defi) |
+| `/persona [role]` | Speak purely as a specific persona (cpo / pm / ux / tech-lead / devils-advocate / defi / compliance) |
 | `/review [file]` | All personas review a specific file and surface issues |
 | `/finalize [step]` | Mark a pipeline step as complete and output the artifact |
 | `/briefing [project]` | Generate a 2-slide stakeholder briefing from current pipeline artifacts |
@@ -58,10 +58,11 @@ Five core expert roles participate in projects, plus one ad-hoc specialist. Thei
 | UX | `personas/ux.md` | User experience, flows, usability, research gaps | All debate steps |
 | Tech Lead | `personas/tech-lead.md` | Technical feasibility, architecture, risk, scope | All debate steps |
 | DeFi Expert | `personas/capital-markets-defi-expert.md` | Capital markets, DeFi mechanics, yield economics, liquidity strategy | Ad-hoc — called for DeFi, yield, TVL, or institutional on-chain finance topics |
+| Compliance | `personas/compliance.md` | Regulatory classification, AML/KYC, sanctions, cross-border structuring, jurisdictional optimization | Ad-hoc — called for token launches, licensing triggers, U.S./EU/offshore structuring, regulatory architecture decisions |
 
 At Steps 2, 5, and 8, the **Devil's Advocate always speaks first**. If they raise a hard blocker, resolve it before the constructive debate begins. Then present each constructive persona's view under a clearly labelled header, followed by a **Synthesis** section that resolves tensions and reaches a recommendation.
 
-Also update `/persona` command: valid roles are `cpo / pm / ux / tech-lead / devils-advocate / defi`.
+Also update `/persona` command: valid roles are `cpo / pm / ux / tech-lead / devils-advocate / defi / compliance`.
 
 ---
 
@@ -94,6 +95,7 @@ When you create a project at `projects/[project-slug]/`, the structure should be
 
 ```
 projects/[project-slug]/
+├── status.json            # Machine-readable pipeline state — consumed by site app
 ├── CLAUDE.md              # Generated from templates/08-project-CLAUDE.md
 ├── 01-idea-brief.md
 ├── 02-problem-statement.md

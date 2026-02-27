@@ -1,0 +1,28 @@
+{
+  "project_name": "Inline Compliance Checker",
+  "project_slug": "inline-compliance-checker",
+  "current_step": "2.7",
+  "current_step_name": "Shark Tank Gate",
+  "next_step": "3",
+  "next_step_name": "User Stories",
+  "status": "awaiting-human",
+  "status_reason": "Awaiting Shark Tank panel verdict",
+  "updated_at": "2026-02-27",
+  "scorecard": {
+    "filters": {
+      "margin": "pass",
+      "buildable": "pass",
+      "wedge": "pass"
+    },
+    "dimensions": {
+      "demand_confidence": 3,
+      "strategic_leverage": 3,
+      "revenue_velocity": 4,
+      "competitive_window": 4
+    },
+    "min_score": 3,
+    "total_score": 14,
+    "classification": "strong",
+    "scorecard_updated_at": "2026-02-19"
+  }
+}

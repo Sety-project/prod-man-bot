@@ -1,7 +1,11 @@
+---
+title: Idea Brief
+---
+
 # Idea Brief
 
-> **Pipeline**: Step 1 of 9
-> **Purpose**: Expand a raw idea into a structured brief before any debate begins.
+> **Pipeline**: Step 1 of 9\
+> **Purpose**: Expand a raw idea into a structured brief before any debate begins.\
 > **Created by**: PM Bot (no debate at this stage)
 
 ---
@@ -110,10 +114,13 @@ Target: 15% of users win each draw → P(win ≥1 in 12 months) ≈ 87%, P(win �
 
 ## Strategic Signals
 
-**Rough alignment with company vision**: High — democratising financial access, blockchain as genuine infrastructure advantage, real-world asset mechanic (savings) brought on-chain
-**Rough alignment with ICP**: High — Segment 1 (Retail DeFi), with speculative crossover to mainstream savings users
-**New capability required**: Partial — Aave/Morpho integration and EVM smart contracts are in-house; prize draw smart contract logic and vault curation layer are new but buildable in-house; compliance path is unknown
-**Estimated complexity**: High — technically manageable; regulatory/compliance complexity around prize draw mechanics is the dominant risk
+- **Rough alignment with company vision**: High — democratising financial access, blockchain as genuine infrastructure advantage, real-world asset mechanic (savings) brought on-chain
+- **Rough alignment with ICP**: High — Segment 1 (Retail DeFi), with speculative crossover to mainstream savings users
+- **New capability required**: Partial — Aave/Morpho integration and EVM smart contracts are in-house; prize draw smart contract logic and vault curation layer are new but buildable in-house; compliance path is unknown
+- **Estimated complexity**: High — technically manageable; regulatory/compliance complexity around prize draw mechanics is the dominant risk
+- **AI replication test**: Unknown — not assessed at Step 1; flag for Step 2 debate.
+- **Embedded knowledge signal**: Unknown — not assessed at Step 1; flag for Step 2 debate.
+- **18-month durability**: Unknown — not assessed at Step 1; flag for Step 2 debate.
 
 > These are directional signals only — not assessments. The debate in Step 2 will assess them properly.
 
@@ -121,7 +128,7 @@ Target: 15% of users win each draw → P(win ≥1 in 12 months) ≈ 87%, P(win �
 
 ## Step 1 Debate
 
-> **Participating personas**: CPO, PM
+> **Participating personas**: CPO, PM\
 > **Note**: Devil's Advocate is not active at Step 1. Regulatory risk will be surfaced at Step 2.
 
 ---

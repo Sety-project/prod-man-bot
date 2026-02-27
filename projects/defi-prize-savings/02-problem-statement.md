@@ -1,7 +1,11 @@
+---
+title: Problem Statement
+---
+
 # Problem Statement
 
-> **Pipeline**: Step 2 of 9
-> **Purpose**: Define the problem precisely and validate it's worth solving.
+> **Pipeline**: Step 2 of 9\
+> **Purpose**: Define the problem precisely and validate it's worth solving.\
 > **Debate required**: DA (first), CPO, PM, UX
 
 ---

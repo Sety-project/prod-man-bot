@@ -1,7 +1,11 @@
+---
+title: PRD
+---
+
 # Product Requirements Document (PRD)
 
-> **Pipeline**: Step 6 of 9
-> **Purpose**: Full product requirements with enough precision that a developer can build without guessing.
+> **Pipeline**: Step 6 of 9\
+> **Purpose**: Full product requirements with enough precision that a developer can build without guessing.\
 > **Debate required**: CPO, PM, UX (Tech Lead reviews non-functional requirements)
 
 ---

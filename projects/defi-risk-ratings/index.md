@@ -1,7 +1,11 @@
+---
+title: DeFi Risk Ratings
+---
+
 # DeFi Risk Ratings — Project Index
 
-> **Slug**: `defi-risk-ratings`
-> **Current step**: Step 2.5 — Demand Validation
+> **Slug**: `defi-risk-ratings`\
+> **Current step**: Step 2.5 — Demand Validation\
 > **Started**: 2026-02-16
 
 ---

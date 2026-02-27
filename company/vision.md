@@ -1,3 +1,7 @@
+---
+title: Company Vision & Goals
+---
+
 # Company Vision & Goals
 
 ---

@@ -1,7 +1,11 @@
+---
+title: Project Overview
+---
+
 # Project Overview
 
-> **Pipeline**: Step 5 of 9
-> **Purpose**: A single-page brief that orients the entire team on what, why, who, and how.
+> **Pipeline**: Step 5 of 9\
+> **Purpose**: A single-page brief that orients the entire team on what, why, who, and how.\
 > **Debate required**: All personas
 
 ---

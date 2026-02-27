@@ -1,0 +1,28 @@
+{
+  "project_name": "Decentralised Social",
+  "project_slug": "decentralised-social",
+  "current_step": "1",
+  "current_step_name": "Idea Brief",
+  "next_step": "2",
+  "next_step_name": "Problem Statement",
+  "status": "killed",
+  "status_reason": "Killed at Step 1. CPO opposed the broad decentralised social thesis; decision taken not to re-scope.",
+  "updated_at": "2026-02-27",
+  "scorecard": {
+    "filters": {
+      "margin": null,
+      "buildable": null,
+      "strategic_fit": null
+    },
+    "dimensions": {
+      "demand_confidence": null,
+      "value_multiple": null,
+      "platform_leverage": null,
+      "defensibility": null
+    },
+    "min_score": null,
+    "total_score": null,
+    "classification": null,
+    "scorecard_updated_at": null
+  }
+}

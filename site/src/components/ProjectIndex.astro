@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+
+const docs = await getCollection('docs');
+
+// Derive unique project slugs from anything under projects/
+const slugs = [...new Set(
+  docs
+    .filter(d => d.id.startsWith('projects/'))
+    .map(d => d.id.split('/')[1])
+)].filter(Boolean).sort();
+
+// For each project, find its index page (or first non-actions artifact)
+const projects = slugs.map(slug => {
+  const index = docs.find(d => d.id === `projects/${slug}/index.md`);
+  const fallback = docs
+    .filter(d => d.id.startsWith(`projects/${slug}/`) && !d.id.includes('/actions/'))
+    .sort((a, b) => a.id.localeCompare(b.id))[0];
+  const page = index || fallback;
+  return {
+    slug,
+    title: page?.data.title ?? slug,
+    href: index ? `/projects/${slug}/` : `/projects/${slug}/${fallback?.id.split('/').at(-1)?.replace(/\.mdx?$/, '')}/`,
+  };
+});
+---
+
+<table>
+  <thead>
+    <tr>
+      <th>Project</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {projects.map(p => (
+      <tr>
+        <td>{p.title}</td>
+        <td><a href={p.href}>View →</a></td>
+      </tr>
+    ))}
+  </tbody>
+</table>
