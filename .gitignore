@@ -5,6 +5,7 @@ site/node_modules/
 site/dist/
 site/.cache
 site/.next/
+site/.vercel/
 site/.env.local
 site/.env.development.local
 site/.env.test.local
