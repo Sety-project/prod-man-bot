@@ -11,8 +11,9 @@ Mark pipeline step $ARGUMENTS as complete and output the final artifact.
 5. If gate criteria ARE met:
    - Output the final version of the artifact for this step
    - Add a "Step [N] finalized — [date]" entry to `debate-log.md`
+   - Update `projects/[project-slug]/status.json` following the Status Transition Table in `workflows/idea-to-poc.md` → Pipeline Status Tracking. If the gate verdict is `killed` or `parked`, set the status accordingly with a `status_reason`.
    - State what the next step is and what inputs it requires
-6. For Step 2.7 (Shark Tank): finalization requires the human panel verdict to be recorded in the memo. The bot cannot finalize this step on its own — prompt the user to paste the panel's verdict first.
+6. For Step 2.7 (Shark Tank): finalization requires the human panel verdict to be recorded in the memo. The bot cannot finalize this step on its own — prompt the user to paste the panel's verdict first. On receiving a No-go verdict, set `status` to `killed` in `status.json`.
 
 Step → Artifact mapping:
 - Step 1 → `01-idea-brief.md`

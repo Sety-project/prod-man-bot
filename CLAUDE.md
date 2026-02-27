@@ -95,6 +95,7 @@ When you create a project at `projects/[project-slug]/`, the structure should be
 
 ```
 projects/[project-slug]/
+├── status.json            # Machine-readable pipeline state — consumed by site app
 ├── CLAUDE.md              # Generated from templates/08-project-CLAUDE.md
 ├── 01-idea-brief.md
 ├── 02-problem-statement.md
