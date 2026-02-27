@@ -21,16 +21,18 @@ export default defineConfig({
       sidebar: [
         {
           label: 'Docs',
+          collapsed: true,
           items: [
-            { label: 'Company', autogenerate: { directory: 'company' } },
-            { label: 'Personas', autogenerate: { directory: 'personas' } },
-            { label: 'Workflows', autogenerate: { directory: 'workflows' } },
-            { label: 'Templates', autogenerate: { directory: 'templates' } },
+            { label: 'Company', collapsed: true, autogenerate: { directory: 'company', collapsed: true } },
+            { label: 'Personas', collapsed: true, autogenerate: { directory: 'personas', collapsed: true } },
+            { label: 'Workflows', collapsed: true, autogenerate: { directory: 'workflows', collapsed: true } },
+            { label: 'Templates', collapsed: true, autogenerate: { directory: 'templates', collapsed: true } },
           ],
         },
         {
           label: 'Projects',
-          autogenerate: { directory: 'projects' },
+          collapsed: true,
+          autogenerate: { directory: 'projects', collapsed: true },
         },
       ],
       customCss: ['./src/styles/custom.css'],
