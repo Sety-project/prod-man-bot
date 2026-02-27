@@ -1,0 +1,4 @@
+{
+  "buildCommand": "node scripts/sync-content.mjs && astro build",
+  "outputDirectory": "dist"
+}
