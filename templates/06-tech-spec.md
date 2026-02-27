@@ -4,8 +4,8 @@ title: Tech Spec
 
 # Technical Specification
 
-> **Pipeline**: Step 7 of 9
-> **Purpose**: Define how the product will be built — architecture, data model, integrations, and approach.
+> **Pipeline**: Step 7 of 9\
+> **Purpose**: Define how the product will be built — architecture, data model, integrations, and approach.\
 > **Debate required**: Tech Lead, PM
 
 ---

@@ -4,8 +4,8 @@ title: POC Scope
 
 # POC Scope
 
-> **Pipeline**: Step 8 of 9
-> **Purpose**: Define the smallest buildable version that validates the core hypothesis. This is not an MVP — it's a learning artifact.
+> **Pipeline**: Step 8 of 9\
+> **Purpose**: Define the smallest buildable version that validates the core hypothesis. This is not an MVP — it's a learning artifact.\
 > **Debate required**: All personas (most contested step)
 
 ---

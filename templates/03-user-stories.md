@@ -4,8 +4,8 @@ title: User Stories
 
 # User Stories
 
-> **Pipeline**: Step 3 of 9
-> **Purpose**: Define who benefits, how, and what "done" looks like — in testable terms.
+> **Pipeline**: Step 3 of 9\
+> **Purpose**: Define who benefits, how, and what "done" looks like — in testable terms.\
 > **Debate required**: PM, UX
 
 ---
