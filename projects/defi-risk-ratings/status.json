@@ -1,0 +1,28 @@
+{
+  "project_name": "DeFi Risk Ratings",
+  "project_slug": "defi-risk-ratings",
+  "current_step": "2.5",
+  "current_step_name": "Demand Validation",
+  "next_step": "2.7",
+  "next_step_name": "Shark Tank Gate",
+  "status": "awaiting-human",
+  "status_reason": "Demand validation in progress — action pack issued, awaiting team results",
+  "updated_at": "2026-02-27",
+  "scorecard": {
+    "filters": {
+      "margin": "pass",
+      "buildable": "pass",
+      "wedge": "pass"
+    },
+    "dimensions": {
+      "demand_confidence": 3,
+      "strategic_leverage": 4,
+      "revenue_velocity": 2,
+      "competitive_window": 3
+    },
+    "min_score": 2,
+    "total_score": 12,
+    "classification": "conditional",
+    "scorecard_updated_at": "2026-02-23"
+  }
+}
