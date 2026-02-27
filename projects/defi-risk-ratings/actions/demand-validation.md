@@ -1,11 +1,15 @@
+---
+title: "Action Pack: Demand Validation — DeFi Risk Ratings"
+---
+
 # Action Pack: Demand Validation — DeFi Risk Ratings
 
-> **Project**: defi-risk-ratings
-> **Pipeline step**: Step 2.5 — Demand Validation
-> **Generated**: 2026-02-16
-> **Deadline**: 2026-03-02
-> **Time-box**: 2 weeks — if the team can't generate demand signal in this window, that's a data point.
-> **Mid-point check-in**: 2026-02-23
+> **Project**: defi-risk-ratings\
+> **Pipeline step**: Step 2.5 — Demand Validation\
+> **Generated**: 2026-02-16\
+> **Deadline**: 2026-03-02\
+> **Time-box**: 2 weeks — if the team can't generate demand signal in this window, that's a data point.\
+> **Mid-point check-in**: 2026-02-23\
 > **Status**: Not started
 
 ---
@@ -158,9 +162,9 @@ We're building an on-chain risk rating platform where independent analysts ("Ris
 >
 > Think of it as "prediction markets for protocol safety" — except the predictors lose real money when they're wrong.
 >
-> Questions for the community:
-> 1. Would you check a stake-backed risk score before deploying to a new protocol?
-> 2. What would make you trust this more than existing tools (DefiSafety, audit reports, CT opinions)?
+> Questions for the community:\
+> 1. Would you check a stake-backed risk score before deploying to a new protocol?\
+> 2. What would make you trust this more than existing tools (DefiSafety, audit reports, CT opinions)?\
 > 3. Would you pay for this, or expect it to be free?
 >
 > Not selling anything — genuinely validating whether this solves a real problem for people who manage DeFi positions.

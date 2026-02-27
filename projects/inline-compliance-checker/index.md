@@ -1,3 +1,7 @@
+---
+title: Inline Compliance Checker
+---
+
 # Inline Compliance Checker
 
 - **Idea**: Productise an internal AI-powered compliance text-checking tool (Quimby) as a browser extension that reviews written content against configurable compliance rules inline — where the user is already writing (Gmail, Outlook, CMS, etc.).

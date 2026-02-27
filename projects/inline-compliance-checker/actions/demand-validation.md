@@ -1,11 +1,15 @@
+---
+title: "Action Pack: Demand Validation"
+---
+
 # Action Pack: Demand Validation
 
-> **Project**: inline-compliance-checker
-> **Pipeline step**: Step 2.5 — Demand Validation
-> **Generated**: 2026-02-18
-> **Deadline**: 2026-03-04
-> **Time-box**: 2 weeks — if the team can't generate signal in this window, that's a data point, not a reason to extend. Every week in validation is a week off the build clock if the project gets greenlit.
-> **Mid-point check-in**: 2026-02-25
+> **Project**: inline-compliance-checker\
+> **Pipeline step**: Step 2.5 — Demand Validation\
+> **Generated**: 2026-02-18\
+> **Deadline**: 2026-03-04\
+> **Time-box**: 2 weeks — if the team can't generate signal in this window, that's a data point, not a reason to extend. Every week in validation is a week off the build clock if the project gets greenlit.\
+> **Mid-point check-in**: 2026-02-25\
 > **Status**: [ASSUMED/DEMO PURPOSES ONLY] Complete — gate criteria met. Results recorded below.
 
 ---
@@ -58,19 +62,19 @@ We're building a productised version of Quimby — a browser extension that chec
 
 > **Discussion guide** (do NOT read these as a script — use as conversation prompts):
 >
-> 1. **Current workflow**: "Walk me through what happens when someone on your team writes a blog post / press release / investor email that needs compliance review. Who's involved? How long does it take?"
-> 2. **Pain severity**: "How many pieces of content go through compliance review per week? What's the average turnaround time? Has it ever caused a missed deadline or publication delay?"
-> 3. **Consistency**: "Do different reviewers flag different things? Is there a single source of truth for your compliance rules?"
-> 4. **Bypass behaviour**: "Does content ever go out without compliance review? What happens when it does?"
-> 5. **Current tools**: "What tools does your compliance team use today? Any automated checking, or is it all manual?"
-> 6. **Reaction to concept**: "Imagine a browser extension that checks text as you write — in Gmail, Google Docs, wherever — against your compliance rules. It highlights issues, explains why, and suggests fixes. The compliance team gets an audit trail of every check. What's your reaction?"
-> 7. **Team size**: "How many people on your team write content that goes through compliance review? Just marketing, or also IR, BD, legal, executives?" _(Critical — validates seat count assumption. Record the exact number and roles.)_
-> 8. **Willingness to pay (open)**: "If this existed and worked well, what would it be worth to your team? What would you expect to pay for something like this?" _(Let them anchor first — don't lead with a number.)_
-> 9. **Willingness to pay (test models)**: "We're considering two pricing approaches. Which feels right for your team? (a) Per user — $25/month per person who uses the extension, or (b) Per organisation — $199/month flat for up to 10 users, $399/month for up to 25." _(Record which model they prefer and why. If they counter with a different number, record that.)_
-> 10. **Objections**: "What would stop you from adopting something like this? What would need to be true for you to trust it?"
-> 11. **Jurisdiction pressure**: "Which jurisdictions' regulations affect your communications the most — EU/MiCA, UK/FCA, US/SEC, Dubai/VARA, or something else?"
-> 12. **Compliance trend**: "Has your compliance burden on marketing and comms increased or decreased over the past year? What's driving that?"
-> 13. **Multi-jurisdiction**: "Do you have separate review processes for content targeting different jurisdictions, or is it one process for everything?"
+> 1. **Current workflow**: "Walk me through what happens when someone on your team writes a blog post / press release / investor email that needs compliance review. Who's involved? How long does it take?"\
+> 2. **Pain severity**: "How many pieces of content go through compliance review per week? What's the average turnaround time? Has it ever caused a missed deadline or publication delay?"\
+> 3. **Consistency**: "Do different reviewers flag different things? Is there a single source of truth for your compliance rules?"\
+> 4. **Bypass behaviour**: "Does content ever go out without compliance review? What happens when it does?"\
+> 5. **Current tools**: "What tools does your compliance team use today? Any automated checking, or is it all manual?"\
+> 6. **Reaction to concept**: "Imagine a browser extension that checks text as you write — in Gmail, Google Docs, wherever — against your compliance rules. It highlights issues, explains why, and suggests fixes. The compliance team gets an audit trail of every check. What's your reaction?"\
+> 7. **Team size**: "How many people on your team write content that goes through compliance review? Just marketing, or also IR, BD, legal, executives?" _(Critical — validates seat count assumption. Record the exact number and roles.)_\
+> 8. **Willingness to pay (open)**: "If this existed and worked well, what would it be worth to your team? What would you expect to pay for something like this?" _(Let them anchor first — don't lead with a number.)_\
+> 9. **Willingness to pay (test models)**: "We're considering two pricing approaches. Which feels right for your team? (a) Per user — $25/month per person who uses the extension, or (b) Per organisation — $199/month flat for up to 10 users, $399/month for up to 25." _(Record which model they prefer and why. If they counter with a different number, record that.)_\
+> 10. **Objections**: "What would stop you from adopting something like this? What would need to be true for you to trust it?"\
+> 11. **Jurisdiction pressure**: "Which jurisdictions' regulations affect your communications the most — EU/MiCA, UK/FCA, US/SEC, Dubai/VARA, or something else?"\
+> 12. **Compliance trend**: "Has your compliance burden on marketing and comms increased or decreased over the past year? What's driving that?"\
+> 13. **Multi-jurisdiction**: "Do you have separate review processes for content targeting different jurisdictions, or is it one process for everything?"\
 > 14. **Data sensitivity**: "If a tool like this processed your text through a cloud API, what would your requirements be around data residency and retention? Would EU-hosted processing be a requirement for you?"
 
 **Results** (filled in by team):

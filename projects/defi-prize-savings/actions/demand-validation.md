@@ -1,11 +1,15 @@
+---
+title: "Action Pack: Demand Validation"
+---
+
 # Action Pack: Demand Validation
 
-> **Project**: defi-prize-savings
-> **Pipeline step**: Step 2.5 — Demand Validation
-> **Generated**: 2026-02-15
-> **Deadline**: 2026-03-01
-> **Time-box**: 2 weeks — if the team can't generate signal in this window, that's a data point, not a reason to extend. Every week in validation is a week off the build clock if the project gets greenlit.
-> **Mid-point check-in**: 2026-02-22
+> **Project**: defi-prize-savings\
+> **Pipeline step**: Step 2.5 — Demand Validation\
+> **Generated**: 2026-02-15\
+> **Deadline**: 2026-03-01\
+> **Time-box**: 2 weeks — if the team can't generate signal in this window, that's a data point, not a reason to extend. Every week in validation is a week off the build clock if the project gets greenlit.\
+> **Mid-point check-in**: 2026-02-22\
 > **Status**: Not started
 
 ---
@@ -51,13 +55,13 @@ We're testing demand for an on-chain prize-linked savings product — "DeFi Prem
 >
 > "We're exploring a savings product that works like Premium Bonds but on-chain. You deposit stablecoins [or: you deposit money], it goes into a yield-generating vault, and instead of earning interest directly, the yield funds a monthly prize draw. Your deposit is always safe — you can withdraw at any time. Think of it as: save money, get entered into a monthly draw for prizes ranging from $50 to $15,000, risk nothing."
 >
-> **3 core questions:**
-> 1. "If this existed today and you trusted it, would you deposit? How much?"
-> 2. "What's the single thing that would stop you from using this?"
+> **3 core questions:**\
+> 1. "If this existed today and you trusted it, would you deposit? How much?"\
+> 2. "What's the single thing that would stop you from using this?"\
 > 3. "Would you rather earn a guaranteed 4% APY on your savings, or enter a monthly draw where you might win $15,000 but might win nothing? Why?"
 >
-> **Follow-up if strong interest:**
-> - "Would you be willing to be an early tester when we have a prototype?"
+> **Follow-up if strong interest:**\
+> - "Would you be willing to be an early tester when we have a prototype?"\
 > - "Do you know anyone else who'd be interested in this?"
 
 **Results** (filled in by team):
@@ -159,17 +163,17 @@ We're testing demand for an on-chain prize-linked savings product — "DeFi Prem
 >
 > **Subhead**: "Deposit stablecoins. Your money earns yield in DeFi vaults. That yield funds monthly prize draws — from $50 to $15,000. Your deposit is always safe and always withdrawable."
 >
-> **3 bullets**:
-> - No loss of principal — withdraw your full deposit at any time
-> - Monthly prize draws — the more you save, the more entries you get
+> **3 bullets**:\
+> - No loss of principal — withdraw your full deposit at any time\
+> - Monthly prize draws — the more you save, the more entries you get\
 > - Transparent and verifiable — every draw is provably fair on-chain
 >
 > **CTA**: "Join the waitlist — be first to deposit when we launch."
 >
-> **Survey question**: "Do you currently hold any cryptocurrency?"
-> - Yes, I actively use DeFi protocols
-> - Yes, I hold crypto on an exchange (Coinbase, Binance, etc.)
-> - No, but I'm interested in crypto
+> **Survey question**: "Do you currently hold any cryptocurrency?"\
+> - Yes, I actively use DeFi protocols\
+> - Yes, I hold crypto on an exchange (Coinbase, Binance, etc.)\
+> - No, but I'm interested in crypto\
 > - No, and I'm not particularly interested
 
 **Results** (filled in by team):

@@ -1,3 +1,7 @@
+---
+title: Debate Log — Inline Compliance Checker
+---
+
 # Debate Log — Inline Compliance Checker
 
 > Running record of all persona debates for this project.

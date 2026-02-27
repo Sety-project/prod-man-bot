@@ -1,11 +1,15 @@
+---
+title: "Action Pack: Resolve Step 2 Conditions"
+---
+
 # Action Pack: Resolve Step 2 Conditions
 
-> **Project**: defi-prize-savings
-> **Pipeline step**: Step 2 → Step 3 blockers (run in parallel with Step 2.5 demand validation)
-> **Generated**: 2026-02-15
-> **Deadline**: 2026-03-01
-> **Time-box**: 2 weeks — these are research and outreach tasks, not builds. If a condition can't be resolved in 2 weeks, it's either blocked on an external dependency (name it) or the team hasn't started (escalate).
-> **Mid-point check-in**: 2026-02-22
+> **Project**: defi-prize-savings\
+> **Pipeline step**: Step 2 → Step 3 blockers (run in parallel with Step 2.5 demand validation)\
+> **Generated**: 2026-02-15\
+> **Deadline**: 2026-03-01\
+> **Time-box**: 2 weeks — these are research and outreach tasks, not builds. If a condition can't be resolved in 2 weeks, it's either blocked on an external dependency (name it) or the team hasn't started (escalate).\
+> **Mid-point check-in**: 2026-02-22\
 > **Status**: Not started
 
 ---
@@ -53,11 +57,11 @@ We're building a DeFi prize-linked savings product — users deposit stablecoins
 >
 > We're evaluating a DeFi product that works like UK Premium Bonds on-chain. Users deposit stablecoins into yield-generating vaults (Aave/Morpho). The yield is pooled and distributed as monthly prize draws. Users can withdraw their principal at any time — no loss of deposit.
 >
-> Key questions:
-> 1. In [target jurisdiction], how is this product classified — savings product, lottery, gambling, or financial instrument?
-> 2. Is a gambling/casino license the correct wrapper, or do we need financial services registration?
-> 3. Does the no-loss mechanic (principal always returned) affect the classification?
-> 4. PoolTogether (functionally identical on-chain product) received a SEC subpoena in 2022 arguing yield-bearing positions were unregistered securities. How does this precedent affect us?
+> Key questions:\
+> 1. In [target jurisdiction], how is this product classified — savings product, lottery, gambling, or financial instrument?\
+> 2. Is a gambling/casino license the correct wrapper, or do we need financial services registration?\
+> 3. Does the no-loss mechanic (principal always returned) affect the classification?\
+> 4. PoolTogether (functionally identical on-chain product) received a SEC subpoena in 2022 arguing yield-bearing positions were unregistered securities. How does this precedent affect us?\
 > 5. What KYC/AML requirements apply at launch?
 >
 > We need a written answer before we can proceed to full spec work. Timeline: 2 weeks.
@@ -92,10 +96,10 @@ We're building a DeFi prize-linked savings product — users deposit stablecoins
 
 **Draft material**:
 
-> **Research prompts to get started:**
-> - PoolTogether governance forum and Discord — search for retrospectives, post-mortems, user feedback
-> - Dune Analytics — PoolTogether TVL history, depositor demographics, average deposit size
-> - SaveUp and PrizePool — Y Combinator profiles, Crunchbase, any post-mortem content
+> **Research prompts to get started:**\
+> - PoolTogether governance forum and Discord — search for retrospectives, post-mortems, user feedback\
+> - Dune Analytics — PoolTogether TVL history, depositor demographics, average deposit size\
+> - SaveUp and PrizePool — Y Combinator profiles, Crunchbase, any post-mortem content\
 > - Key question: Did PoolTogether fail at distribution, or does the on-chain prize savings mechanic have a ceiling?
 
 **Results** (filled in by team):
@@ -131,16 +135,16 @@ We're building a DeFi prize-linked savings product — users deposit stablecoins
 
 > **Quick yield floor model (fill in):**
 >
-> | APY | TVL $5M | TVL $10M | TVL $25M | Viable? |
-> |---|---|---|---|---|
-> | 1% | $3,958/yr → $330/mo | $7,917/yr → $660/mo | $19,792/yr → $1,649/mo | |
-> | 2% | $7,917/yr → $660/mo | $15,833/yr → $1,319/mo | $39,583/yr → $3,299/mo | |
+> | APY | TVL $5M | TVL $10M | TVL $25M | Viable? |\
+> |---|---|---|---|---|\
+> | 1% | $3,958/yr → $330/mo | $7,917/yr → $660/mo | $19,792/yr → $1,649/mo | |\
+> | 2% | $7,917/yr → $660/mo | $15,833/yr → $1,319/mo | $39,583/yr → $3,299/mo | |\
 > | 3% | $11,875/yr → $990/mo | $23,750/yr → $1,979/mo | $59,375/yr → $4,948/mo | |
 >
-> **Policy options:**
-> - A) Suspend draws below [X]% APY — transparent but risks user exodus
-> - B) Reduce draw frequency (monthly → quarterly) — preserves prize size but reduces engagement
-> - C) Supplement from protocol treasury — maintains UX but costs money
+> **Policy options:**\
+> - A) Suspend draws below [X]% APY — transparent but risks user exodus\
+> - B) Reduce draw frequency (monthly → quarterly) — preserves prize size but reduces engagement\
+> - C) Supplement from protocol treasury — maintains UX but costs money\
 > - D) Hybrid: reduce frequency first, suspend if still below threshold
 
 **Results** (filled in by team):
@@ -174,10 +178,10 @@ We're building a DeFi prize-linked savings product — users deposit stablecoins
 
 > **Audit scope brief for firms:**
 >
-> We're building a prize-linked savings protocol on EVM (chain TBD). Core contracts:
-> - Vault contract: accepts stablecoin deposits, tracks user balances and prize eligibility (units at $100 each)
-> - Yield integration: deposits routed to Aave/Morpho vaults, yield accrued and collected
-> - Prize pool contract: collects yield, runs monthly draw using Chainlink VRF or Pyth Entropy, distributes tiered prizes
+> We're building a prize-linked savings protocol on EVM (chain TBD). Core contracts:\
+> - Vault contract: accepts stablecoin deposits, tracks user balances and prize eligibility (units at $100 each)\
+> - Yield integration: deposits routed to Aave/Morpho vaults, yield accrued and collected\
+> - Prize pool contract: collects yield, runs monthly draw using Chainlink VRF or Pyth Entropy, distributes tiered prizes\
 > - Withdrawal contract: allows users to withdraw principal at any time
 >
 > Estimated contract complexity: Medium. No novel cryptographic primitives — standard ERC-4626 vault pattern + VRF integration + prize distribution logic.
@@ -217,12 +221,12 @@ We're building a DeFi prize-linked savings product — users deposit stablecoins
 
 > **Options matrix (fill in after research):**
 >
-> | Mechanism | Risk vectors covered | Cost (% of TVL or yield) | Counterparty risk | Realistic? |
-> |---|---|---|---|---|
-> | Nexus Mutual | Smart contract exploit | ~2.6% of cover/year | Nexus pool solvency | |
-> | InsurAce | Depeg + smart contract | TBD | | |
-> | Protocol reserve fund | All (self-insured) | X% of yield diverted | None (but finite) | |
-> | Explicit disclaimer | None (risk passed to user) | $0 | N/A | |
+> | Mechanism | Risk vectors covered | Cost (% of TVL or yield) | Counterparty risk | Realistic? |\
+> |---|---|---|---|---|\
+> | Nexus Mutual | Smart contract exploit | ~2.6% of cover/year | Nexus pool solvency | |\
+> | InsurAce | Depeg + smart contract | TBD | | |\
+> | Protocol reserve fund | All (self-insured) | X% of yield diverted | None (but finite) | |\
+> | Explicit disclaimer | None (risk passed to user) | $0 | N/A | |\
 > | Hybrid: insurance + reserve + disclaimer | Layered | TBD | | |
 
 **Results** (filled in by team):

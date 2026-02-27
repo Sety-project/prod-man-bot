@@ -1,7 +1,11 @@
+---
+title: Idea Brief
+---
+
 # Idea Brief
 
-> **Pipeline**: Step 1 of 9
-> **Purpose**: Expand a raw idea into a structured brief before any debate begins.
+> **Pipeline**: Step 1 of 9\
+> **Purpose**: Expand a raw idea into a structured brief before any debate begins.\
 > **Created by**: PM Bot (no debate at this stage)
 
 ---
@@ -94,13 +98,13 @@ List the key assumptions embedded in this idea (do not validate them yet — tha
 
 ## Strategic Signals
 
-**Rough alignment with company vision**: Medium — not core blockchain/DeFi, but connects to RegTech (noted as "also viable"), leverages AI expertise, and the beachhead market is crypto companies where we have relationships.
-**Rough alignment with ICP**: Medium — new segment (B2B compliance SaaS), but crypto/blockchain companies as beachhead connects to existing relationships.
-**New capability required**: No — full-stack web (deep), AI/technology (expert access), and regulatory/compliance (resource access) are all in-house. Browser extension development is standard web engineering.
-**Estimated complexity**: Medium — existing Quimby codebase provides acceleration, but browser extension cross-platform compatibility and multi-tenant rule management add complexity.
-**AI replication test**: Unclear — the browser extension + LLM checking layer is replicable in weeks by a competent dev with agentic tooling. The pre-built crypto regulatory rule libraries (MiCA, FCA, VARA, SEC) are the candidate embedded knowledge layer, but rule sets alone can also be copied. The question is whether the combination of regulatory accuracy, jurisdictional depth, and ongoing rule maintenance constitutes durable embedded knowledge — or just a head start.
-**Embedded knowledge signal**: Mixed — the delivery mechanism (browser extension, inline UI) and the checking logic are clearly features. The candidate embedded element is the crypto compliance rule libraries: encoded regulatory expertise across MiCA, FCA, SEC, VARA communication rules, including edge cases, safe harbour language, and jurisdiction-specific requirements. Whether this is genuinely embedded (takes time to accumulate, hard to replicate) or merely a data entry project (fast to copy) needs honest assessment.
-**18-month durability**: Uncertain — AI-native email clients (Copilot in Outlook, Gemini in Gmail) could add native compliance checking by 2027. The browser extension model may be disrupted if platform-native AI handles inline checking. The rule library depth may remain a differentiator if it is maintained ahead of regulatory change (MiCA full enforcement July 2026, ongoing FCA updates). Flag for DA at Step 2.
+- **Rough alignment with company vision**: Medium — not core blockchain/DeFi, but connects to RegTech (noted as "also viable"), leverages AI expertise, and the beachhead market is crypto companies where we have relationships.
+- **Rough alignment with ICP**: Medium — new segment (B2B compliance SaaS), but crypto/blockchain companies as beachhead connects to existing relationships.
+- **New capability required**: No — full-stack web (deep), AI/technology (expert access), and regulatory/compliance (resource access) are all in-house. Browser extension development is standard web engineering.
+- **Estimated complexity**: Medium — existing Quimby codebase provides acceleration, but browser extension cross-platform compatibility and multi-tenant rule management add complexity.
+- **AI replication test**: Unclear — the browser extension + LLM checking layer is replicable in weeks by a competent dev with agentic tooling. The pre-built crypto regulatory rule libraries (MiCA, FCA, VARA, SEC) are the candidate embedded knowledge layer, but rule sets alone can also be copied. The question is whether the combination of regulatory accuracy, jurisdictional depth, and ongoing rule maintenance constitutes durable embedded knowledge — or just a head start.
+- **Embedded knowledge signal**: Mixed — the delivery mechanism (browser extension, inline UI) and the checking logic are clearly features. The candidate embedded element is the crypto compliance rule libraries: encoded regulatory expertise across MiCA, FCA, SEC, VARA communication rules, including edge cases, safe harbour language, and jurisdiction-specific requirements. Whether this is genuinely embedded (takes time to accumulate, hard to replicate) or merely a data entry project (fast to copy) needs honest assessment.
+- **18-month durability**: Uncertain — AI-native email clients (Copilot in Outlook, Gemini in Gmail) could add native compliance checking by 2027. The browser extension model may be disrupted if platform-native AI handles inline checking. The rule library depth may remain a differentiator if it is maintained ahead of regulatory change (MiCA full enforcement July 2026, ongoing FCA updates). Flag for DA at Step 2.
 
 > These are directional signals only — not assessments. The debate in Step 2 will assess them properly. The "Unclear" AI replication test and "Uncertain" 18-month durability are flags for the Devil's Advocate.
 
