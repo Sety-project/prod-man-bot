@@ -3,6 +3,33 @@ import starlight from '@astrojs/starlight';
 import vercel from '@astrojs/vercel';
 import mermaid from 'astro-mermaid';
 import { fileURLToPath } from 'url';
+import { readFileSync, readdirSync, existsSync, statSync } from 'fs';
+import { join, dirname } from 'path';
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+
+function buildProjectSidebarItems() {
+  const projectsDir = join(__dirname, '../projects');
+  let entries;
+  try {
+    entries = readdirSync(projectsDir).filter(name => {
+      try { return statSync(join(projectsDir, name)).isDirectory(); }
+      catch { return false; }
+    });
+  } catch { return []; }
+
+  return entries.map(slug => {
+    let label = slug;
+    const statusPath = join(projectsDir, slug, 'status.json');
+    if (existsSync(statusPath)) {
+      try {
+        const data = JSON.parse(readFileSync(statusPath, 'utf-8'));
+        if (data.project_name) label = data.project_name;
+      } catch {}
+    }
+    return { label, collapsed: true, autogenerate: { directory: `projects/${slug}`, collapsed: true } };
+  });
+}
 
 // Content directories are served via symlinks in src/content/docs/:
 //   projects  -> ../../../../projects
@@ -45,7 +72,11 @@ export default defineConfig({
         {
           label: 'Projects',
           collapsed: true,
-          autogenerate: { directory: 'projects', collapsed: true },
+          items: [
+            { label: 'Dashboard', link: '/projects/' },
+            { label: 'About', link: '/projects/readme/' },
+            ...buildProjectSidebarItems(),
+          ],
         },
       ],
       customCss: ['./src/styles/custom.css'],
