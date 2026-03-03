@@ -1,0 +1,28 @@
+{
+  "project_name": "Confidential Vaults",
+  "project_slug": "confidential-vaults",
+  "current_step": "1",
+  "current_step_name": "Idea Brief",
+  "next_step": "2",
+  "next_step_name": "Problem Statement",
+  "status": "active",
+  "status_reason": "",
+  "updated_at": "2026-03-03",
+  "scorecard": {
+    "filters": {
+      "margin": null,
+      "buildable": null,
+      "wedge": null
+    },
+    "dimensions": {
+      "demand_confidence": null,
+      "strategic_leverage": null,
+      "revenue_velocity": null,
+      "competitive_window": null
+    },
+    "min_score": null,
+    "total_score": null,
+    "classification": null,
+    "scorecard_updated_at": null
+  }
+}
