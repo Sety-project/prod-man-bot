@@ -6,7 +6,9 @@ title: Idea Brief — Confidential Vaults
 
 > **Pipeline**: Step 1 of 9\
 > **Purpose**: Expand a raw idea into a structured brief before any debate begins.\
-> **Created by**: PM Bot (no debate at this stage)
+> **Created by**: PM Bot (no debate at this stage)\
+> **Status**: ✅ Complete — updated post-debate 2026-03-03\
+> **Debate**: CPO (conditional support), PM (support). Ad-hoc: DeFi Expert, Compliance, Tech Lead. See [debate-log.md](debate-log.md).
 
 ---
 
@@ -52,10 +54,13 @@ A seller executes a Dutch Auction for a significant token position — deposits,
 |---|---|---|---|
 | MPC Logical Vault (chosen) | MPC cluster manages thousands of unconnected deposit EOAs; auction logic runs off-chain in confidential compute; FROST signing enables withdrawals from any managed address | Privacy must be infrastructure-level, not just protocol-level; compliance auditability is a hard requirement; Acurast partnership makes this buildable in-house | — (chosen) |
 | ZK Auction Protocol | Auction logic on-chain with ZK proofs hiding individual bid amounts and participation; settlement verifiable on-chain | On-chain verifiability is paramount and trust-minimisation is the core product value; ZK tooling is mature enough for the specific circuit | Requires custom ZK circuit development we don't have in-house; does not hide the existence of the auction or participants' on-chain activity at the contract level |
-| Trusted TEE Enclave (e.g. Intel SGX) | Single trusted hardware environment runs auction logic; simpler than MPC | Faster to MVP; partnership with TEE provider exists; single-point-of-failure is acceptable | Single point of failure is unacceptable for institutional funds; hardware attestation vulnerabilities (speculative execution attacks) represent unacceptable risk |
+| Trusted TEE Enclave (e.g. Intel SGX, AWS Nitro) | Single trusted hardware enclave holds keys and runs auction logic; remote attestation lets users verify code without seeing state | Faster to MVP; 3-month POC constraint is achievable; single-point-of-failure is acceptable for early validation | **Deprioritised for production** — single point of failure and hardware vulnerability history (Plundervolt, SGAxe) erode institutional trust; not the right production target. **Retained as POC architecture** — Tech Lead recommends single TEE for ingress/egress validation before committing to full MPC/FROST |
+| ERC-5564 Stealth Addresses (Umbra) | Standard for one-time stealth deposit addresses using ECDH — recipient derives and owns their deposit address; deposits appear as unrelated EOA transfers; on-chain announcement log enables scanning | Ingress privacy only is sufficient; recipient key ownership is acceptable; on-chain announcement footprint is acceptable | Solves ingress only — egress (withdrawal) is publicly visible on-chain when the recipient spends; no confidential auction logic; no compliance auditor mechanism; custody model (recipient owns key) is incompatible with the MPC pool model required for egress unlinking. Umbra is a direct competitor for the ingress UX but not the full product. |
 | Off-chain OTC / Dark Pool | Traditional dark pool with off-chain matching and on-chain settlement only; no confidential compute | Speed to market is paramount and trust in the operator is sufficient; regulatory environment for dark pools is navigable | Centralised operator trust model; no meaningful differentiation from existing OTC desks; does not use our blockchain infrastructure expertise; low defensibility |
 
 **Shape chosen for this pipeline run**: **MPC Logical Vault on Acurast** — leverages our in-house EVM/protocol expertise, the existing Acurast ecosystem relationship, and FROST distributed key management to avoid single points of failure. Provides infrastructure-level privacy (not just protocol-level), and the Auditor Key pattern gives institutional buyers a compliance-credible answer without compromising the privacy model.
+
+**POC architecture clarification** (added post-Step 1 debate): The Tech Lead has recommended a phased approach — use a single TEE (AWS Nitro) or managed MPC-as-a-service (Lit Protocol) for the POC to validate the ingress/egress privacy mechanics within the 3-month constraint. The full Acurast MPC + FROST design is the Step 7 production target, contingent on three spikes completing (FROST on Etherlink, Acurast SLA confirmation, indexing approach). These are parallel tracks, not sequential gates.
 
 **Analogy check**: The product uses "Logical Vault" — a safety-deposit-box or treasury metaphor. This holds for the concept of securing and managing assets under controlled access. It misleads in one critical way: a traditional vault is a single physical location, while this "vault" is deliberately distributed across thousands of unconnected addresses with no central deposit point. Teams and users should not infer that funds pool at any single address — the entire point is that they don't. The "vault" is logical, not physical or contractual.
 
@@ -67,21 +72,34 @@ A seller executes a Dutch Auction for a significant token position — deposits,
 2. Acurast's MPC compute layer can handle the monitoring and signing requirements at production scale (thousands of deposit addresses, concurrent auctions).
 3. FROST threshold signature scheme is sufficiently mature and audited for production use on Etherlink.
 4. Institutional users (founders, VCs, DAOs) will accept MPC operator trust in exchange for the privacy and compliance auditability the system provides.
-5. The regulatory environment in target jurisdictions permits privacy-preserving auction infrastructure without triggering market manipulation, AML, or disclosure regulations — **highly uncertain; DA will probe hard at Step 2**.
-6. A viable revenue model (per-auction fee or TVL-based) can generate meaningful unit economics at the transaction sizes this targets.
-7. The build is achievable within the 3-month constraint — **flagged as high risk given MPC infrastructure complexity**.
+5. ~~The regulatory environment in target jurisdictions permits privacy-preserving auction infrastructure without triggering market manipulation, AML, or disclosure regulations~~ **Updated post-debate**: U.S. operations are explicitly excluded at MVP — the privacy architecture triggers BSA/FinCEN money transmission exposure analogous to Tornado Cash. Target jurisdiction is UAE (VARA) or Switzerland (FINMA/DLT Act). The Auditor Key must be redesigned as a real-time compliance oracle (not just post-hoc audit access), and KYC must gate deposit address issuance at the MPC layer. Formal legal opinion required before Step 4.
+6. ~~A viable revenue model (per-auction fee or TVL-based) can generate meaningful unit economics~~ **Updated post-debate**: Revenue model is resolved as **basis points on settled auction volume (10–25bps recommended) + minimum floor fee per auction ($2,000–$5,000)**. TVL-based and subscription models ruled out. Remaining open item: fee denominator (USD vs. token-denominated) for illiquid tokens with no reliable price feed.
+7. The build is achievable within the 3-month constraint — **updated risk profile**: Full Acurast MPC + FROST system is unlikely within 3 months without spike results. POC scoped to ingress/egress privacy mechanics only (no auction logic), using a single TEE, is achievable within 3 months.
 8. There is a design partner (named organisation willing to provide early signal) in the founder/VC/DAO token management space accessible through existing ecosystem relationships.
 
 ---
 
 ## Open Questions Before Step 2
 
-1. **Revenue model**: Fee on auction volume, fixed fee per strategy setup, or TVL-based protocol fee? Each has different unit economics and GTM implications — this must be explicit before Step 2.3.
-2. **First customer**: Who specifically is the target early adopter? A named VC fund, a protocol team managing a token unlock, a DAO treasury? The GTM for this product is B2B institutional — we need a channel hypothesis.
-3. **Acurast production readiness**: Is Acurast's MPC infrastructure production-ready at the required scale, or is this dependent on a roadmap delivery? What are the service-level guarantees?
-4. **Regulatory exposure**: Does hiding auction strategy and participant identity conflict with market manipulation disclosure rules, AML/CTF obligations, or securities regulations in any target jurisdiction? This is the highest-risk open question.
-5. **FROST on Etherlink**: Is FROST threshold signature support confirmed and audited on Etherlink? Is there an existing implementation or does this require custom development?
-6. **"Previous document" reference**: Epic 3 in the submitted user stories notes "(Remains largely the same as previous)." Is there a prior architecture or pipeline document that feeds into this project, or is this a fresh start from the idea stage?
+> Status legend: ✅ Resolved | ⚠️ Partially resolved | ❌ Outstanding — blocks Step 2 | 🔧 Outstanding — spike in parallel
+
+**❌ 1. Prior architecture document (Epic 3)**: Epic 3 in the submitted user stories notes "(Remains largely the same as previous)." Is there a prior architecture or pipeline document? If yes, CPO, PM, DeFi Expert, Compliance, and Tech Lead all need to review it before the Problem Statement debate begins — it likely contains state management, settlement mechanics, and auction logic decisions that cannot be changed without replanning. **Blocks Step 2.**
+
+**❌ 2. Bidder discovery mechanism**: How do bidders find auctions in a fully private system? Options are (a) pre-approved bidder registry notified via secure off-chain channel, (b) seller sources their own bidder pool and system handles private execution, or (c) protocol-maintained accredited bidder registry. The answer determines whether "Dutch Auction" is the accurate mechanism or whether "confidential bilateral OTC with settlement" is the honest POC description. **Team must state their hypothesis before Step 2.**
+
+**❌ 3. POC address monitoring scale**: Rough order of magnitude — ~100 deposit addresses or ~100,000? These require different infrastructure approaches. **Team must state before Step 2.**
+
+**⚠️ 4. Revenue model**: Resolved as basis points on settled volume + floor fee. Remaining open item: fee denominator for illiquid tokens with no reliable price feed (USD-denominated vs. token-denominated fee). Must be resolved in Step 2.3.
+
+**✅ 5. Regulatory jurisdiction**: Resolved — UAE (VARA) or Switzerland (FINMA/DLT Act) as operating entity anchor. U.S. explicitly excluded at MVP. Formal legal opinion required before Step 4.
+
+**✅ 6. First customer hypothesis**: Resolved as B2B institutional — founders post-vesting, VC funds managing token portfolios, DAO treasuries. GTM channel hypothesis required at Step 2.
+
+**🔧 7. FROST on Etherlink**: Existing audited implementation vs. custom build is a 6–8 week scope difference. Spike to be run in parallel with Steps 2–2.7.
+
+**🔧 8. Acurast MPC SLAs**: Liveness guarantees and node failure escalation path unconfirmed. Spike to be run in parallel with Steps 2–2.7.
+
+**🔧 9. Address monitoring indexing approach**: Native RPC polling vs. third-party indexer vs. custom Etherlink light client — latency and reliability at POC scale. Spike to be run in parallel with Steps 2–2.7.
 
 ---
 
@@ -94,8 +112,13 @@ A seller executes a Dutch Auction for a significant token position — deposits,
 - **AI replication test**: **No** — this is protocol/infrastructure work with embedded MPC complexity; the value lives in the distributed key architecture and FROST implementation, not in any UI or logic that can be replicated with agentic tooling in a weekend
 - **Embedded knowledge signal**: **Knowledge** — value lives in the MPC key management architecture, FROST threshold signing implementation, Acurast integration, and the audit/compliance model; not purely features
 - **18-month durability**: **Likely** — privacy-preserving financial infrastructure is an infrastructure-level moat; the compliance auditor key pattern is novel and creates a category-defining position; ZK auction tooling will improve but the MPC operator trust model serves different (compliance-heavier) institutions than ZK-first approaches
+- **Regulatory risk signal**: **High** — privacy architecture triggers AML/mixing exposure in U.S. and EU without significant compliance architecture redesign. UAE/Switzerland structuring is the viable path; formal legal opinion is a hard dependency before Step 4. Added post-Step 1 debate.
 
-> **Flag**: High complexity × 3-month constraint is a tension that will need explicit scope surgery at Step 8. The POC cannot be the full system — it must test one core assumption with a minimal infrastructure footprint.
+> **Flags from Step 1 debate**:
+> - High complexity × 3-month constraint requires POC to be scoped to ingress/egress privacy mechanics only — no auction logic at POC stage.
+> - Bidder discovery is an unresolved structural gap: the product is only a Dutch Auction if bidders can find the auction. If they can't, it's a private bilateral settlement system with a price curve. These have different GTM, competitive, and regulatory profiles.
+> - Compliance architecture (KYC gating, sanctions screening, transaction monitoring, Travel Rule) must be designed in from Step 2 — it is not addable later without a full architecture rebuild.
+> - **ERC-5564 / Umbra** is a direct competitor for the ingress UX. The POC (ingress/egress only) will look indistinguishable from Umbra during validation. Step 2.5 demand validation must test the *auction* value proposition specifically — otherwise the team validates a market Umbra already serves. Umbra must appear in the Step 2.3 competitive landscape.
 
 ---
 

@@ -64,6 +64,7 @@ title: "Project Index — Confidential Vaults"
 | **Architecture shape** | MPC Logical Vault on Acurast (production target) / single TEE or Lit Protocol (POC) | Acurast is the right production architecture if spikes pass; POC should validate ingress/egress privacy only, not full auction |
 | **Jurisdiction anchor** | UAE (VARA) or Switzerland (FINMA/DLT Act) | U.S. explicitly excluded at MVP — mixing architecture triggers BSA/FinCEN exposure; formal legal opinion required before Step 4 |
 | **POC hypothesis** | "Does the invisible deposit/withdrawal UX create enough user value to justify building the full auction system?" | Per Tech Lead: POC should test ingress/egress only; auction logic is Step 3–8 work |
+| **ERC-5564 / Umbra** | Not a replacement — architecturally incompatible (recipient owns key vs. MPC owns key); Umbra solves ingress only, not egress or auction. Umbra is the competitive reference for Step 2.3. Demand validation must test the auction value prop, not just the privacy deposit. | Research note — see debate-log.md |
 
 ---
 

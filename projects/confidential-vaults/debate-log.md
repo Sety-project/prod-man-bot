@@ -360,3 +360,52 @@ This is not a permanent architecture — it's a POC-scoped design that tests exa
 The POC question should be: *"Does the invisible deposit/withdrawal UX create enough user value to justify building the full auction system?"* — not *"Does the full auction system work?"*
 
 ---
+
+## Step 1 — Research Note: ERC-5564 Stealth Addresses Comparison
+
+**Date**: 2026-03-03
+**Trigger**: Team asked whether the proposal resembles ERC-5564 and what to consider if so
+
+---
+
+### Finding
+
+The invisible deposit pattern (Epics 1 & 2 — US 1.1, US 1.2) is functionally similar to ERC-5564 (Stealth Addresses). Both generate unique one-time EOA deposit addresses, make on-chain transfers appear as unrelated EOA transfers, and avoid interaction with any known shared contract. Umbra Protocol is the main ERC-5564 production implementation and is a direct line-item competitor for the ingress UX.
+
+**The comparison is meaningful but the products are architecturally incompatible at the custody level.**
+
+| Dimension | ERC-5564 / Umbra | Confidential Vaults |
+|---|---|---|
+| **Who owns the deposit address key** | Recipient — derived from their own spending key (ECDH) | MPC cluster — user never holds the key |
+| **On-chain footprint** | Ephemeral public key posted to calldata per transfer (scannable) | Zero — bare EOA transfer only |
+| **Egress / withdrawal** | Unsolved — spending is a visible on-chain act | Solved — FROST signing from arbitrary unlinked address |
+| **Pooling** | No pool — each stealth address belongs to one recipient | Logical pool — MPC manages shared ledger across users |
+| **Confidential compute** | None — address primitive only | Full auction logic in confidential compute |
+| **Compliance access** | No mechanism | Auditor Key (to be expanded to real-time oracle) |
+
+### Why they can't be merged
+
+ERC-5564 requires the recipient to own the deposit address (key derived from their spending key). Confidential Vaults requires the MPC to own all deposit addresses so it can execute FROST signing for withdrawal unlinking. These custody models are mutually exclusive. The ingress layer cannot simply use ERC-5564 mechanics.
+
+One piece worth investigating in the address monitoring spike: ERC-5564 uses an announcement log (ephemeral pubkey in calldata) so the recipient can scan for transfers rather than watching addresses directly. This is an alternative approach to US 1.3's "monitor thousands of addresses simultaneously" — worth evaluating as part of the indexing approach spike, noting the tradeoff (announcement creates an on-chain data trail the current design avoids).
+
+### Regulatory implication
+
+ERC-5564/Umbra operates with lower regulatory attention than Tornado Cash specifically because there is no pool and the recipient owns their address. Confidential Vaults is a pool — MPC-controlled custody + withdrawal unlinking = mixing in AML terms, regardless of how the ingress looks. The product cannot use "it's like Umbra" as a regulatory framing. The compliance architecture already logged (KYC gating, sanctions screening, transaction monitoring, Travel Rule) applies precisely because of the pooled custody model.
+
+### Competitive implication
+
+Umbra/ERC-5564 should appear in the Step 2.3 competitive landscape. The wedge argument is: Umbra solves ingress privacy for individual transfers; it does not solve egress unlinking, does not support confidential multi-party auction execution, and provides no compliance auditor mechanism.
+
+**Critical demand validation risk**: The POC (scoped to ingress/egress only per Tech Lead recommendation) will look indistinguishable from Umbra to an outside observer during validation. Step 2.5 demand validation must test the *auction* value proposition — not just the privacy deposit — otherwise the team risks validating a market Umbra already serves.
+
+### Impact on pipeline artifacts
+
+| Artifact | Update needed |
+|---|---|
+| `01-idea-brief.md` — Product Shape Disambiguation | Add ERC-5564 stealth addresses as an explicit row — it is a real considered alternative for the ingress layer |
+| `02-problem-statement.md` (Step 2) | Competitive context must reference Umbra; problem statement must be framed around the *auction* problem, not just the privacy deposit |
+| `02.3-quick-business-case.md` (Step 2.3) | Add Umbra to competitive landscape; wedge argument must explicitly differentiate |
+| Address monitoring spike | Evaluate ERC-5564 announcement-log scanning as alternative to watch-N-addresses approach |
+
+---
