@@ -7,7 +7,7 @@
   "next_step_name": "User Stories",
   "status": "awaiting-human",
   "status_reason": "Awaiting Shark Tank panel verdict",
-  "updated_at": "2026-02-27",
+  "updated_at": "2026-03-04",
   "scorecard": {
     "filters": {
       "margin": "pass",
@@ -18,11 +18,22 @@
       "demand_confidence": 3,
       "strategic_leverage": 3,
       "revenue_velocity": 4,
-      "competitive_window": 4
+      "competitive_window": 4,
+      "capital_efficiency": 5,
+      "competitive_intensity": 4
+    },
+    "conviction": {
+      "demand_confidence": "low",
+      "strategic_leverage": "medium",
+      "revenue_velocity": "high",
+      "competitive_window": "high",
+      "capital_efficiency": "high",
+      "competitive_intensity": "medium"
     },
     "min_score": 3,
-    "total_score": 14,
+    "total_score": 23,
     "classification": "strong",
-    "scorecard_updated_at": "2026-02-19"
+    "conviction_adjustment": false,
+    "scorecard_updated_at": "2026-03-04"
   }
 }

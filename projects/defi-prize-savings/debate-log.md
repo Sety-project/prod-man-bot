@@ -82,3 +82,41 @@ Two action packs generated per post-gate rule (Step 2 Conditional verdict trigge
 **Verdict**: Process validated. Memo structure is sound. Before real panel submission: (1) complete Step 2.5 demand validation, (2) resolve Step 2 conditions (especially Task 1 — jurisdiction), (3) PM to revise memo with real data and take a position on User A vs B and product vs feature.
 
 ---
+
+---
+
+## Revalidation — 2026-03-04
+
+**Trigger**: Template drift — `templates/02.3-quick-business-case.md` and `templates/02.7-shark-tank-memo.md` updated; `workflows/idea-to-poc.md` Step 2.3 and 2.7 processes updated. No changes to `company/` or `personas/`.
+
+**Replayed from**: Not a full replay — template drift only. No debates re-run. Demand validation in progress — not disturbed.
+
+**Scope of changes**:
+
+### 02.3-quick-business-case.md — backfilled
+- Human Data Input table added (all blank — team to fill before Step 2.5 results are logged)
+- Market Structure section formalised: Emerging/Fragmented with unoccupied mainstream sub-segment; entry strategy = first-mover category creation
+- MOAT Analysis table (7 rows): Primary moat is TVL flywheel (network effects, Weak→Strong); speed/execution window (Weak→Medium); no data moat, no domain expertise, no regulatory positioning. Primary moat = TVL flywheel; secondary = 18-month speed window.
+- CAC likelihood section added: Low confidence; B2C deposit product means per-user CAC payback of 2–10 years is structural; relevant metric is cost per $1 of TVL acquired, not per-user CAC
+- Two new scorecard dimensions added:
+  - Capital Efficiency: **2 / Medium** — significant upfront (audit $30-100k + 2-3 FTE build); revenue meaningful only at $25M+ TVL; long horizon to break-even
+  - Competitive Intensity: **3 / Medium** — uncontested mainstream UX sub-segment; but code is open source, forkable; PoolTogether covers adjacent segment
+- Conviction ratings added to existing four dimensions; Revenue Velocity conviction = High (we're certain it's a 2)
+- Scorecard: sum 12 → 17; min unchanged at 2 (Revenue Velocity and now also Capital Efficiency); classification unchanged (Conditional)
+- Classification section updated: conviction adjustment not triggered (no Low/Insufficient); data inputs that would change the verdict added
+
+### 02.7-shark-tank-memo.md — regenerated from updated template (test run)
+- UX persona added to header attribution (was missing; UX Panel Prep Notes already existed in Section 13 — now formalised)
+- Conviction indicators `[Evidence: ...]` added throughout: Problem=Medium, Market=Medium, MOAT=Medium, GTM=Low, Financial=Low
+- Quantified impact added to Problem section: $70/year incremental yield on $2k deposit; Premium Bonds mechanic evidence as behavioural proxy
+- MOAT Assessment table added to Solution section (populated from 02.3)
+- Market structure section added to Market Opportunity
+- New vs existing customers section added to GTM: new customers, net new acquisition required; wallet app as post-launch amplifier only
+- Revenue projections restructured to Conservative/Base/Upside with Year 1/Year 2 TVL and revenue; key financial assumptions table added with confidence ratings
+- Infrastructure spend added to break-even analysis
+- Operations Plan section added (Section 12): self-serve support, onboarding flow, scalability constraints, ongoing costs
+- Strategic vs Financial build type section added: Both, with Financial as primary; product-vs-feature question explicitly surfaced for panel; minimum financial return threshold named ($25M+ TVL / 18 months)
+- Panel Review updated: conviction summary table added; scoring dimensions expanded from 8 to 11 (added Capital efficiency, Operations readiness; renamed/updated existing dimensions)
+- [PLACEHOLDER] sections preserved — memo is still not ready for real panel until demand validation complete
+
+**Demand validation**: In progress (awaiting-human). Not disturbed. Testing the right question.

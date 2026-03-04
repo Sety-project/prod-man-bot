@@ -1,3 +1,7 @@
+---
+title: Debate Log — confidential-vaults
+---
+
 # Debate Log — Confidential Vaults
 
 > Running record of all persona debates for this project. Entries appended chronologically.
