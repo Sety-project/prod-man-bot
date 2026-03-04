@@ -103,14 +103,28 @@ prod-man-bot/
 ├── personas/                  The five expert personas used in debates
 ├── workflows/                 Pipeline definition and debate protocol
 ├── templates/                 Templates for every artifact
+├── docs/                      Reference docs (scorecard methodology, pipeline status)
 ├── projects/                  All project work lives here
 │   └── [project-slug]/
 │       ├── 01-idea-brief.md
 │       ├── ...
 │       ├── debate-log.md
 │       └── actions/           Action packs for human-driven work
+├── site/                      Astro + Starlight site — publishes artifacts as browsable HTML
 └── .claude/commands/          Slash command definitions
 ```
+
+---
+
+## Portfolio Site
+
+Project artifacts are published as a browsable documentation site — a portfolio board showing all projects, their pipeline status, scorecard rankings, and linked documents.
+
+- **Stack**: Astro + Starlight, deployed to Vercel
+- **Access**: Password-protected via Vercel Deployment Protection
+- **Local dev**: `cd site && npm install && npm run dev` → http://localhost:4321
+
+See [`site/README.md`](site/README.md) for setup details.
 
 ---
 

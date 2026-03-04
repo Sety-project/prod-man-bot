@@ -3,6 +3,8 @@ import { getCollection } from 'astro:content';
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
+type ConvictionRating = 'high' | 'medium' | 'low' | 'insufficient' | null;
+
 interface Scorecard {
   filters: {
     margin: 'pass' | 'fail' | null;
@@ -14,10 +16,21 @@ interface Scorecard {
     strategic_leverage: number | null;
     revenue_velocity: number | null;
     competitive_window: number | null;
+    capital_efficiency: number | null;
+    competitive_intensity: number | null;
+  };
+  conviction?: {
+    demand_confidence: ConvictionRating;
+    strategic_leverage: ConvictionRating;
+    revenue_velocity: ConvictionRating;
+    competitive_window: ConvictionRating;
+    capital_efficiency: ConvictionRating;
+    competitive_intensity: ConvictionRating;
   };
   min_score: number | null;
   total_score: number | null;
   classification: 'strong' | 'conditional' | 'weak' | null;
+  conviction_adjustment?: boolean | null;
   scorecard_updated_at: string | null;
 }
 
@@ -187,6 +200,8 @@ const DIM_LABELS: Record<string, string> = {
   strategic_leverage: 'SL',
   revenue_velocity: 'RV',
   competitive_window: 'CW',
+  capital_efficiency: 'CE',
+  competitive_intensity: 'CI',
 };
 
 const DIM_TOOLTIPS: Record<string, string> = {
@@ -194,6 +209,8 @@ const DIM_TOOLTIPS: Record<string, string> = {
   strategic_leverage: 'Strategic Leverage',
   revenue_velocity: 'Revenue Velocity',
   competitive_window: 'Competitive Window',
+  capital_efficiency: 'Capital Efficiency',
+  competitive_intensity: 'Competitive Intensity',
 };
 ---
 
