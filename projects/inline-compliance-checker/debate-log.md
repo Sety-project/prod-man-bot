@@ -457,3 +457,33 @@ This passes the business case filter cleanly. The competitive window score (4) i
 - `02.3-quick-business-case.md`: Seat count analysis, pricing model comparison table, revised unit economics and revenue projections
 - `actions/demand-validation.md`: Discussion guide updated — added team size question (Q7), split WTP into open-ended (Q8) and model comparison (Q9), added team size and pricing model fields to results capture
 
+---
+
+## Revalidation — 2026-03-04
+
+**Trigger**: Templates and workflow updated (commit `b5b1da2d` — "Enhance project evaluation templates and workflows"). Changed files: `templates/02.3-quick-business-case.md`, `templates/02.7-shark-tank-memo.md`, `workflows/idea-to-poc.md`. No company context or persona changes.
+
+**Replayed from**: N/A — template drift only. No debates re-run. All content remains valid; missing sections backfilled from updated templates.
+
+**Special condition**: `02.7-shark-tank-memo.md` updated before panel verdict — panel had not yet returned a score. Memo updated to match current template so panel scores against the complete framework.
+
+**Key changes in `02.3-quick-business-case.md`**:
+- **Market Structure section added**: New category (inline crypto compliance) within oligopolistic adjacent market. Platform-native AI (Copilot, Gemini) identified as primary competitive threat in 12–18 months — not current players.
+- **MOAT Analysis table added**: 7-type structured assessment. Primary moat: domain expertise (Version B rule library, Strong) + speed/execution window (MiCA deadline, Strong). No network effects. Switching costs grow over time. Critical dependency: compliance consultant resource must be confirmed for the MOAT to exist.
+- **CAC likelihood added**: ~$0 CAC at beachhead (founder-led warm network). High confidence at beachhead; Medium at scale. DATA GAP for paid acquisition beyond beachhead.
+- **2 new scorecard dimensions**: Capital Efficiency 5/High (zero CAC, existing codebase, >90% margin, <1 month payback — strongest dimension in portfolio). Competitive Intensity 4/Medium (open niche today; platform threat real in 12–18 months).
+- **Conviction ratings added**: Demand Confidence Low (ASSUMED/DEMO data); Strategic Leverage Medium; Revenue Velocity High; Competitive Window High. No conviction adjustment triggered.
+- **Classification confirmed: Strong.** Total score: 23 (was 14). Min: 3 (unchanged).
+
+**Key changes in `02.7-shark-tank-memo.md`**:
+- **Header updated**: UX added as primary author for GTM/adoption sections. Conviction indicator note added (flagging all ASSUMED/DEMO content as Low evidence).
+- **Problem section**: Quantified impact added ($-cost of violations, time cost, bypass rate). Evidence rating: Medium.
+- **Solution section**: Full 7-type MOAT table added (replaces one-paragraph defensibility). Compliance consultant confirmed as hard pre-condition for any Go verdict.
+- **Market section**: Market structure classification added (new category within oligopoly). Evidence rating: Medium.
+- **GTM section**: "New vs existing customers" added (new customers via warm network). Evidence rating: High beachhead / Medium scale.
+- **Business Model section**: Key financial assumptions table added with confidence ratings (80% trial conversion flagged as Low confidence). Evidence rating: Medium.
+- **Section 12 — Build Type added**: Classified as Both (strategic and financial). Strategic: commercialises Quimby investment. Financial: standalone SaaS revenue on own merits. GTM is shared — founder network enables both.
+- **Panel Review updated**: 11 scoring dimensions (was 8). Added Capital Efficiency, Operations Readiness; renamed Competitive differentiation → MOAT & competitive differentiation; renamed Strategic fit → Strategic fit & build type. Added conviction summary table before panel scoring.
+
+**`status.json` updated**: 6-dimension schema. Capital Efficiency: 5/high. Competitive Intensity: 4/medium. Total score: 23. conviction_adjustment: false. Classification: strong (unchanged).
+

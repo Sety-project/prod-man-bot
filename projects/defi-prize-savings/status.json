@@ -7,7 +7,7 @@
   "next_step_name": "Shark Tank Gate",
   "status": "awaiting-human",
   "status_reason": "Demand validation in progress — action packs issued 2026-02-15, team execution pending. 6 Step 2 conditions unresolved, including critical User A vs User B decision and jurisdiction confirmation. Shark Tank memo exists but is test-run only; not ready for real panel until 2.5 complete and conditions resolved.",
-  "updated_at": "2026-02-27",
+  "updated_at": "2026-03-04",
   "scorecard": {
     "filters": {
       "margin": "pass",
@@ -18,11 +18,13 @@
       "demand_confidence": 3,
       "strategic_leverage": 4,
       "revenue_velocity": 2,
-      "competitive_window": 3
+      "competitive_window": 3,
+      "capital_efficiency": 2,
+      "competitive_intensity": 3
     },
     "min_score": 2,
-    "total_score": 12,
+    "total_score": 17,
     "classification": "conditional",
-    "scorecard_updated_at": "2026-02-27"
+    "scorecard_updated_at": "2026-03-04"
   }
 }

@@ -7,7 +7,7 @@
   "next_step_name": "Problem Statement",
   "status": "active",
   "status_reason": "",
-  "updated_at": "2026-03-03",
+  "updated_at": "2026-03-04",
   "scorecard": {
     "filters": {
       "margin": null,
@@ -18,11 +18,22 @@
       "demand_confidence": null,
       "strategic_leverage": null,
       "revenue_velocity": null,
-      "competitive_window": null
+      "competitive_window": null,
+      "capital_efficiency": null,
+      "competitive_intensity": null
+    },
+    "conviction": {
+      "demand_confidence": null,
+      "strategic_leverage": null,
+      "revenue_velocity": null,
+      "competitive_window": null,
+      "capital_efficiency": null,
+      "competitive_intensity": null
     },
     "min_score": null,
     "total_score": null,
     "classification": null,
+    "conviction_adjustment": null,
     "scorecard_updated_at": null
   }
 }

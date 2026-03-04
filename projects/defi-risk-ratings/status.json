@@ -7,7 +7,7 @@
   "next_step_name": "Shark Tank Gate",
   "status": "awaiting-human",
   "status_reason": "Demand validation in progress — action pack issued, awaiting team results",
-  "updated_at": "2026-02-27",
+  "updated_at": "2026-03-04",
   "scorecard": {
     "filters": {
       "margin": "pass",
@@ -18,11 +18,22 @@
       "demand_confidence": 3,
       "strategic_leverage": 4,
       "revenue_velocity": 2,
-      "competitive_window": 3
+      "competitive_window": 3,
+      "capital_efficiency": 4,
+      "competitive_intensity": 3
+    },
+    "conviction": {
+      "demand_confidence": "low",
+      "strategic_leverage": "high",
+      "revenue_velocity": "medium",
+      "competitive_window": "medium",
+      "capital_efficiency": "medium",
+      "competitive_intensity": "medium"
     },
     "min_score": 2,
-    "total_score": 12,
+    "total_score": 19,
     "classification": "conditional",
-    "scorecard_updated_at": "2026-02-23"
+    "conviction_adjustment": false,
+    "scorecard_updated_at": "2026-03-04"
   }
 }

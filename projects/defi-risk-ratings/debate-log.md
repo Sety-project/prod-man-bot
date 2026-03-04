@@ -471,3 +471,26 @@ All three personas confirm the original Step 2 debate verdict under the new AI d
 **New Step 7 requirement**: Reputation dataset must be indexed as a durable, queryable, first-class product asset — not incidentally reconstructable from on-chain events.
 
 **Gate status**: Still Conditional. All original Step 2 conditions remain resolved (see original debate record). No new blockers raised. Project continues at Step 2.5.
+
+---
+
+## Revalidation — 2026-03-04
+
+**Trigger**: Templates and workflow updated (commit `b5b1da2d` — "Enhance project evaluation templates and workflows"). Changed files: `templates/02.3-quick-business-case.md`, `templates/02.7-shark-tank-memo.md`, `workflows/idea-to-poc.md`. No company context or persona changes.
+
+**Replayed from**: N/A — template drift only. No debates re-run. Step 2.3 content remains valid; missing sections backfilled from updated template.
+
+**Key changes in output**:
+
+- `02.3-quick-business-case.md` — five new sections added:
+  1. **Market Structure**: Market classified as Emerging. Exponential.fi identified as the credible pivot threat. Entry strategy: first-mover advantage, speed matters. Evidence: Medium.
+  2. **MOAT Analysis table** (replaces "Defensibility" paragraph): 7-type structured assessment. Primary moat: network effects (Strong). Secondary: domain expertise (Strong). Data moat starts Weak, compounds to Strong over time. Regulatory positioning: None (active liability). Evidence: Medium.
+  3. **CAC likelihood**: Channel = direct B2B outreach to known DeFi protocol teams. Confidence: Medium. DATA GAP flagged: no comparable B2B DeFi risk platform CAC data published.
+  4. **2 new scorecard dimensions**: Capital Efficiency scored 4/Medium conviction (lean build, 95%+ margin, 1–2 month payback). Competitive Intensity scored 3/Medium conviction (no dominant player in specific category; Exponential is the threat if they pivot).
+  5. **Conviction ratings on all 6 dimensions**: Demand Confidence Low; Strategic Leverage High; Revenue Velocity Medium; Competitive Window Medium; Capital Efficiency Medium; Competitive Intensity Medium.
+
+- **Classification**: Conditional — confirmed unchanged. No conviction adjustment triggered (only 1 dimension at Low; rule requires 2+ Low or any Insufficient).
+
+- `status.json` — schema updated to 6-dimension format (added `capital_efficiency: 4`, `competitive_intensity: 3`, full `conviction` object, `conviction_adjustment: false`). Total score updated from 12 to 19.
+
+**What's different vs. previous version**: The MOAT analysis is now structured and explicit where it was previously a single defensibility paragraph. The scorecard is now 6 dimensions (was 4) with conviction ratings. The Shark Tank panel will have materially more context when 02.7 runs — particularly the explicit MOAT table and the Low conviction flag on Demand Confidence.

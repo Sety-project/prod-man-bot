@@ -264,3 +264,24 @@ Both parts must return positive signal for reclassification to Strong.
 **Yes** — all binary filters pass. Classification is Conditional (not Weak). Demand validation is the appropriate next step to resolve the single open question. Generate demand validation action pack immediately.
 
 ---
+
+## Revalidation — 2026-03-04
+
+**Trigger**: Template drift — `templates/02.3-quick-business-case.md` and `templates/02.7-shark-tank-memo.md` updated; `workflows/idea-to-poc.md` Step 2.3 and 2.7 processes updated. No changes to `company/` or `personas/`.
+
+**Replayed from**: Not a full replay — template drift only. No debates re-run.
+
+**Scope of changes**:
+- `02.3-quick-business-case.md` backfilled with missing sections: Human Data Input table, Market Structure analysis, MOAT Analysis table (7 moat types with None/Weak/Strong ratings), CAC likelihood assessment, two new scorecard dimensions (Capital Efficiency: 3/Medium, Competitive Intensity: 4/Medium), conviction ratings on all dimensions, updated Classification section with conviction adjustment logic and data inputs
+- `status.json` updated: scorecard dimensions expanded from 4 to 6; total_score updated from 12 to 19; min_score unchanged at 2
+
+**Key changes in output vs. previous version**:
+- Scorecard sum: 12 → 19 (two new dimensions added; existing scores unchanged)
+- Classification: Conditional (unchanged — conviction adjustment not triggered; no Low/Insufficient dimensions)
+- MOAT assessment now explicit: primary moat is domain expertise (Strong), secondary is switching costs (Weak→Strong over time); no data moat; network effects and ecosystem lock-in are potential long-term moats requiring active BD
+- Evidence confidence ratings added throughout competitive section
+- Revenue projections restructured to Conservative/Base/Upside with Year 1 and Year 2; key financial assumptions table added with confidence ratings; break-even analysis formalised
+
+**Demand validation status**: In progress (awaiting-human). Not disturbed. Validating the same question — no change to what Step 2.5 is testing.
+
+**When 02.7 is generated**: Will use updated template automatically. UX persona now contributes to GTM and adoption sections. Conviction indicators will be included throughout.
