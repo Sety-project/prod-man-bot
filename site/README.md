@@ -1,6 +1,6 @@
 # Product Pipeline — Documentation Site
 
-Astro + Starlight site that publishes PM bot project artifacts as browsable HTML. Access controlled via Vercel Deployment Protection.
+Astro + Starlight site that publishes PM bot project artifacts as browsable HTML.
 
 ## Stack
 
@@ -8,16 +8,14 @@ Astro + Starlight site that publishes PM bot project artifacts as browsable HTML
 - **[Starlight](https://starlight.astro.build)** — docs theme
 - **[@astrojs/vercel](https://docs.astro.build/en/guides/integrations-guide/vercel/)** — Vercel adapter
 
-## Quick Start
+## Quick Start to read documents on your machine
+
+Run these commands in Terminal from the `site` folder:
 
 ```bash
 npm install    # installs deps + creates projects/ symlink
 npm run dev    # http://localhost:4321
 ```
-
-## Access Control
-
-Password protection is configured in the Vercel dashboard — no app-level auth code. See [CLAUDE.md](CLAUDE.md) for details and notes on future Google OAuth migration.
 
 ## Developer Notes
 

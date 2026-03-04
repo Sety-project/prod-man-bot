@@ -120,8 +120,8 @@ prod-man-bot/
 
 Project artifacts are published as a browsable documentation site — a portfolio board showing all projects, their pipeline status, scorecard rankings, and linked documents.
 
-- **Stack**: Astro + Starlight, deployed to Vercel
-- **Access**: Password-protected via Vercel Deployment Protection
+- **Stack**: Astro + Starlight
+- **Access**: Run locally for now
 - **Local dev**: `cd site && npm install && npm run dev` → http://localhost:4321
 
 See [`site/README.md`](site/README.md) for setup details.
