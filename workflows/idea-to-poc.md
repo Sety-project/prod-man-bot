@@ -104,18 +104,21 @@ Teams regularly validate a real problem then discover the market is crowded, the
 - `company/product-principles.md`
 
 **Process**
-1. Bot generates the quick business case using `templates/02.3-quick-business-case.md`
-2. **Competitive landscape**: Name the top 3–5 competitors or alternatives. State their model, pricing, and weakness. Identify the company's specific wedge — why we win.
-3. **Revenue & margin sketch**: Propose a revenue model. Back-of-napkin unit economics at 100 and 1,000 customers. Validate against the 100%+ gross margin constraint. Include a bottom-up TAM estimate (price × addressable segment size).
-4. **Why Now?**: Name the structural shift (technology, regulation, economics, behaviour) that makes this viable now. State what happens if we wait 12 months.
-5. **Strategic fit scorecard**: Score the project across four dimensions (Demand Confidence, Strategic Leverage, Revenue Velocity, Competitive Window) on a 1–5 scale with named anchors. See `docs/scorecard.md` for the scoring methodology.
-6. **Tech Lead gut check**: T-shirt size (S/M/L) for 3-month MVP feasibility. Flag any skills outside the in-house expertise table. Include a Buy/Build/Partner breakdown and minimum viable team.
-7. **Prototype validation assessment** (Tech Lead): Evaluate whether this idea is a candidate for prototype-as-validation at Step 2.5. Recommend a throwaway prototype over traditional demand validation when ALL of the following are true:
-   - The core value prop is **experience-dependent** — users need to interact with it to understand the value (e.g. a visualisation, an interactive tool, a workflow automation)
-   - A working prototype can be built in **≤1 week** with in-house skills and existing tools/APIs
-   - The key validation question is **behavioural** ("will users actually do X?") rather than attitudinal ("do users want X?")
-   If recommended, state: what to build, what to measure, and the 1-sentence validation question it answers. This feeds directly into Step 2.5's technique selection.
-8. Bot classifies the project: **Strong** / **Weak** / **Conditional**
+1. **Data input prompt first**: Before generating, bot presents the human data input table from `templates/02.3-quick-business-case.md`. Team provides what they have — strategic direction, partner relationships, market structure knowledge, pricing assumptions, demand signals already in hand. Bot proceeds after receiving input (even if empty) and marks all inferential claims with `[DATA GAP]` or Low/Insufficient conviction.
+2. Bot generates the quick business case using `templates/02.3-quick-business-case.md`
+3. **Market structure analysis**: Before listing competitors, characterise the shape of the market — monopoly/duopoly, oligopoly, fragmented, emerging, or new category. State what entry strategy that market type implies.
+4. **Competitive landscape**: Name the top 3–5 competitors or alternatives. State their model, pricing, and weakness. Identify the company's specific wedge — why we win.
+5. **MOAT assessment**: Evaluate each moat type (data moat, network effects, switching costs, regulatory positioning, ecosystem lock-in, domain expertise, speed/execution window) — None/Weak/Strong. Identify the primary moat the product is building toward.
+6. **Revenue & margin sketch**: Propose a revenue model. Back-of-napkin unit economics at 100 and 1,000 customers. Validate against the 100%+ gross margin constraint. Include CAC likelihood assessment and bottom-up TAM estimate (price × addressable segment size).
+7. **Why Now?**: Name the structural shift (technology, regulation, economics, behaviour) that makes this viable now. State what happens if we wait 12 months.
+8. **Strategic fit scorecard**: Score the project across **six** dimensions (Demand Confidence, Strategic Leverage, Revenue Velocity, Competitive Window, Capital Efficiency, Competitive Intensity) on a 1–5 scale. Add a conviction rating (High/Medium/Low/Insufficient) alongside each score. See `docs/scorecard.md` for full methodology including conviction ratings.
+9. **Tech Lead gut check**: T-shirt size (S/M/L) for 3-month MVP feasibility. Flag any skills outside the in-house expertise table. Include a Buy/Build/Partner breakdown and minimum viable team.
+10. **Prototype validation assessment** (Tech Lead): Evaluate whether this idea is a candidate for prototype-as-validation at Step 2.5. Recommend a throwaway prototype over traditional demand validation when ALL of the following are true:
+    - The core value prop is **experience-dependent** — users need to interact with it to understand the value (e.g. a visualisation, an interactive tool, a workflow automation)
+    - A working prototype can be built in **≤1 week** with in-house skills and existing tools/APIs
+    - The key validation question is **behavioural** ("will users actually do X?") rather than attitudinal ("do users want X?")
+    If recommended, state: what to build, what to measure, and the 1-sentence validation question it answers. This feeds directly into Step 2.5's technique selection.
+11. Bot classifies the project: **Strong** / **Weak** / **Conditional** — applying a conviction adjustment (downgrade one level) if 2+ scorecard dimensions are Low conviction or any is Insufficient.
 
 **Source traceability**: All factual claims in the business case must include `[Source: ...]` tags. Missing data must be marked `[DATA GAP: what's needed]`. See template for full convention.
 
@@ -127,11 +130,11 @@ Teams regularly validate a real problem then discover the market is crowded, the
 - [ ] **Wedge**: Specific, defensible reason we win vs. top 2 competitors
 
 Classification:
-- **Strong** (all filters pass, no scorecard dimension below 2): Proceed to demand validation
-- **Conditional** (filters pass but business case depends on an assumption demand validation could resolve): Proceed with that specific question framed
+- **Strong** (all filters pass, no scorecard dimension below 2, no conviction adjustment needed): Proceed to demand validation
+- **Conditional** (filters pass but business case depends on an assumption demand validation could resolve, OR conviction adjustment applies): Proceed with the specific question or data gap named
 - **Weak** (any filter fails, or business case is structurally shaky): Kill or park. Do not proceed to demand validation.
 
-**Portfolio ranking**: When multiple projects pass this gate, rank by minimum scorecard dimension (ascending risk), then break ties by sum. See `docs/scorecard.md` for full methodology. This determines the **order** in which projects enter demand validation — strongest bets first.
+**Portfolio ranking**: When multiple projects pass this gate, rank by minimum scorecard dimension (ascending risk), then break ties by sum. Six dimensions total — see `docs/scorecard.md` for full methodology. This determines the **order** in which projects enter demand validation — strongest bets first.
 
 ---
 
@@ -204,10 +207,11 @@ If none of these is achievable, **escalate before proceeding**. Inability to gen
 1. Bot generates the draft shark tank memo using `templates/02.7-shark-tank-memo.md`, populated from prior step outputs
 2. Persona pre-review before human panel (each contributes to their section):
    - **Devil's Advocate** — populates and critiques Section 8 (Regulatory & Legal). Flags any unresolved compliance questions as explicit panel issues. Verdict: No blockers / Conditional / Blocked
-   - **CPO** — populates and critiques Sections 4 (Market), 5 (GTM), 6 (Business Model), 12–13 (Strategic Fit, Adoption). Challenges pricing, margin, and defensibility claims
-   - **Tech Lead** — populates and critiques Section 3 (Solution, Tech review, Audit). Flags any technical unknowns that would affect the 3-month timeline estimate
-   - **PM** — reviews the memo for internal consistency: do all sections align? Are there gaps or contradictions between problem, solution, market, and traction?
-3. Bot outputs a completed memo with persona commentary surfaced as inline "Panel Prep Notes" at the end of each section
+   - **CPO** — populates and critiques Sections 4 (Market), 5 (GTM), 6 (Business Model), 13 (Strategic Fit — including strategic vs financial build type). Challenges pricing, margin, defensibility, and the strategic/financial value split
+   - **Tech Lead** — populates and critiques Section 3 (Solution, Tech review, Audit, MOAT assessment). Flags any technical unknowns that would affect the 3-month timeline estimate
+   - **UX** — populates and critiques Sections 5 (GTM — user, buyer, acquisition), 14 (Adoption Impact — user value prop, ecosystem). Challenges acquisition assumptions and onboarding realism
+   - **PM** — reviews the memo for internal consistency: do all sections align? Are there gaps or contradictions between problem, solution, market, and traction? Also reviews conviction indicators — flags any sections where Low/Insufficient conviction is inconsistent with the overall classification
+3. Bot outputs a completed memo with persona commentary surfaced as inline "Panel Prep Notes" at the end of each section. Each panel prep note includes the persona's conviction rating on their section.
 4. Human panel reviews, scores, and returns a verdict using the Panel Review section of the memo
 5. Bot records the panel verdict and any conditions in `debate-log.md`
 6. If **Go with conditions**: conditions become required inputs to Step 3. Bot tracks them explicitly.
@@ -372,25 +376,7 @@ If none of these is achievable, **escalate before proceeding**. Inability to gen
 
 ## Revalidation
 
-Projects don't exist in a vacuum. Company vision shifts, product principles get refined, target markets narrow or expand, and this workflow itself evolves. When inputs change after a project has started, use `/revalidate [project]` to assess impact and replay affected steps.
-
-**How it works**: The bot uses `git diff` to compare `company/`, `workflows/`, `templates/`, and `personas/` between the commit when the project was last touched and `HEAD`. It maps each change to the pipeline steps that consume that input, then produces an impact assessment with a recommended replay point.
-
-**Four change types**:
-
-| Change type | What it means | What the bot does |
-|---|---|---|
-| **Company context** (vision, principles, target market) | Strategic inputs have shifted — project assumptions may no longer hold | Impact assessment → replay from earliest affected step with full debates |
-| **Personas** (questions, red lines, debate style) | How debates are run has changed — existing debate conclusions may differ under updated lenses | Re-run debates at steps where the changed persona is active (see "When active" in Personas table) |
-| **Workflow** (pipeline process, debate protocol) | Process rules changed — existing steps may have been run under old rules | Flag which steps were run under old rules; recommend re-running if the change is material |
-| **Templates** (artifact structure) | Artifact format evolved — existing artifacts may be missing new sections | Identify missing sections → offer to backfill without re-running debates (template drift) |
-| **AI capability event** (frontier model release, capability jump in a relevant domain) | The AI replication line has moved — products previously above the line may now be below it | Re-run the AI displacement risk assessment in Step 2.3 for any active project in the affected category. If the product is now below the line, treat as a hard revalidation: replay from Step 2 with DA going first. This is not a maintenance task — it is a strategic alert. |
-
-**What's never overwritten**:
-- **Demand validation results** (Step 2.5) — real-world data is preserved; flag if the changed context means the wrong question was tested
-- **Shark Tank verdict** (Step 2.7) — human decisions are preserved; recommend re-presenting to the panel if revalidation suggests the verdict may not hold
-
-**Revalidation is logged** in `debate-log.md` with trigger, replay scope, and key changes in output.
+When company context, personas, workflow, or templates change after a project has started, use `/revalidate [project]` to assess impact and replay affected steps. Demand validation results and Shark Tank verdicts are never overwritten — human decisions are preserved.
 
 See `.claude/commands/revalidate.md` for the full process.
 
@@ -398,112 +384,8 @@ See `.claude/commands/revalidate.md` for the full process.
 
 ## Pipeline Status Tracking
 
-Every project has a `status.json` file in its project folder. This is the machine-readable source of truth consumed by the site app to show pipeline progress across the portfolio. It is created at `/new-project` and updated at every gate transition, step advance, and `/status` call.
+Every project has a `status.json` file. See `docs/pipeline-status.md` for the full schema, status definitions, transition table, and when to write the file.
 
-### Status Schema
+**Quick reference — status values**: `active` | `awaiting-human` | `paused` | `parked` | `killed` | `complete`
 
-```json
-{
-  "project_name": "string",
-  "project_slug": "string",
-  "current_step": "string (e.g. '2.7')",
-  "current_step_name": "string (e.g. 'Shark Tank Gate')",
-  "next_step": "string | null",
-  "next_step_name": "string | null",
-  "status": "active | awaiting-human | paused | parked | killed | complete",
-  "status_reason": "string (one sentence; empty string if no special context needed)",
-  "updated_at": "YYYY-MM-DD",
-  "scorecard": {
-    "filters": {
-      "margin": "pass | fail | null",
-      "buildable": "pass | fail | null",
-      "wedge": "pass | fail | null"
-    },
-    "dimensions": {
-      "demand_confidence": "1–5 | null",
-      "strategic_leverage": "1–5 | null",
-      "revenue_velocity": "1–5 | null",
-      "competitive_window": "1–5 | null"
-    },
-    "min_score": "number | null",
-    "total_score": "number | null",
-    "classification": "strong | conditional | weak | null",
-    "scorecard_updated_at": "YYYY-MM-DD | null"
-  }
-}
-```
-
-**Scorecard field notes:**
-- All `scorecard` fields are `null` until Step 2.3 runs
-- `filters` reflect the three binary gates from `docs/scorecard.md` — any `fail` triggers a `killed` or `parked` status
-- `dimensions` reflect the four 1–5 strategic dimensions; see `docs/scorecard.md` for anchors
-- `min_score` and `total_score` are derived from `dimensions` — used for portfolio ranking
-- `classification` maps to the Step 2.3 gate result: `strong` (all filters pass, no dimension below 2), `conditional` (filters pass but a key assumption remains), or `weak` (any filter fails)
-- `scorecard_updated_at` tracks when scores last changed — updates at Step 2.3 (first population) and Step 2.5 (demand_confidence may update based on real signal)
-- `scorecard` is part of `status.json` so the site app can surface portfolio rankings without reading `02.3-quick-business-case.md`
-
-### Status Definitions
-
-| Status | Meaning | Typical trigger |
-|---|---|---|
-| `active` | In progress, advancing normally | Default; set when any gate passes |
-| `awaiting-human` | Blocked on human action — bot cannot advance without external input | Demand validation launched; Shark Tank memo sent to panel; action pack for unresolved conditions handed off |
-| `paused` | Temporarily halted by team decision — no external blocker | Team explicitly requests a pause |
-| `parked` | Deprioritized; not dead but not being worked — may be revisited | Conditional business case the team isn't ready to pursue; mild Shark Tank conditions the team defers |
-| `killed` | Definitively closed — not to be restarted without entering as a new project | Hard DA blocker unresolved at Step 2; Step 2.3 Weak classification (any filter fails); Shark Tank No-go |
-| `complete` | All pipeline steps done; dev package shipped | Step 9 gate passes |
-
-### Status Transition Table
-
-| Trigger | `status` | `current_step` | `next_step` | Notes on `status_reason` |
-|---|---|---|---|---|
-| `/new-project` — project folder created | `active` | `"1"` | `"2"` | `""` |
-| Step 1 gate passes | `active` | `"1"` | `"2"` | `""` |
-| Step 2 gate passes | `active` | `"2"` | `"2.3"` | `""` |
-| Step 2 hard DA blocker, unresolved | `killed` | `"2"` | `null` | DA's specific blocker in one sentence |
-| Step 2.3 classified Strong | `active` | `"2.3"` | `"2.5"` | `""` |
-| Step 2.3 classified Conditional | `active` | `"2.3"` | `"2.5"` | The assumption demand validation must resolve |
-| Step 2.3 classified Weak (any filter fails) | `killed` | `"2.3"` | `null` | Which filter(s) failed |
-| Step 2.3 Weak but team chooses to park, not kill | `parked` | `"2.3"` | `null` | Why parked rather than killed |
-| Demand validation action pack generated (Step 2.5 begins) | `awaiting-human` | `"2.5"` | `"2.7"` | `"Demand validation in progress"` |
-| Step 2.5 results logged, gate passes | `active` | `"2.5"` | `"2.7"` | `""` |
-| Shark Tank memo sent for panel review | `awaiting-human` | `"2.7"` | `"3"` | `"Awaiting Shark Tank panel verdict"` |
-| Shark Tank panel: Go | `active` | `"2.7"` | `"3"` | `""` |
-| Shark Tank panel: Go with conditions | `active` | `"2.7"` | `"3"` | `"Approved with conditions — see debate-log.md"` |
-| Shark Tank panel: No-go | `killed` | `"2.7"` | `null` | Panel's stated reason (one sentence) |
-| Step 3 gate passes | `active` | `"3"` | `"4"` | `""` |
-| Step 4 gate passes | `active` | `"4"` | `"5"` | `""` |
-| Step 5 gate passes | `active` | `"5"` | `"6"` | `""` |
-| Step 6 gate passes | `active` | `"6"` | `"7"` | `""` |
-| Step 7 gate passes | `active` | `"7"` | `"8"` | `""` |
-| Step 8 gate passes | `active` | `"8"` | `"9"` | `""` |
-| Step 9 complete | `complete` | `"9"` | `null` | `""` |
-| Team explicitly pauses | `paused` | _(unchanged)_ | _(unchanged)_ | Reason for pause |
-| Team explicitly parks | `parked` | _(unchanged)_ | `null` | Reason for parking |
-
-### When to Write `status.json`
-
-Write (create or overwrite) `status.json` whenever:
-- `/new-project` creates the project folder
-- `/status` is called — always refresh to reflect current state
-- `/next-step` advances the pipeline
-- `/finalize` marks a step complete
-- A gate verdict is recorded (pass, fail, conditional)
-- A project is set to `paused`, `parked`, or `killed`
-
-If the current step is ambiguous (e.g. `debate-log.md` is incomplete), write best-effort JSON and set `status_reason` to explain the uncertainty. Never leave `status.json` absent.
-
-### Human `/status` Output
-
-When `/status` is called, also display the human-readable summary:
-
-```
-Project: [name]
-Slug: [project-slug]
-Status: [status]
-Current step: [step number and name]
-Completed steps: [list]
-Outstanding conditions: [any unresolved conditions from debates or Shark Tank panel]
-Outstanding questions: [any unresolved escalations requiring user input]
-Next action: [specific thing that must happen to advance]
-```
+**Write `status.json` whenever**: a gate verdict is recorded, `/next-step` or `/finalize` is called, `/status` is called, or a project is paused/parked/killed. Never leave it absent.
