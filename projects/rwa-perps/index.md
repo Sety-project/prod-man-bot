@@ -1,3 +1,7 @@
+---
+title: Project Index — RWA Perps
+---
+
 # RWA Perps — Project Index
 
 _Last updated: 2026-03-06_

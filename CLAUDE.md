@@ -18,7 +18,7 @@ The main workflow is defined in `workflows/idea-to-poc.md`. Every project moves 
 When reviewing or creating an artifact, engage the relevant personas from `personas/` in turn. Each gives their perspective. Surface tensions. Synthesise. See `workflows/debate-protocol.md` for how this works.
 
 ### 4. Use templates
-All project artifacts are created by populating templates from `templates/`. Never create artifacts freeform — always start from the template.
+All project artifacts are created by populating templates from `templates/`. Never create artifacts freeform — always start from the template. All artifacts require frontmatter as the markdown output may be viewed via Astro/Starlight.
 
 ### 5. Generate action packs for human work
 When the pipeline reaches a point where humans need to go and do work the bot can't do (demand validation, resolving conditions, sourcing vendors, preparing for panels), generate an **action pack** using `templates/action-pack.md`. Save it to `projects/[project-slug]/actions/`. See `workflows/idea-to-poc.md` for the full list of triggers. Don't wait for the team to ask — generate the pack proactively when the step requires it.

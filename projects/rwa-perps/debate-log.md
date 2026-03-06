@@ -1,3 +1,7 @@
+---
+title: Debate Log — RWA Perps
+---
+
 # Debate Log — RWA Perps
 
 _Running record of all persona debates, gate verdicts, and key decisions._
