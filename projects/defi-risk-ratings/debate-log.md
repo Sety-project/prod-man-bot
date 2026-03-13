@@ -10,6 +10,24 @@ title: Debate Log
 
 ---
 
+## Revalidation — 2026-03-13
+
+**Trigger**: Workflow and template changes (shape interdependence classification added to Step 1/2; competitive-intel integration formalised in Step 2.3 workflow). Uncommitted competitive-intel data (`competitive-intel/`, generated 2026-03-11) available post-last-touch commit.
+
+**Replayed from**: Step 2.3 (business case). Steps 1 and 2 were template drift only (backfilled without replay). Steps 2.5+ are untouched — demand validation human data preserved.
+
+**Key changes in output**:
+- `01-idea-brief.md`: Shape relationship field backfilled — **Independent**. No debate impact.
+- `02-problem-statement.md`: Two evidence items upgraded using competitive-intel. "Audit accountability" evidence strengthened with CertiK/Swaprum/Merlin DEX/Arbix Finance case data [Source: Halborn, DL News]. "Users find current risk info insufficient" upgraded from Assumed to **Partially Validated** (supply-side documentation from Zellic, Halborn — not yet direct user research).
+- `02.3-quick-business-case.md`: Two new competitors added: **RedStone/Credora** (High threat — live on Morpho, S&P/Coinbase Ventures backed, committee consensus model with no staking/slashing) and **Chaos Labs** (Medium-High threat — $55M Series A, risk oracle infrastructure on Aave/GMX). Exponential entry updated: added conflict-of-interest framing (20bps on trades from rated protocols). Gauntlet entry updated: vault curation pivot, $1B+ Morpho Vaults, moving up-market. Market structure upgraded to **Emerging → Accelerating**. MOAT network effects entry annotated: Exponential's DeFiLlama distribution advantage matters during cold start. Competitive Window urgency note added (score unchanged at 3). Why Now updated: first-mover claim qualified — Credora on Morpho before us, differentiation is accountability mechanism not timing.
+- `actions/demand-validation.md`: Morpho promoted to priority #1 outreach target (Credora already live). "Already have Credora" objection response added. B2B pitch updated with conflict-of-interest angle. Customer language guidance added to Task 2 (lead with "audits aren't enough," avoid "stake-backed" jargon). Code4rena and Sherlock added to Task 4 supply-side outreach.
+
+**Demand validation note**: The willingness-to-pay question is now more pointed than originally framed. It is no longer "will you pay for risk ratings?" but "will you pay for stake-backed ratings when you can get consensus-based ratings for free or cheaper (Credora)?" This is a harder question and the team should expect it. [Source: competitive-intel/pipeline-impact.md §2]
+
+**Scorecard status**: Unchanged. Classification remains Conditional. No dimension scores changed — competitive-intel confirmed the analysis, added urgency, and added two competitors, but did not change the fundamental commercials or wedge. Competitive Window urgency is a qualitative flag, not a score change.
+
+---
+
 ## Step 1 — Idea Brief
 
 ### Debate: Idea Brief — Step 1

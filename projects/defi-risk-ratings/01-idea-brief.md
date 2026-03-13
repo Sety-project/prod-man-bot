@@ -59,6 +59,9 @@ DeFi users regularly lose funds due to protocol exploits, rug pulls, and poorly 
 | Subscription intelligence platform | Centralised research team publishes ratings; users pay subscription for access | Quality of analysis is the value driver, not accountability of analyst | Reproduces the exact incentive misalignment we're trying to fix — analysts are paid regardless of outcome |
 | Smart contract insurance | Users pay premiums; insurer pays out on covered exploit losses | Users want financial protection against loss, not better information | Different product category — solves downstream consequence (loss) rather than upstream problem (bad information) |
 
+**Shape relationship**: Independent
+> Three distinct alternative product types — each has standalone value and could be a separate project. Picking one doesn't require the others to exist. Deprioritised shapes are parked, not dependencies. No cold start or bootstrap constraint between them.
+
 **Shape chosen for this pipeline run**: On-chain staking/slashing marketplace. Only this shape creates structural incentive alignment — the mechanism requires the rater to have financial skin in the game, which is impossible to replicate off-chain or in a subscription model.
 
 **Analogy check**: No explicit product analogy used in the 1-liner. The mechanism draws parallels to Ethereum PoS slashing and prediction markets — these are useful technical precedents, not misleading analogies. The risk analogy to watch: "like Certik but with skin in the game." This misleads by anchoring to audits (one-off, protocol-facing, paid by the auditee) rather than ongoing, user-facing, crowd-sourced risk intelligence. Avoid in marketing and positioning.

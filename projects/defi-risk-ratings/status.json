@@ -6,8 +6,10 @@
   "next_step": "2.7",
   "next_step_name": "Shark Tank Gate",
   "status": "awaiting-human",
-  "status_reason": "Demand validation in progress — action pack issued, awaiting team results",
-  "updated_at": "2026-03-04",
+  "status_reason": "Demand validation in progress — action pack updated with competitive-intel (Credora/Morpho priority, objection prep, customer language). Awaiting team results.",
+  "updated_at": "2026-03-13",
+  "last_revalidated_at": "2026-03-13",
+  "revalidation_note": "02.3 updated with competitive-intel (Credora/RedStone, Chaos Labs). Steps 1+2 template drift backfilled. Scorecard unchanged.",
   "scorecard": {
     "filters": {
       "margin": "pass",

@@ -28,6 +28,12 @@ We're building an on-chain risk rating platform where independent analysts ("Ris
 1. **Rating consumers** (Segment 2 — crypto-native DeFi power users): Would they check risk scores before deploying capital?
 2. **B2B protocol partners** (Segment 6): Would they pay $500–$2K/month to embed risk scores in their UI?
 
+> **Competitive-intel update (2026-03-13)**: Two new competitors discovered since this action pack was generated.
+> - **RedStone/Credora** is live on Morpho and Spark with B2B risk ratings — already first-mover on our primary integration target. Morpho outreach should be priority #1, not one name among many. The question is no longer "will Morpho integrate risk ratings?" but "will Morpho integrate a *second* risk ratings provider, and does our stake-backed mechanism beat Credora's committee consensus for their users?"
+> - **Chaos Labs** ($55M Series A) is building risk oracle infrastructure live on Aave and GMX. Protocol-internal today, potentially user-facing within 12 months. Not a current direct competitor but adds urgency.
+> - **Exponential.fi** now earns 20bps on trades from protocols it rates — a structural conflict of interest that is a positioning asset for us.
+> These findings affect **Task 1 protocol outreach** (priority re-ordering, Credora objection prep) and **Task 2 user conversation scripts** (customer language guidance). See notes in each task below.
+
 ---
 
 ## Tasks
@@ -44,28 +50,32 @@ We're building an on-chain risk rating platform where independent analysts ("Ris
 
 **Instructions**:
 
-1. Identify 8–10 target protocols across these categories:
-   - **Lending protocols** (Aave, Compound, Morpho, Euler) — risk scores are directly relevant to their users' collateral decisions
-   - **Aggregators/dashboards** (DeBank, Zapper, DeFiLlama) — already display protocol info, risk scores are a natural add
-   - **DEX aggregators** (1inch, Paraswap, CoW Swap) — could surface risk alongside route options
-   - **Yield aggregators** (Yearn, Beefy) — risk is the #1 user concern for yield strategies
+1. Identify 8–10 target protocols. **Prioritise in this order** (updated 2026-03-13 based on competitive-intel):
+   - **Priority 1 — Morpho** and Morpho vault curators: Credora/RedStone is already integrated here. This is the single most important conversation. If Morpho curators are satisfied with Credora, we need to know now — before committing to a Morpho-first integration strategy.
+   - **Priority 2 — Lending protocols without Credora coverage** (Aave, Compound, Euler, Spark): Most likely to be evaluating or planning risk score integration.
+   - **Priority 3 — Aggregators/dashboards** (DeBank, Zapper, DeFiLlama): Already display protocol info, risk scores are a natural add.
+   - **Priority 4 — DEX and yield aggregators** (1inch, Yearn, Beefy): Risk is relevant but integration is secondary.
 2. Reach out to BD/partnership contacts at each. Use the pitch below.
 3. Ask these specific questions:
    - Do your users ask about protocol risk before depositing? How do you handle that today?
+   - **Are you currently using or evaluating Credora by RedStone for risk ratings? If so, what would make you consider an alternative?** _(New — critical for Morpho and any protocol that may have already been approached by RedStone)_
    - Would you embed a third-party risk score in your UI if it was stake-backed (analysts have skin in the game)?
    - What would you pay for an API that provides continuously updated, stake-backed risk ratings? (Anchor: $500–$2K/month)
    - What would make you say no?
 4. Record responses verbatim where possible. "Interested" is not enough — we need specifics on what they'd pay and why.
+5. **If you get a "we already have Credora" response**: don't treat this as a rejection. Ask: "Credora's committee model has no financial skin in the game — the raters aren't accountable if they miss something. Does that matter to you or your users?" This tests whether our wedge lands against a live alternative.
 
 **Draft material**:
 
 > **Outreach pitch (adapt per protocol)**:
 >
-> We're building an on-chain risk rating platform for DeFi protocols. Unlike static audits, our ratings are continuously updated by independent analysts who stake their own capital behind their assessments — if they rate a protocol as safe and it gets exploited, they get slashed. Think "skin-in-the-game Moody's for DeFi."
+> We're building an on-chain risk rating platform for DeFi protocols. Unlike static audits — or centralised platforms that earn fees from the protocols they rate — our analysts stake their own capital behind their assessments. If they rate a protocol as safe and it gets exploited, they get slashed. No conflict of interest. No unaccountable opinions.
 >
 > We're exploring offering this as an API/widget that protocols can embed in their UIs — so your users see a live, stake-backed risk score before they deposit. Early pricing is $500–$2K/month depending on integration depth.
 >
 > Would this be useful for your users? We're in validation — happy to jump on a 15-min call to get your take on whether this solves a real problem for your platform.
+>
+> _(Use this angle specifically with Morpho / protocols that may have Credora)_: "You may already have seen Credora's integration via RedStone. Their committee model is an improvement on static audits — but the raters have no financial accountability; they're paid regardless of outcome. We're building the version where raters lose capital if they miss something. We'd love to understand whether that distinction matters to your users."
 
 **Results** (filled in by team):
 
@@ -103,6 +113,13 @@ We're building an on-chain risk rating platform where independent analysts ("Ris
    - If there was a platform where independent analysts staked their own money behind their risk ratings — so they lose capital if they miss a risk — would you check it before deploying? Would it change your allocation?
    - Would you pay for access, or would you expect it to be free? If paid, what's it worth? (Monthly, per-query, etc.)
 3. Record verbatim quotes — especially anything that reveals behaviour, not just opinion.
+
+> **Customer language guidance (updated 2026-03-13)**: Research confirmed specific language patterns used by DeFi users. Apply these in interviews:
+> - **Lead with**: "audits aren't enough" / "how do you know who to trust?" — let users articulate the gap before introducing our mechanism
+> - **Avoid leading with**: "stake-backed" — not yet established as user vocabulary in DeFi risk context; will sound like jargon to non-technical users
+> - **Don't assume**: "skin in the game" resonates — test it, don't lead with it
+> - **Listen for**: "process quality" (DefiSafety vocabulary), "risk score" (generic, multi-platform), "TVL as trust signal" (users' informal risk proxy) — these tell you which frame the user is already in
+> - **Watch for**: evidence that users actually check risk platforms before deploying (currently not validated in research — no evidence found that DeFi users consistently reference Exponential, DefiSafety, or any risk platform before deployment)
 
 **Results** (filled in by team):
 
@@ -192,7 +209,7 @@ We're building an on-chain risk rating platform where independent analysts ("Ris
 **Instructions**:
 
 1. Identify 5–8 potential Risk Managers from:
-   - Immunefi bug bounty leaderboard participants
+   - **Immunefi, Code4rena, and Sherlock** bug bounty leaderboard participants — competitive-intel confirmed these communities are the most natural Risk Manager candidates (independent researchers already monetising security expertise, comfortable with financial accountability) [Source: competitive-intel, 2026-03-11]
    - Independent security researchers who publish audits or post-mortems
    - DeFi analysts with published research (Mirror, Substack, Dune)
    - Former auditors from recognised firms
