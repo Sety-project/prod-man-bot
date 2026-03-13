@@ -52,6 +52,11 @@ title: Idea Brief
 | [Shape B] | | | [brief reason] |
 | [Shape C] | | | [brief reason] |
 
+**Shape relationship**: Independent / Complementary / Interdependent
+> - **Independent** — each shape has standalone value and could be a separate project. Pick one, park the other.
+> - **Complementary** — each shape works alone, but together they compound the moat or network effect. State the combined value thesis: [why together is stronger]. Note v2 sequencing: [which shape is phase 1 and why].
+> - **Interdependent** — neither shape delivers its core value proposition without the other. Name the cold start problem: [which side must exist first / what is the minimum viable version of each side needed to test the hypothesis / what does the bootstrap strategy look like]. Flag this explicitly — it is a structural constraint on POC scope and demand validation design.
+
 **Shape chosen for this pipeline run**: [Name + one-sentence rationale — why this shape, for this problem, for this company, now]
 
 **Analogy check**: [If the 1-liner used an analogy — where does it hold, where does it mislead? If no analogy was used, write "None."]
