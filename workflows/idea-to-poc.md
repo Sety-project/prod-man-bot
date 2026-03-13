@@ -98,18 +98,22 @@ Some pipeline steps require the team to go and do work that the bot cannot do �
 
 Teams regularly validate a real problem then discover the market is crowded, the margins don't work, or the company has no wedge. This step catches that before humans lift a finger.
 
+> **Optional enrichment — run `/startup-competitors` before this step for deeper competitive analysis.**
+> The command reads your Step 1 and 2.x artifacts and runs three waves of live research (competitor profiles + pricing, customer sentiment mining, GTM signals), saving output to `projects/[slug]/competitive-intel/`. If competitive-intel is present when Step 2.3 runs, it will be used to populate and pressure-test the competitive landscape, MOAT assessment, and wedge sections — replacing or enriching the bot's inferred analysis with researched data. Running it before Step 2.3 is recommended for any market where the competitive picture is unclear or the team lacks direct domain familiarity.
+
 **Inputs**
 - `02-problem-statement.md`
 - `company/vision.md` (strategic bets, margin constraints, expertise table)
 - `company/target-market.md` (market entry mode, segment fit)
 - `company/product-principles.md`
+- `competitive-intel/` (optional — if present, use as primary source for competitive landscape, MOAT, and wedge sections)
 
 **Process**
 1. **Data input prompt first**: Before generating, bot presents the human data input table from `templates/02.3-quick-business-case.md`. Team provides what they have — strategic direction, partner relationships, market structure knowledge, pricing assumptions, demand signals already in hand. Bot proceeds after receiving input (even if empty) and marks all inferential claims with `[DATA GAP]` or Low/Insufficient conviction.
 2. Bot generates the quick business case using `templates/02.3-quick-business-case.md`
 3. **Market structure analysis**: Before listing competitors, characterise the shape of the market — monopoly/duopoly, oligopoly, fragmented, emerging, or new category. State what entry strategy that market type implies.
-4. **Competitive landscape**: Name the top 3–5 competitors or alternatives. State their model, pricing, and weakness. Identify the company's specific wedge — why we win.
-5. **MOAT assessment**: Evaluate each moat type (data moat, network effects, switching costs, regulatory positioning, ecosystem lock-in, domain expertise, speed/execution window) — None/Weak/Strong. Identify the primary moat the product is building toward.
+4. **Competitive landscape**: Name the top 3–5 competitors or alternatives. State their model, pricing, and weakness. Identify the company's specific wedge — why we win. **If `competitive-intel/competitors-report.md` and `competitive-intel/competitive-matrix.md` exist, use them as the primary source here — pull confirmed data and flag where research has upgraded or challenged prior assumptions.**
+5. **MOAT assessment**: Evaluate each moat type (data moat, network effects, switching costs, regulatory positioning, ecosystem lock-in, domain expertise, speed/execution window) — None/Weak/Strong. Identify the primary moat the product is building toward. **If `competitive-intel/` is present, use switching cost analysis, GTM signal data, and sentiment mining to calibrate moat strength ratings.**
 6. **Revenue & margin sketch**: Propose a revenue model. Back-of-napkin unit economics at 100 and 1,000 customers. Validate against the 100%+ gross margin constraint. Include CAC likelihood assessment and bottom-up TAM estimate (price × addressable segment size).
 7. **Why Now?**: Name the structural shift (technology, regulation, economics, behaviour) that makes this viable now. State what happens if we wait 12 months.
 8. **Strategic fit scorecard**: Score the project across **six** dimensions (Demand Confidence, Strategic Leverage, Revenue Velocity, Competitive Window, Capital Efficiency, Competitive Intensity) on a 1–5 scale. Add a conviction rating (High/Medium/Low/Insufficient) alongside each score. See `docs/scorecard.md` for full methodology including conviction ratings.
