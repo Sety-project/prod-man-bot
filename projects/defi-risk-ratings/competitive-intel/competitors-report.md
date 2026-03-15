@@ -2,6 +2,7 @@
 title: "Competitive Intelligence Report — DeFi Risk Ratings"
 project: defi-risk-ratings
 generated: 2026-03-11
+updated: 2026-03-15
 pipeline_step: competitive-research
 ---
 
@@ -9,47 +10,88 @@ pipeline_step: competitive-research
 
 > **Research waves**: A (Competitor Profiles + Pricing), B (Customer Sentiment), C (GTM & Strategic Signals)\
 > **Seed competitors from 02.3**: Exponential.fi, DefiSafety, Gauntlet, L2Beat, Certik/Trail of Bits/OpenZeppelin\
-> **New competitors discovered**: RedStone/Credora (material), Hypernative (adjacent), Zellic (adjacent)\
+> **New competitors discovered (Wave A/B)**: RedStone/Credora (material), Hypernative (adjacent), Zellic (adjacent)\
+> **New competitors added (2026-03-15 update)**: Sherlock Protocol (Tier 1 — highest priority), Nexus Mutual (Tier 1), ShredPay (Tier 2 — March 2026 entrant), S&P Global DeFi ratings (Tier 3), UMA Protocol (infrastructure), InsurAce/Unslashed/Risk Harbor (adjacent insurance)\
 > **All claims tagged**: [Data] / [Estimate] / [Assumption]
+
+---
+
+## ⚠️ Critical Correction (2026-03-15)
+
+**The wedge claim "We are the only platform where the risk assessor loses money if they're wrong" is factually incorrect.**
+
+Two significant competitors were missing from the original research and both deploy staking/slashing mechanics:
+
+1. **Sherlock Protocol** — security experts ("Watsons") stake USDC behind smart contract security assessments. Stakers are slashed if a covered protocol is exploited. Ranked #1 Web3 security provider (Feb 2026).
+2. **Nexus Mutual** — NXM token holders stake capital on individual protocol risk assessments. Stakers are slashed (coverage drawn down) if a qualifying exploit occurs. Paid out $95K+ in claims following Stream Finance collapse (late 2025).
+
+**The correct, scoped wedge is:**
+> "We are the only **generalised, multi-dimensional, consumer-readable risk ratings marketplace** with staked analyst accountability. Sherlock is smart contract audit coverage (binary, code-exploit-only, B2B). Nexus Mutual is insurance (no explicit ratings output, no consumer scores). Neither produces readable, multi-dimensional risk ratings embeddable in a UI or actionable by a consumer. We do — with the same financial accountability."
+
+The structural differentiation is still real and defensible — but it must now be framed precisely. See updated Wedge Validation section below.
 
 ---
 
 ## Market Concentration
 
-**Classification: Emerging → Accelerating**
+**Classification: Emerging → Contested**
 
-The DeFi risk assessment market was correctly classified as "Emerging" in the 02.3 quick business case (Feb 2026). That framing remains valid for the "stake-backed incentive-aligned ratings" sub-category, which has no dominant player and no competitor deploying staking/slashing mechanics.
+The DeFi risk assessment market was classified as "Emerging" in the 02.3 quick business case (Feb 2026). That framing needs to be updated for the "stake-backed incentive-aligned ratings" sub-category specifically: **two competitors already use staking/slashing mechanics** (Sherlock, Nexus Mutual), and a third algorithmic consumer-facing ratings product launched in March 2026 (ShredPay).
 
-However, the broader adjacency is moving faster than the Feb 2026 assessment assumed. Three significant signals since the 02.3 was written:
+The broader "generalised, consumer-readable, multi-dimensional risk ratings with staked accountability" sub-category remains effectively unclaimed. But the prior "no competitor deploys staking/slashing" claim is no longer valid.
 
-1. **RedStone acquired Credora (Sep 2025)** — combining an oracle layer with a consensus-based credit rating platform, already live on Morpho and Spark [Data: CoinDesk, Sep 2025]. This is a direct B2B integration competitor that wasn't in the 02.3 analysis.
-2. **Gauntlet pivoted from B2B risk consulting to vault curation** — they now manage $1B+ in Morpho Vaults and partnered with Apollo/Securitize for RWA strategies. They are moving toward the end-user product layer [Data: Gauntlet 2025 Recap].
-3. **Exponential.fi added investment platform + API** — their build page now positions them as "one API for all of DeFi," directly competing for the B2B integration revenue stream we're targeting [Data: exponential.fi/build].
+Additional signals since the 02.3 was written:
 
-The market remains fragmented (no dominant player), but consolidation vectors are forming. The "stake-backed" sub-category window is still open. **Urgency is higher than the Feb 2026 assessment indicated.**
+1. **RedStone acquired Credora (Sep 2025)** — combining an oracle layer with a consensus-based credit rating platform, already live on Morpho and Spark [Data: CoinDesk, Sep 2025]. Direct B2B integration competitor.
+2. **Gauntlet pivoted from B2B risk consulting to vault curation** — now managing $1B+ in Morpho Vaults [Data: Gauntlet 2025 Recap].
+3. **Exponential.fi added investment platform + API** — "one API for all of DeFi" positioning [Data: exponential.fi/build].
+4. **S&P Global issued its first DeFi credit rating** — NexusLend rated 'BBB-' Investment Grade (Dec 2025) — institutional validation that credible third-party DeFi risk assessment is a real market [Data: CoinDesk, Dec 2025].
+5. **ShredPay launched** (March 2026) — consumer-facing, algorithmic on-chain risk scoring across protocols, pools, and user positions. New direct entrant.
 
-**`[Evidence: Medium-High]`** — based on directly verifiable product launches, acquisition announcements, and partnership press releases from Sep 2025–Mar 2026.
+The market remains fragmented, but competitive acceleration has increased. **Urgency is higher than the Feb 2026 assessment indicated — and the competitive landscape is more complex than the prior research showed.**
+
+**`[Evidence: Medium-High]`** — based on directly verifiable product launches, acquisition announcements, and pricing pages from Sep 2025–Mar 2026.
 
 ---
 
 ## Key Players
 
+### Tier 1 — Most Direct Competitors (Staking/Slashing Mechanics)
+
 | Competitor | Threat Level | Funding | Model | Primary Weakness | In 02.3? |
 |---|---|---|---|---|---|
-| **Exponential.fi** | **High** | $14M (Paradigm, 2022) [Data] | Free ratings; 20bps trade fee; enterprise API (custom pricing) | No financial accountability; centralised team | Yes |
-| **RedStone/Credora** | **High** | RedStone: undisclosed; Credora backed by Coinbase Ventures, S&P, Hashkey [Data] | B2B oracle-integrated risk ratings; committee consensus methodology | No staking/slashing — raters have no skin in the game | **No — new finding** |
+| **Sherlock Protocol** | **High** | Undisclosed [Data gap] | Security experts (Watsons) conduct audit contests; separate USDC staker pool backs coverage and is slashed up to 50% on valid exploit claims. End-to-end lifecycle coverage (audit + monitoring + coverage). [Data: docs.sherlock.xyz] | Scope is binary smart contract exploit coverage only — not generalised multi-dimensional risk ratings. No consumer-facing score. Watsons are auditors; slashing falls on USDC stakers, not auditors personally. | **No — critical omission** |
+| **Nexus Mutual** | **High** | ~$100M+ protocol TVL [Estimate] | NXM holders stake capital against individual protocol risk pools, earning premiums; stakers slashed when valid exploit claims are paid (50% from protocol-specific stake, 50% socialised). Paid ~$95K claims after Stream Finance operational collapse (Nov 2025). [Data: nexusmutual.io/blog] | Framed as insurance, not ratings — no explicit consumer-facing risk score or grade. Any NXM holder can stake; no curated analyst layer. Coverage capacity is an implicit risk signal, not a legible ratings product. | **No — critical omission** |
+
+### Tier 2 — Strong Adjacent Competitors (Partial Overlap)
+
+| Competitor | Threat Level | Funding | Model | Primary Weakness | In 02.3? |
+|---|---|---|---|---|---|
+| **Exponential.fi** | **High** | $14M (Paradigm, 2022) [Data] | Free ratings; 20bps trade fee; enterprise API (custom pricing) | No financial accountability; centralised team; structural conflict of interest (earns fees from protocols it rates) | Yes |
+| **RedStone/Credora** | **High** | RedStone: undisclosed; Credora backed by Coinbase Ventures, S&P, Hashkey [Data] | B2B oracle-integrated risk ratings; committee consensus methodology | No staking/slashing — raters have no skin in the game | Added 2026-03-13 |
+| **ShredPay** | **Medium** | Undisclosed; founded by former OKX legal/policy executives [Data: CoinDesk, Mar 2026] | Consumer-facing algorithmic on-chain risk scores for DeFi protocols and yield products. Launched March 11, 2026. | Algorithm-only — no staking, no analyst accountability. No financial skin in the game. | **No — new finding (Mar 2026 launch)** |
 | **Gauntlet** | **Medium** | Undisclosed [Data gap] | Vault curation + institutional DeFi management; B2B protocol risk consulting | Serves institutions, not retail power users; $1M+/yr pricing excludes retail | Yes |
+| **Chaos Labs** | **Medium** | $55M Series A (Galaxy, PayPal Ventures) [Data] | Edge Risk Oracle live on Aave, GMX, Ethena — real-time automated risk parameter management for protocols | Protocol-internal today; different buyer (protocols, not users); no consumer-facing scores | Added 2026-03-13 |
 | **Hypernative** | **Medium (adjacent)** | $65M+ total ($40M Series B, Jun 2025) [Data] | Real-time exploit detection and alert; B2B protocol monitoring | Reactive (monitors attacks in progress), not prospective (risk before deployment) | No |
+
+### Tier 3 — Partial Competitors / Adjacent Players
+
+| Competitor | Threat Level | Funding | Model | Primary Weakness | In 02.3? |
+|---|---|---|---|---|---|
+| **S&P Global (Sky Protocol rating)** | **Low (validates market)** | N/A — TradFi incumbent | Issued first-ever DeFi protocol credit rating: Sky Protocol (formerly MakerDAO) rated B- (Aug 2025). [Data: CoinDesk, Aug 2025] | Centralised, traditional agency; no staking; paid regardless of accuracy. Entry signals institutional demand, not a direct competitor. | No |
 | **DefiSafety** | **Low** | Grant/donation funded; ~4 employees [Data: PitchBook] | Free Process Quality Reviews (PQRs) — process compliance scoring | Not risk-based (will this fail?) — only process compliance scoring | Yes |
 | **L2Beat** | **Low** | Grant-funded (Ethereum Foundation) [Data] | Free L2 rollup risk assessments | L2-only scope; no DeFi protocol coverage | Yes |
 | **Certik / Trail of Bits / OpenZeppelin** | **Low-Medium (different buyer)** | Certik: $300M+ raised [Data: Crunchbase]; T-o-B: PE-backed | One-off B2B audit engagements ($50K–$500K) | Point-in-time; paid by auditee; no ongoing accountability | Yes |
+| **Nexus Mutual adjacents** (InsurAce, Unslashed Finance, Risk Harbor) | **Low** | Various [Data gap] | DeFi insurance where stakers earn premiums on protocol risk assessments | Insurance framing (not ratings); no consumer-facing scores; no curated analyst layer | No |
+| **UMA Protocol (Optimistic Oracle)** | **Low (infrastructure)** | [Data gap] | General-purpose dispute resolution infrastructure with staked claims and slashing. Could theoretically underpin a ratings system. | General-purpose infra — no analyst/curator layer, no ratings interface, no consumer product | No |
+| **Aave Safety Module** | **Low (single-protocol)** | N/A — protocol-internal | AAVE stakers back Aave's own protocol security; slashed on shortfall events | Single-protocol only — cannot rate other protocols | No |
 
 ---
 
 ## Strategic Opportunities
 
-**1. Stake-backed accountability is genuinely unclaimed — validate urgency.**
-No competitor in Wave A deploys staking/slashing mechanics. Credora uses committee consensus, not financial skin-in-the-game. Exponential uses centralised proprietary analysis. This claim in 02.3 is confirmed by research and remains valid. [Data: based on methodology documentation of all competitors]
+**1. ~~Stake-backed accountability is genuinely unclaimed~~** — CORRECTED (2026-03-15)
+Sherlock and Nexus Mutual both deploy staking/slashing mechanics. The prior claim from Wave A research that "no competitor deploys staking/slashing" was incorrect due to an omission. **The updated opportunity is more specific:** stake-backed accountability exists in the market (Sherlock for audit coverage, Nexus Mutual for insurance) but neither produces a generalised, multi-dimensional, consumer-readable risk ratings product. That specific sub-category remains unclaimed. See Wedge Validation section for the corrected positioning.
 
 **2. Credora's B2B distribution into Morpho creates a blueprint — and a clock.**
 Credora is already integrated into Morpho vaults (live Nov 2025) [Data: RedStone blog]. Morpho is one of the top target integration platforms for our B2B API strategy. If Credora establishes first-mover lock-in with Morpho's vault curators before we launch, the integration opportunity narrows significantly. **Morpho should be a priority outreach target for demand validation — ahead of the queue.**
@@ -83,13 +125,23 @@ Review mining found that users' stated due diligence process involves checking a
 
 ## Wedge Validation
 
-**Stated wedge**: "We are the only platform where the risk assessor loses money if they're wrong — staking/slashing creates structural accountability that no competitor offers."
+**Original stated wedge**: "We are the only platform where the risk assessor loses money if they're wrong."
 
-**Research verdict**: **Confirmed.** No competitor discovered in any wave uses staking/slashing mechanics for risk raters. The closest approach is Credora's committee consensus model — multiple expert reviewers aggregating ratings — but there is no financial accountability, no staking, and no slashing. [Data: based on Credora's published methodology, RedStone blog]
+**Updated verdict (2026-03-15): INCORRECT as stated. Requires rescoping.**
 
-**Caveat**: The wedge claim is valid on mechanism, but must be tested against user willingness to pay. A DeFi protocol integrating risk scores may not care whether the rater is financially accountable — they may only care about accuracy and coverage. Stake-backed accountability must be translated into a user-facing value prop that protocol teams and retail users actually act on.
+Sherlock Protocol and Nexus Mutual both use staking/slashing mechanics. The original claim was based on Wave A/B research that omitted these two players. This is a material correction.
 
-**Competitive framing refinement**: Against Credora specifically, our positioning should not be "better accuracy" (unproven) but "different accountability structure — our raters lose money if wrong; their committee is paid regardless of outcome." This is a direct parallel to the audit firm criticism that validates our thesis.
+**The corrected wedge**:
+> "We are the only **generalised, multi-dimensional, consumer-readable risk ratings marketplace** where analysts stake capital behind their assessments. Sherlock provides binary smart contract exploit coverage (an insurance/audit product). Nexus Mutual provides on-chain insurance (coverage capacity as implicit signal, no readable scores). Neither produces a ratings product — with explicit grades, methodology transparency, and a B2B API — that a protocol can embed in its UI or a consumer can act on directly."
+
+**What the correction means in practice:**
+- Against Sherlock: "You do audit contests for smart contract coverage. We rate the full risk profile of a protocol — smart contract, economic, governance, token — and produce a legible score. Consumers and protocols need the rating, not just the insurance."
+- Against Nexus Mutual: "Your coverage capacity signals what the crowd thinks, but it's not a risk rating. Users can't read it, protocols can't embed it, and there's no methodology. We produce the actual ratings product that your system proves there's demand for."
+- Against Credora/Exponential: "Our raters lose money if wrong. Yours don't."
+
+**Structural differentiation is still real and defensible** — the mechanism (staking/slashing) is shared with Sherlock and Nexus Mutual, but the product category (generalised, consumer-readable risk ratings with a B2B API) is distinct from both. The differentiation is now two-dimensional: mechanism (staking) + product form (ratings vs. insurance/audit).
+
+**What remains to be tested**: Whether DeFi protocol teams and consumers see "ratings" and "insurance" as meaningfully different things. If they treat Sherlock/Nexus Mutual coverage as a sufficient risk signal, our ratings-as-product framing may not resonate. This makes the demand validation even more important.
 
 ---
 

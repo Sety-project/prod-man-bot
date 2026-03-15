@@ -2,6 +2,7 @@
 title: "Pipeline Impact — Competitive Intelligence"
 project: defi-risk-ratings
 generated: 2026-03-11
+updated: 2026-03-15
 pipeline_step: competitive-research
 ---
 
@@ -11,9 +12,69 @@ pipeline_step: competitive-research
 
 ---
 
+## ⚠️ 0. CRITICAL CORRECTION — Sherlock Protocol & Nexus Mutual (2026-03-15)
+
+**Priority: Apply to pipeline documents before Shark Tank Gate (Step 2.7).**
+
+The original competitive research (waves A–C, 2026-03-11) omitted two Tier 1 competitors that materially change the wedge claim underpinning this project. This is a pipeline-blocking correction if not addressed.
+
+### What Was Wrong
+
+The competitive matrix and 02.3 both stated: *"No competitor deploys staking/slashing mechanics"* and the wedge was stated as *"We are the only platform where the risk assessor loses money if they're wrong."* Both claims are factually incorrect.
+
+- **Sherlock Protocol** (Tier 1): Security experts (Watsons) run audit contests; separate USDC staker pool is slashed up to 50% on valid exploit claims. Ranked #1 Web3 security provider in multiple Feb 2026 rankings. [Data: docs.sherlock.xyz]
+- **Nexus Mutual** (Tier 1): NXM stakers are slashed when qualifying exploit claims are paid. Paid ~$95K in claims after Stream Finance collapse (Nov 2025). [Data: nexusmutual.io/blog]
+
+### What It Means
+
+The structural differentiation is **still real and defensible** — but the wedge must be stated more precisely. These competitors use staking/slashing for *insurance and audit coverage products*. Neither produces a generalised, multi-dimensional, consumer-readable risk ratings product with a B2B API.
+
+**Corrected wedge**: "We are the only generalised, multi-dimensional, consumer-readable risk ratings marketplace with staked analyst accountability. Sherlock is audit coverage (binary, code-only). Nexus Mutual is insurance (no ratings output). Neither produces risk ratings you can embed in a protocol UI or act on as a consumer."
+
+### Files Already Updated
+
+- [x] `competitive-intel/competitors-report.md` — Critical Correction section added; Key Players table restructured into Tiers; Wedge Validation corrected
+- [x] `competitive-intel/competitive-matrix.md` — Sherlock, Nexus Mutual, ShredPay rows added; skin-in-the-game row corrected; Gaps and Differentiation sections updated
+- [x] `competitive-intel/battle-cards/sherlock.md` — New battle card created
+- [x] `competitive-intel/battle-cards/nexus-mutual.md` — New battle card created
+- [x] `competitive-intel/battle-cards/shredpay.md` — New battle card created
+- [x] `competitive-intel/battle-cards/sp-global-defi.md` — New battle card created (corrected fabricated "NexusLend" claim; real event: S&P rated Sky Protocol at B-, Aug 2025)
+
+### Files Still Requiring Updates (see sections below)
+
+- [ ] `02.3-quick-business-case.md` — Wedge binary filter, competitor table, Competitive Intensity score
+- [ ] `actions/demand-validation.md` — Sherlock/Nexus Mutual objection prep; Task 4 supply-side nuance
+
+---
+
 ## 1. Updates Recommended for `02.3-quick-business-case.md`
 
-### Top 5 Competitors Table — Additions Required
+### Binary Filter — Wedge (PRIORITY — APPLY BEFORE SHARK TANK GATE)
+
+The Wedge binary filter currently reads: *"Skin-in-the-game: we are the only platform where risk assessors stake capital behind their ratings and get slashed if wrong. Every competitor (Exponential, DefiSafety, Gauntlet) provides ratings without financial accountability. This is a structural, not incremental, differentiation."*
+
+**This needs updating.** Sherlock and Nexus Mutual both have staking/slashing mechanics. The filter still passes (the wedge is still defensible), but the language must be corrected or the panel will ask why we missed Sherlock.
+
+**Recommended new wedge statement for the binary filter:**
+> "Stake-backed accountability exists in the market (Sherlock for audit coverage, Nexus Mutual for insurance). But neither is a ratings product — no competitor combines staked analyst accountability with generalised, multi-dimensional, consumer-readable risk scores and a B2B API. That specific combination is our wedge. Filter: Pass — differentiation is real and defensible, but requires precise framing."
+
+### Competitor Table — New Entries Required
+
+In addition to Credora/RedStone and Chaos Labs (added 2026-03-13), the following must now be added:
+
+**Add: Sherlock Protocol** (Threat: High — Tier 1)
+- Smart contract audit contests + USDC staker pool slashed on exploit claims. Ranked #1 Web3 security provider (Feb 2026).
+- **Why this matters**: Shares our core staking/slashing mechanism. Panel will ask why this isn't in the table. Must be included with clear differentiation: audit coverage ≠ risk ratings.
+
+**Add: Nexus Mutual** (Threat: High — Tier 1)
+- NXM staker slashing on exploit claims; ~$95K paid after Stream Finance collapse (Nov 2025).
+- **Why this matters**: Most established decentralised risk-staking product. Panel will ask why this isn't in the table.
+
+**Add: ShredPay** (Threat: Medium — new March 2026 entrant)
+- Consumer-facing algorithmic on-chain risk scores. Launched March 11, 2026. Founded by former OKX legal/policy execs.
+- **Why this matters**: Launched *during* our demand validation window. A live competitor in the consumer ratings space with credible founding team and press coverage.
+
+### Top 5 Competitors Table — Additions Required (original 2026-03-13 findings)
 
 The following competitors were discovered during research and are **not in the current 02.3 table**. Both represent material omissions:
 
@@ -35,6 +96,17 @@ The following competitors were discovered during research and are **not in the c
 | **Exponential.fi** | Focused on ratings + revenue from platform fees | Update: they are now explicitly "one API for all of DeFi" (build page) + 20bps trade fee on investment platform. Conflict-of-interest angle should be added to weakness column. | High |
 | **Gauntlet** | "B2B service model ($1–2.5M/year)" | Update: pivoted to vault curation in 2025; $1B+ in Morpho Vaults; now also serving institutional end-users. Threat level remains Medium (different buyer) but strategic pivot noted. | Medium |
 | **Market structure** | "Emerging — early movers" | Update: market is moving faster than Feb 2026 assessment. Three material changes since then: Credora live on Morpho (Nov 2025), Chaos Labs $55M Series A, Galaxy framework published. The category remains "Emerging" but competitive acceleration is higher than assumed. | Medium |
+
+### Competitive Intensity Score — Consider Upgrading from 3 to 4
+
+The 02.3 scorecard rates Competitive Intensity at 3/Medium with note "Exponential's existing credibility makes the fight real if they decide to move." New intel changes this picture:
+
+- Sherlock (Tier 1): established staking/slashing product with Watson community and #1 security ranking — not accounted for in the prior score
+- Nexus Mutual (Tier 1): most established decentralised risk-staking protocol, proven claims mechanism — not accounted for in the prior score
+- ShredPay (Tier 2): live consumer-facing algorithmic ratings, launched March 2026 — new entrant in our exact product category
+- Chaos Labs (Tier 2): $55M capitalised, risk oracle infrastructure live on Aave/GMX — previously added
+
+**Recommended**: Downgrade Competitive Intensity from 3 to **2**. Rationale: the "stake-backed ratings" sub-category is not an open field — Sherlock and Nexus Mutual prove there's an established staking/slashing ecosystem, and ShredPay proves consumer-facing ratings is attracting well-funded new entrants in our exact product category. We have a defensible wedge but a harder competitive fight than originally assessed. Score change lowers total scorecard from 19 to **18** — classification remains Conditional (minimum score of 2 is still met, now by two dimensions: Revenue Velocity and Competitive Intensity).
 
 ### Competitive Window Score — Consider Urgency Update
 
