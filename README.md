@@ -65,6 +65,7 @@ These are the slash commands you'll use day-to-day. Type them directly into the 
 | `/persona [role]` | Make the bot speak as a single persona for the rest of the conversation. Roles: `cpo`, `pm`, `ux`, `tech-lead`, `devils-advocate`, `defi`, `compliance`. |
 | `/briefing [project]` | Generate a 2-slide stakeholder briefing from current pipeline artifacts. |
 | `/revalidate [project]` | Assess the impact of changed company context or workflow on an existing project; replays from the earliest affected step. |
+| `/clean [file]` | Rewrite an artifact as a clean current-state document — removes accumulated update annotations, correction footnotes, and diff labels without changing any scores or conclusions. |
 
 ---
 
