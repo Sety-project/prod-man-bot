@@ -28,11 +28,13 @@ We're building an on-chain risk rating platform where independent analysts ("Ris
 1. **Rating consumers** (Segment 2 — crypto-native DeFi power users): Would they check risk scores before deploying capital?
 2. **B2B protocol partners** (Segment 6): Would they pay $500–$2K/month to embed risk scores in their UI?
 
-> **Competitive-intel update (2026-03-13)**: Two new competitors discovered since this action pack was generated.
-> - **RedStone/Credora** is live on Morpho and Spark with B2B risk ratings — already first-mover on our primary integration target. Morpho outreach should be priority #1, not one name among many. The question is no longer "will Morpho integrate risk ratings?" but "will Morpho integrate a *second* risk ratings provider, and does our stake-backed mechanism beat Credora's committee consensus for their users?"
-> - **Chaos Labs** ($55M Series A) is building risk oracle infrastructure live on Aave and GMX. Protocol-internal today, potentially user-facing within 12 months. Not a current direct competitor but adds urgency.
-> - **Exponential.fi** now earns 20bps on trades from protocols it rates — a structural conflict of interest that is a positioning asset for us.
-> These findings affect **Task 1 protocol outreach** (priority re-ordering, Credora objection prep) and **Task 2 user conversation scripts** (customer language guidance). See notes in each task below.
+> **Competitive-intel update (2026-03-15)**: Three Tier 1/2 competitors were omitted from prior research and materially change how we pitch and validate. Apply before conducting any outreach.
+> - **Sherlock Protocol** (Tier 1): Security experts stake behind smart contract audit coverage — staking/slashing mechanism is real and established. Our wedge ("only platform where raters lose money if wrong") needs to be restated: we are the only *ratings* product with staked accountability. Add Sherlock objection prep to all outreach.
+> - **Nexus Mutual** (Tier 1): NXM staking/slashing on protocol insurance. Same correction as Sherlock — our wedge is ratings + staking, not staking alone.
+> - **ShredPay** (Tier 2): Launched March 11, 2026 — consumer-facing algorithmic risk scores by former OKX legal execs. Now a live competitor in our consumer ratings space.
+> See `competitive-intel/pipeline-impact.md` section 0 for the full correction.
+>
+> **Competitive-intel update (2026-03-13)**: RedStone/Credora live on Morpho (priority B2B target). Chaos Labs $55M Series A. Exponential.fi 20bps conflict-of-interest. These affect Task 1 and Task 2 — notes in each task below.
 
 ---
 
@@ -64,6 +66,12 @@ We're building an on-chain risk rating platform where independent analysts ("Ris
    - What would make you say no?
 4. Record responses verbatim where possible. "Interested" is not enough — we need specifics on what they'd pay and why.
 5. **If you get a "we already have Credora" response**: don't treat this as a rejection. Ask: "Credora's committee model has no financial skin in the game — the raters aren't accountable if they miss something. Does that matter to you or your users?" This tests whether our wedge lands against a live alternative.
+
+6. **If you get a "we use Sherlock coverage" response**: Sherlock is an audit/coverage product, not a ratings product. Ask: "Sherlock tells you whether the smart contract code was reviewed and whether coverage is backed. It doesn't tell you the protocol's economic risk, governance risk, or give you a score you can display to your users. Would an embeddable, multi-dimensional risk score — where the analyst has skin in the game — be useful alongside Sherlock coverage?"
+
+7. **If you get a "we use Nexus Mutual" response**: Same angle. "Nexus Mutual tells you how much capital is backing protocol coverage — it doesn't produce a risk rating you can act on or display. We produce the ratings layer." Ask: "Do your users understand what Nexus Mutual coverage means, or do they need a more readable risk signal?"
+
+8. **If you get a "we already have ShredPay" or "we're evaluating ShredPay"** (launched March 2026): "ShredPay's algorithm has no skin in the game. Our analysts stake capital behind their assessments and get slashed if wrong. Does the accountability mechanism matter to your users, or just the score?" This tests whether financial accountability is a meaningful differentiator vs. pure algorithmic ratings.
 
 **Draft material**:
 
@@ -209,7 +217,8 @@ We're building an on-chain risk rating platform where independent analysts ("Ris
 **Instructions**:
 
 1. Identify 5–8 potential Risk Managers from:
-   - **Immunefi, Code4rena, and Sherlock** bug bounty leaderboard participants — competitive-intel confirmed these communities are the most natural Risk Manager candidates (independent researchers already monetising security expertise, comfortable with financial accountability) [Source: competitive-intel, 2026-03-11]
+   - **Immunefi and Code4rena** bug bounty leaderboard participants — natural Risk Manager candidates (independent researchers already monetising security expertise, comfortable with financial accountability) [Source: competitive-intel, 2026-03-11]
+   - **Sherlock Watsons** — critical nuance: Watsons are strong candidates for our Risk Manager cohort (credentialed, comfortable with accountability), but they already participate in a competing staking ecosystem. Outreach angle: "We cover the full protocol risk profile — code, economic, governance, token — not just smart contract exploits. Your smart contract expertise is the foundation; our platform lets you rate the full picture and build a public track record beyond audit contests." Do not assume Sherlock participation is a conflict — they may participate in both. But test whether Watsons see our model as complementary or competing.
    - Independent security researchers who publish audits or post-mortems
    - DeFi analysts with published research (Mirror, Substack, Dune)
    - Former auditors from recognised firms

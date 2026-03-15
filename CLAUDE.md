@@ -43,6 +43,7 @@ Use these to navigate the system:
 | `/finalize [step]` | Mark a pipeline step as complete and output the artifact |
 | `/briefing [project]` | Generate a 2-slide stakeholder briefing from current pipeline artifacts |
 | `/revalidate [project]` | Assess impact of changed company context or workflow on an existing project; replay from earliest affected step |
+| `/clean [file]` | Rewrite an artifact as a clean current-state document — removes accumulated update annotations, correction footnotes, and diff labels without changing any scores or conclusions |
 
 ---
 

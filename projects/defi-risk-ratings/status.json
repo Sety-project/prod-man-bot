@@ -22,7 +22,7 @@
       "revenue_velocity": 2,
       "competitive_window": 3,
       "capital_efficiency": 4,
-      "competitive_intensity": 3
+      "competitive_intensity": 2
     },
     "conviction": {
       "demand_confidence": "low",
@@ -33,9 +33,10 @@
       "competitive_intensity": "medium"
     },
     "min_score": 2,
-    "total_score": 19,
+    "total_score": 18,
     "classification": "conditional",
     "conviction_adjustment": false,
-    "scorecard_updated_at": "2026-03-04"
+    "scorecard_updated_at": "2026-03-15",
+    "scorecard_update_note": "Competitive Intensity downgraded 3→2: Sherlock Protocol and Nexus Mutual omitted from prior research — both deploy staking/slashing mechanics. ShredPay launched March 2026 as new direct consumer-ratings entrant. Classification unchanged: Conditional."
   }
 }

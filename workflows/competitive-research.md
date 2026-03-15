@@ -1,3 +1,7 @@
+---
+title: Competitive Research Protocol
+---
+
 # Competitive Research Protocol
 
 This workflow defines the three-wave research process executed by `/startup-competitors`. It is called after project context has been extracted from pipeline artifacts — do not run intake Q&A; all context comes from steps 1 and 2.x.

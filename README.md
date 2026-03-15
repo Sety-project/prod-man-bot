@@ -65,6 +65,7 @@ These are the slash commands you'll use day-to-day. Type them directly into the 
 | `/persona [role]` | Make the bot speak as a single persona for the rest of the conversation. Roles: `cpo`, `pm`, `ux`, `tech-lead`, `devils-advocate`, `defi`, `compliance`. |
 | `/briefing [project]` | Generate a 2-slide stakeholder briefing from current pipeline artifacts. |
 | `/revalidate [project]` | Assess the impact of changed company context or workflow on an existing project; replays from the earliest affected step. |
+| `/clean [file]` | Rewrite an artifact as a clean current-state document — removes accumulated update annotations, correction footnotes, and diff labels without changing any scores or conclusions. |
 
 ---
 
@@ -169,3 +170,37 @@ At certain pipeline steps, the bot generates **action packs** — structured tas
 ## Handing Off to Developers
 
 Point developers to `projects/[project-slug]/CLAUDE.md`. If they use Claude Code, opening that folder gives them full context to start building.
+
+## zip file creation:
+
+`git archive --format=zip --output=prod-man-bot.zip HEAD`
+
+## offline competitor research
+
+Improve the prod-man-bot competitor research data by obtaining info from asknews.app AI search tool.
+
+* https://asknews.app/en/newsplunker?view=deepnews
+* free account signup required
+* example prompt:
+
+```
+Find existing competitors for this potential new product:
+
+<insert some text here>
+```
+
+* add text from 01-idea-brief, e.g. from "restated for clarity" section to the prompt
+* asknews will come up with a bunch of results & analysis
+* come back to prod-man-bot in claude code, and paste this into the prompt:
+
+```
+for project XXXXX i found some better competitors to look at. I'll paste shortly. how should we adjust existing docs to fit in with the process and current stage?
+
+ps: make sure this intel is legit, you may want to verify sources from source websites, docs, etc
+
+also, use system `date` or `time` to figure out the year - it's March 2026
+```
+
+* claude will tell you how it plans to incorporate your new data. 
+* into the next prompt, copy/paste the output from asknews, and it will do some further research and should update documents as needed. 
+
