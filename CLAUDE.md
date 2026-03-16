@@ -44,6 +44,7 @@ Use these to navigate the system:
 | `/briefing [project]` | Generate a 2-slide stakeholder briefing from current pipeline artifacts |
 | `/revalidate [project]` | Assess impact of changed company context or workflow on an existing project; replay from earliest affected step |
 | `/clean [file]` | Rewrite an artifact as a clean current-state document — removes accumulated update annotations, correction footnotes, and diff labels without changing any scores or conclusions |
+| `/forge` | Generate a FORGE Intake Brief — synthesises Steps 1–2.3 analysis into a structured validation brief for human sign-off before demand validation begins |
 
 ---
 
@@ -75,6 +76,7 @@ Full details in `workflows/idea-to-poc.md`.
 Step 1   → Idea Brief          (idea intake + expansion)
 Step 2   → Problem Statement   (problem validation debate — DA goes first)
 Step 2.3 → Quick Business Case (bot-generated — competitive, margin, strategic fit filter)
+/forge   → FORGE Intake Brief  (bot-generated synthesis + human sign-off gate before validation begins)
 Step 2.5 → Demand Validation   (real-world signal — recommended; bot-assisted)
 Step 2.7 → Shark Tank Gate     (human panel review — CANNOT BE SKIPPED; 3-month clock starts here)
 Step 3   → User Stories        (user story mapping)
@@ -101,6 +103,7 @@ projects/[project-slug]/
 ├── 01-idea-brief.md
 ├── 02-problem-statement.md
 ├── 02.3-quick-business-case.md
+├── forge-intake-brief.md
 ├── 02.7-shark-tank-memo.md
 ├── 03-user-stories.md
 ├── 04-project-overview.md
