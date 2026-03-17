@@ -41,28 +41,44 @@ The forge brief does not replace any existing gate. Step 2.3 still has its own b
 
 ## Who Fills In What
 
-The bot generates everything it can from pipeline artifacts:
+The bot generates what it can from pipeline artifacts. Where data is missing or confidence is low, it flags rather than fills (see Confidence Flagging below).
 
-| Section | Source |
-|---|---|
-| Hypothesis | Step 1 idea brief + Step 2.3 revenue model |
-| ICP / buyer / segment | `company/target-market.md` + Step 1 |
-| Problem & alternatives | Step 2 problem statement + Step 2.3 competitive landscape |
-| Differentiation | Step 2.3 wedge + MOAT assessment |
-| Smallest testable artifact | Step 2.3 Tech Lead prototype assessment |
-| Signal type + threshold | Step 2.3 technique recommendation mapped to signal taxonomy |
-| Time-box | Step 2.5 default (1–2 weeks); adjusted per product type |
-| Kill criteria | Inverted success threshold + Step 2.3 Conditional conditions |
-| Engineering complexity | Step 2.3 Tech Lead gut check |
+| Section | Source | Notes |
+|---|---|---|
+| Hypothesis | Step 1 idea brief + Step 2.3 revenue model | Revenue path marked `[LOW CONFIDENCE]` if Step 2.3 conviction was Low/Insufficient |
+| ICP / buyer / segment | `company/target-market.md` + Step 1 | |
+| Problem & alternatives | Step 2 problem statement + Step 2.3 competitive landscape | |
+| Differentiation | Step 2.3 wedge + MOAT assessment | |
+| Smallest testable artifact | Step 2.3 Tech Lead prototype assessment, or action pack if it exists | |
+| Signal type | Step 2.3 technique recommendation mapped to signal taxonomy | Bot selects type; human can override |
+| Signal threshold | Action pack (if exists) or explicit Step 2.3 number | **Marked `[HUMAN INPUT REQUIRED]` if no specific number is available** — bot never generates a generic threshold |
+| Time-box | Action pack (if exists); otherwise Step 2.5 default (1–2 weeks) | |
+| Kill criteria | Inverted success threshold + Step 2.3 Conditional conditions | Marked `[HUMAN INPUT REQUIRED]` if threshold is unresolved |
+| Engineering complexity | Step 2.3 Tech Lead gut check | |
 
-The human fills in:
+The human always fills in:
 
 | Section | Why it's human-fill |
 |---|---|
 | Accountable Owner | Accountability requires a named person, not a role |
 | Named prospects (5–10) | Bot cannot know your network or available contacts |
 | Engineering DRI | Resourcing decisions are human calls |
+| Signal threshold | If not sourced from artifacts — must be a specific number, not a description |
 | Decision | A human commits the team's time — the bot cannot do this |
+
+---
+
+## Confidence Flagging
+
+The bot uses three markers when generating the brief. Any `[HUMAN INPUT REQUIRED]` flag in Section 1 (Revenue Path) or Section 6 (Signal Threshold) blocks approval — the brief must be marked **Revise & resubmit** until resolved.
+
+| Marker | Meaning |
+|---|---|
+| `[DATA GAP: description]` | Information not available from pipeline artifacts |
+| `[LOW CONFIDENCE: reason]` | Inferred from indirect signals — treat as hypothesis, not finding |
+| `[HUMAN INPUT REQUIRED]` | Bot cannot responsibly generate this; blocks approval |
+
+After generating the brief, the bot outputs a **flags summary** listing every flagged field. This is the first thing to review before filling in the Decision block.
 
 ---
 
