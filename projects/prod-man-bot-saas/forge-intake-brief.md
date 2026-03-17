@@ -11,6 +11,18 @@ title: "FORGE Intake Brief: Prod-Man-Bot SaaS"
 >
 > ⚠️ **Retroactive note**: The Step 2.5 demand validation action pack was generated on 2026-03-16 before this FORGE brief was produced. This brief is being generated retroactively to formalise the sign-off gate. Demand validation deadline is **2026-03-30**; mid-point check-in **2026-03-23**. Review and approve (or flag revisions) before the mid-point check-in to keep the validation on track.
 
+### Confidence Flagging Convention
+
+> Missing or uncertain data is **never silently filled with plausible-sounding content**. This document uses the following markers:
+>
+> | Marker | Meaning |
+> |---|---|
+> | `[DATA GAP: description]` | Information not available from pipeline artifacts — must be sourced before this section can be relied on |
+> | `[LOW CONFIDENCE: reason]` | Inferred from indirect signals; treat as a hypothesis, not a finding |
+> | `[HUMAN INPUT REQUIRED]` | Bot cannot responsibly generate this — explicit human input needed before Decision can be Approved |
+>
+> **Sections 1 (Revenue Path) and 6 (Signal + Threshold)** are the highest-risk sections for generic output. Any unresolved `[DATA GAP]` or `[HUMAN INPUT REQUIRED]` marker in either section blocks the Decision block from being Approved — mark **Revise & resubmit** until resolved.
+
 ---
 
 **Project Name**: Prod-Man-Bot SaaS
@@ -32,6 +44,8 @@ We believe that VPs of Product at B2B scale-ups (100–1,000 employees) and inve
 **Revenue Path Hypothesis:**
 
 Flat per-tenant annual subscription at two price tiers: Enterprise (£2,000/month) and VC (£3,500/month). Acquisition via PLG — 14–30 day free trial converts to paid. Revenue activated via Stripe on day one of launch. No freemium permanent tier. Design partners from Step 2.5 are the first converting tenants. Blended gross margin: 88–96% (COGS = Anthropic API + hosting + support at £100–360/month per tenant). Payback period: 0.5–1.7 months once tenants land. Revenue from day one of launch is the model.
+
+`[LOW CONFIDENCE: CAC estimates unvalidated — Step 2.3 flagged no comparable PLG → B2B SaaS CAC data for this segment. Enterprise PLG CAC (£1,000–2,500) and VC CAC (£2,500–6,000) are structural estimates only. Payback period calculation holds if these estimates are in the right order of magnitude, but must be tested against actual acquisition cost at Step 2.5.]`
 
 **What must be true for this to become a viable business?**
 
@@ -227,9 +241,11 @@ Named engineering DRI (if known): [HUMAN-FILL or "TBD"]
 
 **Prerequisites before approving:**
 - [ ] Named prospects table (Section 2) has at least 5 realistic entries
-- [x] Success threshold (Section 6) is specific and measurable
-- [x] Kill criteria (Section 8) are concrete and observable
+- [x] Success threshold (Section 6) contains a specific number — no `[HUMAN INPUT REQUIRED]` flags remain
+- [x] Revenue path (Section 1) has no unresolved `[DATA GAP]` flags — `[LOW CONFIDENCE]` on CAC is noted and acceptable at this stage
+- [x] Kill criteria (Section 8) are concrete and observable — derived from the Section 6 threshold
 - [ ] Engineering DRI named (Section 9)
+- [x] No `[HUMAN INPUT REQUIRED]` markers anywhere in the document
 
 **Verdict:**
 
