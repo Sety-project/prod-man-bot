@@ -53,6 +53,8 @@ The SMB writing assistant tier (Grammarly, Writer.com) prices per seat because t
 | **Grammarly Business** | Free (grammar only) | Business ~$15–18/user/month | Enterprise (custom) | Per seat | ~40% [Estimate] |
 | **Writer.com** | Starter $29/user/month annual | Enterprise (custom) | — | Per seat | ~26% [Data] |
 | **Hadrius** | Custom only | — | — | Enterprise custom | Unknown [Data gap] |
+| **Red Oak** | Volume-based per submission | — | — | Per submission (monthly contracts) | Unknown [Data gap] |
+| **Warrant** | Custom only | — | — | Enterprise custom | Unknown [Data gap] |
 | **Norm AI** | Custom only | — | — | Enterprise custom | Unknown [Data gap] |
 | **Smarsh** | Professional (custom) | Enterprise (custom) | — | Modular per user/channel | Unknown [Data gap] |
 | **Global Relay** | Archive entry ~$500–1,000/month | Enterprise ~$86K/year avg | — | Per user/channel custom | Unknown [Data gap] |
@@ -71,7 +73,7 @@ The SMB writing assistant tier (Grammarly, Writer.com) prices per seat because t
 ## Pricing Whitespace
 
 **Gap 1: Per-org compliance-grade SaaS below $500/month**
-Every compliance-grade tool (Hadrius, Norm AI, Sedric, Red Marker, Smarsh) requires enterprise procurement and custom contracts. No compliance tool is available on a self-serve monthly subscription under $500/month. This is the primary pricing whitespace. [Data]
+Every compliance-grade tool (Hadrius, Red Oak, Warrant, Norm AI, Sedric, Red Marker, Smarsh) requires enterprise procurement and custom contracts — Red Oak uses volume-based per-submission pricing, not a flat monthly subscription. No compliance tool is available on a self-serve monthly subscription under $500/month. This is the primary pricing whitespace. [Data]
 
 **Gap 2: Transparent published pricing for compliance tools**
 Grammarly and Writer.com publish pricing openly. Every compliance-grade tool hides pricing behind a sales conversation. Publishing pricing is a differentiation signal in the compliance market — it signals SMB-accessibility and self-serve confidence. [Data]

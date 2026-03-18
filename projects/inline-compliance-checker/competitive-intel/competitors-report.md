@@ -28,13 +28,17 @@ The closest adjacent players (Norm AI, Hadrius, Grammarly Business) each partial
 | **Norm AI** | Medium | $201M (Coatue, Blackstone, Bain) | Enterprise, custom pricing | Word/PowerPoint only; no browser extension; no crypto rules; no SMB access |
 | **Grammarly Business** | Low (now) / High (strategic) | $1.55B total | Per-seat SaaS, ~$15–18/user/month | Grammar/style only — not compliance-grade; no regulatory rules; no audit trail |
 | **Hadrius** | Medium | ~$5–10M (YC W23) | Enterprise, custom pricing | SEC/FINRA only; no MiCA/FCA/VARA; submission-based, not inline |
+| **Red Oak** | Low-Medium | $51M PE (Mainsail Partners, 2023) | Enterprise, custom pricing | Submission-based only; no inline; no MiCA/FCA/VARA; no crypto; US financial services only |
+| **Warrant** | Low-Medium | $720K pre-seed (April 2025) | SMB SaaS, $750–$2,500/month | Submission/integration-based (not inline); US-only rules; no MiCA/VARA/FCA crypto; 7-person team |
 | **Writer.com** | Low-Medium | $369M (Series C) | Per-seat SaaS, $29+/user/month | Brand compliance ≠ regulatory compliance; no crypto rule sets; no audit trail |
 | **Smarsh** | Low | PE-backed, ~$186M revenue | Enterprise archive, modular custom | Post-hoc surveillance only; wrong use case entirely; enterprise pricing |
 | **Global Relay** | Low | PE/bootstrapped, ~$189M revenue | Enterprise archive, ~$86K/year avg | Archive/surveillance only; inaccessible SMB pricing; no inline capability |
+| **Theta Lake** | Low | $71M total (Series B, Battery Ventures) | Per-user-per-year, enterprise | UC platform compliance (video/voice/chat) only — not written content inline; no browser extension; no MiCA/crypto |
 | **Harvey AI** | Low-Medium (enterprise M365 accounts) | $806M+ (Series F, $8B val) | Enterprise, demo-only | No crypto rule sets; no audit trail; no Gmail/social/CMS; wrong buyer (lawyers not compliance/marketing); "good enough" risk at accounts already running Harvey for legal work |
 | **Legora** | Low-Medium (enterprise M365 accounts) | $816M (Series D, $5.55B val) | Enterprise, demo-only | No crypto rule sets; no audit trail; no Gmail/social/CMS; wrong buyer; EU footprint (Stockholm, Barclays) makes MiCA pivot more plausible than Harvey |
 | **Sedric** | Low-Medium | $22M (Series A) | Enterprise, custom | Real-time co-pilot for agent/customer calls — not author-side drafting; no crypto; enterprise only |
 | **Red Marker** | Medium | Undisclosed (AU-based) | Enterprise, custom | FINRA/FCA capable but no MiCA/VARA/crypto-specific; submission-based not inline; enterprise pricing |
+| **VT Writer** | Low | ~$2.3M total (largely bootstrapped); ~$4.4M ARR | $65/user/month; on-prem/air-gapped | Writing quality tool (clarity, style), NOT regulatory compliance; GovCon/defence focus; no crypto |
 | **Microsoft Copilot / Google Gemini** | High (latent) | N/A — platform incumbents | Platform-native AI, M365/Gmail | No compliance rule checking product announced or signalled as of March 2026 |
 
 ---
@@ -63,17 +67,26 @@ The closest adjacent players (Norm AI, Hadrius, Grammarly Business) each partial
 **1. The latent demand problem — is the market unsophisticated or underserved?**
 [Estimate] No indexed community discussion was found of users explicitly searching for "Grammarly + compliance" as a combined product. The pain is documented, but it may be latent — users do not yet conceptualise it as a single-tool problem. This could mean: (a) the market needs educating (cost of category creation), or (b) the pain is accepted as structural and users have adapted with workarounds. Demand validation must test whether buyers see this as a discrete tool purchase or an operational process problem.
 
-**2. Red Marker covers FCA + FINRA — closer than the 02.3 analysis showed**
+**2. Red Oak and Warrant are submission-based compliance review players — not inline**
+[Data] Red Oak (financial services, 1,800+ firms) launched an AI advertising review module in January 2025 and claims 35% faster approvals. Warrant (financial services, real estate, insurance) reviews marketing materials including website, social, decks, email, and video, and is actively building webhook integrations into marketing stacks. Neither offers inline/browser extension checking. Both are submission-based workflows: content is uploaded or submitted for AI review. They confirm the category is growing and buyers are paying for AI compliance review — but they are not direct competitors on form factor. Neither covers MiCA, VARA, or crypto-specific regulatory rules. [Data — from demand validation competitive scan]
+
+**3. Red Marker covers FCA + FINRA — closer than the 02.3 analysis showed**
 [Data] Red Marker (Australian, enterprise-focused) covers FINRA and FCA financial promotions rules. The 02.3 analysis did not include Red Marker. It does not cover MiCA or VARA, is not browser-native, and requires enterprise procurement — but it partially overlaps with our FCA coverage claim. The FCA rule set is not uniquely ours. **Recommended 02.3 update: add Red Marker as a competitor entry.**
 
-**3. Platform-native AI risk is theoretical but unconfirmed**
+**4. Theta Lake is real-time but for the wrong channel**
+[Data] Theta Lake ($71M raised, Series B — Battery Ventures, Cisco, Zoom) has a Realtime Compliance Advisor for live meetings (Zoom, Teams, Webex) — voice and video, not written content. Their AI compliance capabilities are technically real-time but scoped entirely to UC platforms. They do not offer a browser extension, do not cover written communications at the point of drafting, and have no crypto-specific rule sets. Not a direct competitor, but confirms demand for real-time compliance assistance across communication channels. [Data — from demand validation competitive scan]
+
+**5. VT Writer is a niche private-cloud editor, not a browser extension**
+[Data/Assumption] VT Writer (aiwritingassistant.com) targets healthcare, finance, and government with compliance checks, clarity scoring, and terminology management. Offers private cloud and on-prem hosting. Appears to be a standalone editor rather than a browser extension — does not check content inline in Gmail, Outlook, or web. Unclear pricing. Not a direct competitor on form factor; relevant only as evidence that compliance-aware writing tools exist for regulated industries beyond financial services. [Data gap — product architecture not fully confirmed]
+
+**6. Platform-native AI risk is theoretical but unconfirmed**
 [Data] No evidence found of Microsoft Copilot or Google Gemini positioning toward custom compliance rule checking as a product feature (March 2026). Search results for "Copilot compliance" return Copilot's own regulatory compliance documentation — not a customer-facing compliance checking capability. No product announcements, roadmap signals, or blog posts indicate either platform entering this category. The 18-month DA risk remains theoretical as of today. **This partially resolves the open DA condition — no confirmed threat, but also no confirmed immunity.**
 
-**4. Hadrius could expand jurisdiction coverage faster than assumed**
+**7. Hadrius could expand jurisdiction coverage faster than assumed**
 [Estimate] Hadrius is YC-backed, early-stage, and explicitly positioned as a "compliance operating system" — not just SEC/FINRA. If they chose to add MiCA/FCA coverage and a browser extension, they would be the closest structural competitor. Their current absence from crypto jurisdictions may be resource-constrained rather than strategic. Watch item.
 
-**5. SMB willingness to pay remains unvalidated externally**
-[Assumption] The $199/month per-org pricing is internally modelled but has only one external data point (Org E verbal commitment). The review cycle pain is documented. WTP at our price point against crypto company budget constraints is the remaining unknown. [Source: 02.3 demand confidence score 3/Low]
+**8. SMB willingness to pay remains unvalidated externally**
+[Assumption] The $199/month per-org pricing is internally modelled but has no external validation yet. The review cycle pain is documented. WTP at our price point against crypto company budget constraints is the remaining unknown. This is the primary gate for Step 2.5 demand validation. [Source: 02.3 demand confidence score 3/Low]
 
 ---
 
