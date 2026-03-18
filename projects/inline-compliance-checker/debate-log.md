@@ -8,6 +8,33 @@ title: Debate Log — Inline Compliance Checker
 
 ---
 
+## Pipeline Correction — 2026-03-18
+
+**Trigger**: Manual correction — project had advanced to Step 2.7 on assumed/demo data; four competitors present in demand-validation competitive scan were absent from competitive intel.
+
+**Changes made**:
+
+1. **Deleted 02.7-shark-tank-memo.md** — Shark Tank memo was generated prematurely, before real demand validation results existed. Pipeline rolled back to Step 2.5.
+
+2. **Reset actions/demand-validation.md** — All fabricated [ASSUMED/DEMO] results stripped from Tasks 1, 2, and 4. Task 3 (competitive scan) retained as completed — competitive intel folder is the source of truth. Conditions 1, 4, 6, 7 reset to Pending; Conditions 3 and 5 retained as resolved.
+
+3. **Added missing competitors to competitive intel** — Four tools from demand-validation's Task 3 competitive scan were not reflected in the `/startup-competitors` research:
+   - **Red Oak** (enterprise, SEC/FINRA, submission-based, 1,800+ financial services firms; AI advertising review launched Jan 2025) — added to competitors-report.md Key Players table and Risks section; added to competitive-matrix.md and pricing-landscape.md
+   - **Warrant** (enterprise, financial services/real estate/insurance, submission-based with webhook integrations in development) — added same
+   - **Theta Lake** (~$100M+ Series D, UC platform compliance for video/voice/chat, real-time Compliance Advisor for live meetings but not written content) — added to competitors-report.md
+   - **VT Writer** (niche, private cloud/on-prem, healthcare/finance/government, standalone editor not a browser extension) — added to competitors-report.md
+   - Red Oak and Warrant added as full columns in competitive-matrix.md; Theta Lake and VT Writer noted in the Risks section only (not direct competitors on form factor).
+
+4. **Status.json updated** — current_step rolled back to 2.5 (Demand Validation); status_reason updated to reflect team execution pending.
+
+5. **index.md updated** — pipeline table corrected; 02.7 now shows Not Started; artifact list updated (shark tank memo removed, stakeholder-briefing and competitive-intel links added).
+
+6. **stakeholder-briefing.md updated** — regenerated to reflect current state (demand validation pending, no shark tank yet).
+
+**No debates required** — these are data corrections and pipeline state fixes, not context shifts that alter problem framing or feasibility. Competitive data additions (Red Oak, Warrant, Theta Lake, VT Writer) reinforce rather than challenge the wedge: all four are submission-based, enterprise-only, and lack crypto-specific rule sets.
+
+---
+
 ## Revalidation — 2026-03-18
 
 **Trigger**: Four files changed since last-touched commit (`bd170e2`, 2026-03-04):

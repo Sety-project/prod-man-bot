@@ -13,29 +13,29 @@ pipeline_step: competitive-research
 
 ## Feature Comparison
 
-| Feature / Capability | **Us** | Norm AI | Grammarly Business | Hadrius | Writer.com | Sedric | Red Marker | Harvey AI | Legora | Smarsh / Global Relay |
-|---|---|---|---|---|---|---|---|---|---|---|
-| **Inline browser extension** | Planned | No [Data] | Yes [Data] | No [Assumption] | Partial (brand only) [Data] | No [Data] | No [Assumption] | No [Data] | No [Data] | No [Data] |
-| **Real-time checking at point of writing** | Planned | No — submit/upload [Data] | Yes [Data] | No — submit workflow [Data] | Yes (brand rules) [Data] | No — post-send [Data] | No — submit workflow [Assumption] | Via Outlook Add-in only [Data] | Via Word Add-in only [Data] | No — post-send [Data] |
-| **Works in Outlook web compose** | Planned | Via Word only [Data] | Yes [Data] | No [Assumption] | Partial [Data] | No [Data] | No [Assumption] | Yes — Outlook Add-in [Data] | Yes — Word/Outlook Add-in [Data] | No [Data] |
-| **Works in Gmail compose** | Planned | No [Data] | Yes [Data] | No [Assumption] | Partial [Data] | No [Data] | No [Assumption] | No [Data] | No [Data] | No [Data] |
-| **Works in any web text field** | Planned | No [Data] | Yes [Data] | No [Assumption] | No [Data] | No [Data] | No [Assumption] | No [Data] | No [Data] | No [Data] |
-| **MiCA compliance rules** | Planned | No [Data] | No [Data] | No [Data] | No [Data] | No confirmed [Data gap] | No [Data] | No [Data] | No [Data] | No confirmed [Data gap] |
-| **FCA crypto financial promotions rules** | Planned | No [Data] | No [Data] | No [Data] | No [Data] | No confirmed [Data gap] | Yes (FCA) [Data] — not crypto-specific | No [Data] | No [Data] | No confirmed [Data gap] |
-| **VARA (UAE) rules** | Planned | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] |
-| **SEC marketing rules** | Planned | Partial [Estimate] | No [Data] | Yes (SEC/FINRA) [Data] | No [Data] | No confirmed [Data gap] | Yes (FINRA) [Data] | No [Data] | No [Data] | No confirmed [Data gap] |
-| **Pre-configured crypto regulatory rule sets** | Planned | No [Data] | No [Data] | No [Data] | No [Data] | No confirmed [Data gap] | No [Data] | No [Data] | No [Data] | No [Data] |
-| **Custom rule creation by compliance team** | Planned | Yes [Data] | Yes (style) [Data] | Yes [Data] | Yes (brand) [Data] | Yes [Data] | Yes [Assumption] | Yes (legal playbooks) [Data] | Yes (legal playbooks) [Data] | No [Data] |
-| **Violation highlighting with explanation** | Planned | Yes [Data] | Yes (grammar only) [Data] | Yes [Data] | Yes (brand only) [Data] | Yes [Data] | Yes [Assumption] | Yes (legal context) [Data] | Yes (legal context) [Data] | No [Data] |
-| **One-click fix suggestions** | Planned | Unknown [Data gap] | Yes [Data] | Unknown [Data gap] | Yes [Data] | No [Data] | Unknown [Data gap] | Yes (legal drafting) [Data] | Yes (legal drafting) [Data] | No [Data] |
-| **Compliance audit trail** | Planned | Unknown [Data gap] | No [Data] | Yes (limited) [Data] | No [Data] | Yes [Data] | Yes [Assumption] | No — legal workflow only [Assumption] | No — legal workflow only [Assumption] | Yes [Data] |
-| **Compliance head dashboard** | Planned | Yes [Data] | No [Data] | Yes [Data] | No [Data] | Yes [Data] | Yes [Assumption] | No [Data] | No [Data] | Yes [Data] |
-| **SMB-accessible pricing (<$500/month)** | Planned | No [Data] | Yes [Data] | No [Data] | Borderline [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] |
-| **No enterprise sales cycle required** | Planned | No [Data] | Yes [Data] | No [Data] | Partial [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] |
-| **EU-hosted data processing** | Planned | Unknown [Data gap] | Yes (EU servers available) [Data] | No (US-based) [Assumption] | Yes (GDPR compliant) [Data] | Yes [Data] | Unknown [Data gap] | Yes (GDPR, SOC 2) [Data] | Yes (Stockholm HQ, ISO 42001) [Data] | Yes [Data] |
-| **Process-and-discard architecture** | Planned | Unknown [Data gap] | No (stores data) [Data] | Yes (zero-retention AI) [Data] | Zero retention option [Data] | No — archiving required [Data] | Unknown [Data gap] | Unknown [Data gap] | Unknown [Data gap] | No — archiving is the product [Data] |
-| **SOC 2 / ISO certified** | Roadmap | Yes [Data] | Yes [Data] | Unknown [Data gap] | Yes (SOC 2 Type II) [Data] | Yes [Data] | Unknown [Data gap] | Yes (SOC 2, ISO 27001) [Data] | Yes (ISO 42001) [Data] | Yes [Data] |
-| **GDPR DPA at contract** | Planned (launch) | Unknown [Data gap] | Yes (enterprise) [Data] | Unknown [Data gap] | Yes [Data] | Yes [Data] | Unknown [Data gap] | Yes [Data] | Yes [Data] | Yes [Data] |
+| Feature / Capability | **Us** | Norm AI | Grammarly Business | Hadrius | Red Oak | Warrant | Writer.com | Sedric | Red Marker | Harvey AI | Legora | Smarsh / Global Relay |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| **Inline browser extension** | Planned | No [Data] | Yes [Data] | No [Assumption] | No [Data] | No [Data] | Partial (brand only) [Data] | No [Data] | No [Assumption] | No [Data] | No [Data] | No [Data] |
+| **Real-time checking at point of writing** | Planned | No — submit/upload [Data] | Yes [Data] | No — submit workflow [Data] | No — submit workflow [Data] | No — submit/webhook [Data] | Yes (brand rules) [Data] | No — post-send [Data] | No — submit workflow [Assumption] | Via Outlook Add-in only [Data] | Via Word Add-in only [Data] | No — post-send [Data] |
+| **Works in Outlook web compose** | Planned | Via Word only [Data] | Yes [Data] | No [Assumption] | No [Data] | No [Data] | Partial [Data] | No [Data] | No [Assumption] | Yes — Outlook Add-in [Data] | Yes — Word/Outlook Add-in [Data] | No [Data] |
+| **Works in Gmail compose** | Planned | No [Data] | Yes [Data] | No [Assumption] | No [Data] | No [Data] | Partial [Data] | No [Data] | No [Assumption] | No [Data] | No [Data] | No [Data] |
+| **Works in any web text field** | Planned | No [Data] | Yes [Data] | No [Assumption] | No [Data] | No [Data] | No [Data] | No [Data] | No [Assumption] | No [Data] | No [Data] | No [Data] |
+| **MiCA compliance rules** | Planned | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No confirmed [Data gap] | No [Data] | No [Data] | No [Data] | No confirmed [Data gap] |
+| **FCA crypto financial promotions rules** | Planned | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No confirmed [Data gap] | Yes (FCA) [Data] — not crypto-specific | No [Data] | No [Data] | No confirmed [Data gap] |
+| **VARA (UAE) rules** | Planned | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] |
+| **SEC marketing rules** | Planned | Partial [Estimate] | No [Data] | Yes (SEC/FINRA) [Data] | Yes (SEC/FINRA) [Data] | No confirmed [Data gap] | No [Data] | No confirmed [Data gap] | Yes (FINRA) [Data] | No [Data] | No [Data] | No confirmed [Data gap] |
+| **Pre-configured crypto regulatory rule sets** | Planned | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No confirmed [Data gap] | No [Data] | No [Data] | No [Data] | No [Data] |
+| **Custom rule creation by compliance team** | Planned | Yes [Data] | Yes (style) [Data] | Yes [Data] | Yes [Data] | Yes [Data] | Yes (brand) [Data] | Yes [Data] | Yes [Assumption] | Yes (legal playbooks) [Data] | Yes (legal playbooks) [Data] | No [Data] |
+| **Violation highlighting with explanation** | Planned | Yes [Data] | Yes (grammar only) [Data] | Yes [Data] | Yes [Data] | Yes [Data] | Yes (brand only) [Data] | Yes [Data] | Yes [Assumption] | Yes (legal context) [Data] | Yes (legal context) [Data] | No [Data] |
+| **One-click fix suggestions** | Planned | Unknown [Data gap] | Yes [Data] | Unknown [Data gap] | Unknown [Data gap] | Unknown [Data gap] | Yes [Data] | No [Data] | Unknown [Data gap] | Yes (legal drafting) [Data] | Yes (legal drafting) [Data] | No [Data] |
+| **Compliance audit trail** | Planned | Unknown [Data gap] | No [Data] | Yes (limited) [Data] | Yes [Data] | Yes [Data] | No [Data] | Yes [Data] | Yes [Assumption] | No — legal workflow only [Assumption] | No — legal workflow only [Assumption] | Yes [Data] |
+| **Compliance head dashboard** | Planned | Yes [Data] | No [Data] | Yes [Data] | Yes [Data] | Yes [Data] | No [Data] | Yes [Data] | Yes [Assumption] | No [Data] | No [Data] | Yes [Data] |
+| **SMB-accessible pricing (<$500/month)** | Planned | No [Data] | Yes [Data] | No [Data] | No [Data] | No [Data] | Borderline [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] |
+| **No enterprise sales cycle required** | Planned | No [Data] | Yes [Data] | No [Data] | No [Data] | No [Data] | Partial [Data] | No [Data] | No [Data] | No [Data] | No [Data] | No [Data] |
+| **EU-hosted data processing** | Planned | Unknown [Data gap] | Yes (EU servers available) [Data] | No (US-based) [Assumption] | Unknown [Data gap] | Unknown [Data gap] | Yes (GDPR compliant) [Data] | Yes [Data] | Unknown [Data gap] | Yes (GDPR, SOC 2) [Data] | Yes (Stockholm HQ, ISO 42001) [Data] | Yes [Data] |
+| **Process-and-discard architecture** | Planned | Unknown [Data gap] | No (stores data) [Data] | Yes (zero-retention AI) [Data] | Unknown [Data gap] | Unknown [Data gap] | Zero retention option [Data] | No — archiving required [Data] | Unknown [Data gap] | Unknown [Data gap] | Unknown [Data gap] | No — archiving is the product [Data] |
+| **SOC 2 / ISO certified** | Roadmap | Yes [Data] | Yes [Data] | Unknown [Data gap] | Unknown [Data gap] | Unknown [Data gap] | Yes (SOC 2 Type II) [Data] | Yes [Data] | Unknown [Data gap] | Yes (SOC 2, ISO 27001) [Data] | Yes (ISO 42001) [Data] | Yes [Data] |
+| **GDPR DPA at contract** | Planned (launch) | Unknown [Data gap] | Yes (enterprise) [Data] | Unknown [Data gap] | Unknown [Data gap] | Unknown [Data gap] | Yes [Data] | Yes [Data] | Unknown [Data gap] | Yes [Data] | Yes [Data] | Yes [Data] |
 
 ---
 
