@@ -8,6 +8,39 @@ title: Debate Log — Inline Compliance Checker
 
 ---
 
+## Revalidation — 2026-03-18
+
+**Trigger**: Four files changed since last-touched commit (`bd170e2`, 2026-03-04):
+- `templates/01-idea-brief.md` — Shape relationship field added (Independent / Complementary / Interdependent)
+- `workflows/idea-to-poc.md` — Step 1: shape relationship classification required; Step 2: DA checks interdependence; Step 2.3: `competitive-intel/` added as optional input, instructions updated to use it for competitive landscape + MOAT
+- `workflows/competitive-research.md` — New `/startup-competitors` workflow added
+- `templates/forge-intake-brief.md` — New template added (no artifact yet)
+
+**Replayed from**: No full replay — template drift backfill (Step 1) + targeted enrichment (Step 2.3). No debates re-run.
+
+**Key changes in output**:
+- `01-idea-brief.md`: Shape relationship field backfilled — **Independent** (browser extension and API/webhook shapes each have standalone value; API parked as pivot option per existing DA guidance)
+- `02.3-quick-business-case.md`: Competitive landscape updated with `/startup-competitors` research findings:
+  - Red Marker added as Competitor #6 (FCA+FINRA coverage; weakens standalone FCA uniqueness claim)
+  - Norm AI funding corrected from $75M to $201M
+  - Harvey/Legora Outlook Add-in overlap noted (Low-Medium threat at enterprise M365 accounts; not beachhead-relevant)
+  - Platform-native AI threat updated from [Estimate: plausible] to [Data: no confirmed signals as of March 2026]
+  - Wedge FCA nuance added (crypto-specific FCA interpretation remains differentiating; general FCA coverage is not uniquely ours)
+  - Competitive Intensity conviction upgraded from Medium to Medium-High (gap confirmed by independent research)
+  - Evidence tag upgraded from Medium to Medium-High
+
+**DA conditions status** (from `competitive-intel/pipeline-impact.md`):
+- Platform dependency plan: Unchanged — open
+- Data residency: Unchanged — open
+- ToS disclaimer: Unchanged — open
+- AI provider ToS: Unchanged — open
+- Version B commitment: Partially strengthened — Hadrius "static ruleset without enforcement data" weakness is visible in market, confirming Version B is marketable differentiation
+- Platform-native AI 18-month risk: Partially resolved — no confirmed signals; remains watch item
+
+**No debates required** — changes are competitive data enrichment and template backfill, not context shifts that alter problem framing or feasibility.
+
+---
+
 ## Step 2.7 — Shark Tank Memo Generated
 
 **Date**: 2026-02-25
