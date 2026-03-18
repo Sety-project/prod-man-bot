@@ -66,6 +66,7 @@ These are the slash commands you'll use day-to-day. Type them directly into the 
 | `/briefing [project]` | Generate a 2-slide stakeholder briefing from current pipeline artifacts. |
 | `/revalidate [project]` | Assess the impact of changed company context or workflow on an existing project; replays from the earliest affected step. |
 | `/clean [file]` | Rewrite an artifact as a clean current-state document — removes accumulated update annotations, correction footnotes, and diff labels without changing any scores or conclusions. |
+| `/forge` | Generate a FORGE Intake Brief — synthesises Steps 1–2.3 analysis into a structured validation brief. Human fills named prospects and signs off before demand validation begins. |
 
 ---
 
@@ -77,6 +78,7 @@ Every project moves through these steps in order. The bot enforces the sequence.
 Step 1    Idea Brief              Expand a one-liner into a structured brief
 Step 2    Problem Statement       Validate the problem is real and worth solving
 Step 2.3  Quick Business Case     Bot-generated filter: competitive landscape, margin, strategic fit
+/forge    FORGE Intake Brief      Bot synthesises Steps 1–2.3; human fills named prospects + signs off
 Step 2.5  Demand Validation       Gather real-world signals (landing pages, design partners, etc.)
 Step 2.7  Shark Tank Gate         Human panel go/no-go decision — CANNOT be skipped
 Step 3    User Stories            Map who benefits and how, with acceptance criteria
@@ -134,12 +136,13 @@ See [`site/README.md`](site/README.md) for setup details.
 1. **`/new-project [idea]`** — Bot creates the idea brief and runs an initial debate.
 2. **`/next-step`** — Bot generates the problem statement. Devil's Advocate goes first.
 3. **`/next-step`** — Bot generates the Quick Business Case (competitive, margin, strategic fit filter).
-4. **`/next-step`** — Bot produces a demand validation action pack for you to execute.
-5. Come back with your findings. **`/finalize 2.5`** when you have the evidence.
-6. **`/next-step`** — Bot generates the Shark Tank memo. Schedule your panel.
-7. After the panel votes, tell the bot the verdict. **`/finalize 2.7`** with the outcome.
-8. **`/next-step`** repeatedly through Steps 3-8, debating and refining at each stage.
-9. **`/finalize 9`** — The bot outputs the full dev package with a generated `CLAUDE.md` for handoff.
+4. **`/forge`** — Bot generates the FORGE Intake Brief. Fill in named prospects, review the signal threshold and kill criteria, then mark the Decision as Approved.
+5. **`/next-step`** — Bot produces a demand validation action pack for you to execute.
+6. Come back with your findings. **`/finalize 2.5`** when you have the evidence.
+7. **`/next-step`** — Bot generates the Shark Tank memo. Schedule your panel.
+8. After the panel votes, tell the bot the verdict. **`/finalize 2.7`** with the outcome.
+9. **`/next-step`** repeatedly through Steps 3-8, debating and refining at each stage.
+10. **`/finalize 9`** — The bot outputs the full dev package with a generated `CLAUDE.md` for handoff.
 
 NB: the Bot is flexible enough that you can ask ad-hoc questions or give instructions out of phase if you want, e.g.:
 
