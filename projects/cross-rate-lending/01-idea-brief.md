@@ -39,14 +39,14 @@ _(Assumes borrow = lend + 50bps on both protocols)_
 3. **Taker** uses aBTC's borrowing capacity on Aave to borrow USDC → pays 4.00% + 0.50% = 4.50%
 4. **Taker's all-in cost**: 4.50% + X% − 2.00% = **2.50% + X%**
 
-**Value created**: If X < 2.00% (100 bps), the Taker pays less than the 3.50% single-protocol cost. That 100 bps of headroom is split three ways:
+**Value created**: If X < 1.00% (100 bps), the Taker pays less than the 3.50% single-protocol cost. That 100 bps of headroom is split three ways:
 - **Maker**: earns X bps - protocol fee f on receipt tokens on top of the lending rate he already gets.
 - **Taker**: pays (2.50% + X%) vs. 3.50% — saves (1.00% − X%)
 - **Protocol**: takes protcol fee f
 
 **The arbitrage exists because**: Different protocols price the same asset differently. BTC yields 2% on Morpho but 1% on Aave, while USDC borrows at 4.50% on Aave vs. 5.50% on Morpho. The cross-rate protocol allows capital to flow through the cheapest path across protocols.
 
-**Liquidation scenario**: Assuming, as in the example above, the taker uses the protocol to leverage BTC(AAVE)-USDC(Morpho):
+**Liquidation scenarios**: Assuming, as in the example above, the taker uses the protocol to leverage BTC(AAVE)-USDC(Morpho):
 - If the taker is liquidated on Morpho (BTC sharply down). Taker no longer has mBTC but his aBTC is still locked. Liquidiation can only occur as rate differential builds up, but this we assume to be very slow given small rates differentials between blue chips protocols. Is say LTV is 95% and liquidity threhold is 97.5% and liquidation penalty is 1%, liquidator would have to withdraw the 97.5% aBTC he seized, withdraw from AAVE, bridge if necessary and then deposit on Morpho. This has no material slippage and no market risk whatsoever since it is all in BTC.
 - The oracle is the value of aBTC and mBTC as per the underlying smart contracts. No oracle design and governance needed.
 - But in fact we would set the liquidation threshold at zero, ie no liquidation occurs until the full aBTC is depleted by interest payments. 
@@ -90,7 +90,7 @@ DeFi lending rates vary significantly across protocols for the same assets. User
 | **C — Structured rate product (vault)** | A vault that packages the cross-protocol strategy into a single deposit, abstracting Maker/Taker roles entirely | Users want passive exposure to cross-protocol yield optimisation | Additional feature of the protocol is to back a stable coin with an automated strategy on this venue, following the GLP (but less risky) / or HLP model (but much easier); we would take fees|
 
 **Shape relationship**: Complementary
-> Shape A (protocol) is the foundational layer — it creates the venue and the rate curve. Shape B (router) could be layered on top as a UX convenience in v2, routing users through the optimal Maker/Taker path without requiring them to understand the mechanics. Shape A is phase 1 because it establishes the core primitive and captures TVL; Shape B will be skipoed to Shae C directly.
+> Shape A (protocol) is the foundational layer — it creates the venue and the rate curve. Shape B (router) could be layered on top as a UX convenience in v2, routing users through the optimal Maker/Taker path without requiring them to understand the mechanics. Shape A is phase 1 because it establishes the core primitive and captures TVL; Shape B will be skipped to Shae C directly.
 
 **Shape chosen for this pipeline run**: Cross-rate lending protocol (Maker/Taker) — it is the only shape that creates a venue with a dynamic rate curve where receipt token supply and demand clears. No embedded knowledge; the liquidity is the moat. Vaults can be layered on top.
 
@@ -100,46 +100,41 @@ DeFi lending rates vary significantly across protocols for the same assets. User
 
 ## Initial Assumptions
 
-1. **Persistent rate differentials exist across protocols** — interest rate differences between protocols (e.g. BTC yield on Morpho vs. Aave) are large enough and persistent enough to create a sustainable arbitrage window (~100bps). If rates converge to parity across blue-chip protocols, the protocol's value proposition collapses.
-2. **Makers will deposit receipt tokens for incremental yield** — existing Aave/Compound/Morpho depositors will deposit their receipt tokens into a new protocol for (X − f) bps of additional yield on top of the lending rate they already earn, despite the smart contract risk of an additional protocol layer.
-3. **Same-asset constraint eliminates market risk** — because collateral and borrow are always the same underlying asset (e.g. BTC in, mBTC out / aBTC borrowed), the position has no directional price exposure. The only risk vectors are protocol solvency and rate differential drift — not asset price volatility.
-4. **Zero liquidation threshold is viable** — the protocol can set effective liquidation threshold at zero, meaning no liquidation occurs until accrued interest fully depletes the Taker's aBTC position. This is safe because rate differentials between blue-chip protocols accrue slowly, and the same-asset constraint means there is no price-based liquidation trigger. Bad debt would take decades to materialise at current rate spreads.
-5. **Oracle-free pricing is sufficient** — receipt token valuation can rely directly on the underlying protocol's smart contract exchange rates (aBTC/BTC, mBTC/BTC) rather than requiring external oracle infrastructure. This eliminates oracle governance risk and design complexity.
-6. **The dynamic rate curve (X) can find equilibrium** — a Morpho-style utilisation-based dynamic curve can efficiently price the cost of borrowing receipt tokens, settling at a level where both Makers and Takers have positive value within the ~100bps headroom.
-7. **Gas costs don't erode the arbitrage** — the multi-step flow involves multiple transactions. Gas costs must be low enough relative to position size that the bps saving is meaningful. This likely constrains launch to L2s or requires position size minimums.
-8. **Stability fund is adequate for tail risk** — in the extreme scenario where underlying protocol utilisation prevents withdrawal (e.g. Aave utilisation too high to withdraw aBTC), a stability fund can backstop the Maker by depositing BTC directly. This is theoretical at current rate spreads but must be capitalised.
-9. **Lender risk profile is acceptable** — Makers who deposit mBTC into Cross-Lend lose the ability to withdraw from Morpho quickly, making them junior to non-Cross-Lend Morpho lenders in a bad debt scenario. Their incremental risk is limited to bad debt they would have anticipated ahead of other lenders. Non-participating Morpho lenders benefit from Cross-Lend usage (can front-run Cross-Lend lenders in a withdrawal queue), creating a positive externality.
-10. **Regulatory classification is navigable** — a protocol that facilitates cross-protocol rate arbitrage via receipt token lending may face different regulatory treatment than a standard DeFi lending protocol.
-11. **Smart contract audit is achievable within scope** — the protocol interacts with external protocols (Aave, Morpho) and handles user funds. Audit is non-negotiable but must fit the timeline.
+1. **Persistent rate differentials exist across protocols** — interest rate differences between protocols (e.g. BTC yield on Morpho vs. Aave) are large enough and persistent enough to create a sustainable arbitrage. If rates converge to parity, the protocol's value proposition collapses.
+2. **Makers will deposit receipt tokens for incremental yield** — existing Aave/Compound/Morpho depositors will deposit their receipt tokens into a new protocol for X bps of additional yield, despite the smart contract risk of an additional protocol layer.
+3. **Same-asset constraint adequately controls risk** — because the collateral and borrow are always the same underlying asset (e.g. BTC in, aBTC out), the primary risk is protocol solvency rather than asset price volatility. This assumption must be validated against edge cases (de-pegging, oracle failure).
+4. **The dynamic rate curve (X) can find equilibrium** — a Morpho-style dynamic curve can efficiently price the cost of borrowing receipt tokens based on supply/demand, settling at a level where both Makers and Takers have positive value.
+5. **Gas costs don't erode the arbitrage** — the multi-step flow (lend on Morpho → borrow aBTC → borrow USDC on Aave) involves multiple transactions. Gas costs must be low enough relative to position size that the bps saving is meaningful. This likely constrains launch to L2s or requires position size minimums.
+6. **Receipt token borrowing capacity is predictable** — the protocol must be able to accurately model how much USDC a Taker can borrow on Aave given X amount of aBTC. Aave's risk parameters (LTV, liquidation thresholds) are public and on-chain, but they can change via governance.
+7. **Regulatory classification is navigable** — a protocol that facilitates cross-protocol rate arbitrage via receipt token lending may face different regulatory treatment than a standard DeFi lending protocol.
+8. **Smart contract audit is achievable within scope** — the protocol interacts with external protocols (Aave, Morpho) and handles user funds. Audit is non-negotiable but must fit the timeline.
 
 ---
 
 ## Open Questions Before Step 2
 
-1. **Rate persistence**: How persistent are cross-protocol rate differentials historically? Is there data on BTC/USDC rate spreads between Aave and Morpho over 6–12 months? If the 100bps window frequently closes, the protocol's addressable hours of operation shrink.
+1. **Rate persistence**: How persistent are cross-protocol rate differentials historically? Is there data on BTC/USDC rate spreads between Aave and Morpho over 6–12 months? If rates frequently converge, the arbitrage window may be too narrow.
 2. **Which chain at launch?** The multi-transaction flow is gas-sensitive. L2 (Arbitrum, Base) vs. Ethereum mainnet — where is the receipt token liquidity deepest vs. gas cheapest?
 3. **Which protocol pair at launch?** The worked example uses Aave and Morpho. Is this the strongest rate differential pair, or would Aave/Compound or Morpho/Spark be better?
-4. **Maker incentive vs. smart contract risk**: What incremental (X − f) makes the additional smart contract risk and withdrawal queue seniority loss worthwhile for existing protocol depositors?
-5. **Stability fund sizing**: How large must the stability fund be to credibly backstop the theoretical tail risk (underlying protocol utilisation preventing withdrawal)? What capitalises it — protocol revenue, emissions, or external capital?
-6. **Rate curve design**: What type of dynamic curve? Morpho-style (utilisation-based) or cross-rate-differential-based? This shapes the equilibrium price of X and the protocol's economic character.
-7. **Cross-chain potential**: The idea mentions "other protocols / chains." Is cross-chain receipt token lending (e.g. bridge aBTC from Ethereum to borrow on Morpho on Base) in scope for MVP, or strictly single-chain?
-8. **Stablecoin vault (Shape C) sequencing**: The complementary vault shape — backing a stablecoin with automated Cross-Lend strategies (GLP/HLP model) — when does this enter scope? Is it v2 or a parallel workstream?
-9. **Emission subsidy for non-participants**: The observation that non-Cross-Lend lenders benefit (junior to stability pool) suggests a subsidy or emission programme. Is this in scope for MVP economics or a v2 incentive design?
-10. **Regulatory operator question**: Who is the "operator" of a protocol that facilitates cross-protocol rate arbitrage? Does this change the compliance posture vs. a standard lending protocol?
+4. **Maker incentive vs. smart contract risk**: Receipt token holders already earn yield. What incremental X makes the additional smart contract risk of a new protocol worthwhile? Is there survey data or sentiment data from DeFi users?
+5. **Liquidation mechanics**: If the Taker's position on Aave gets liquidated (aBTC collateral sold), what happens to the cross-rate protocol's position? Is the Maker made whole? Who bears the loss?
+6. **Rate curve design**: What type of dynamic curve? Morpho-style (utilisation-based) or something novel (cross-rate-based)? This is core IP — needs early design thinking.
+7. **Cross-chain potential**: The 1-liner mentions "other protocols / chains." Is cross-chain receipt token lending in scope for MVP, or strictly single-chain with cross-chain as v2?
+8. **Regulatory operator question**: Who is the "operator" of a protocol that facilitates cross-protocol rate arbitrage? Does this change the compliance posture vs. a standard lending protocol?
 
 ---
 
 ## Strategic Signals
 
 - **Rough alignment with company vision**: High — DeFi infrastructure, capital markets composability, programmable settlement. Deep in-house Solidity/EVM and DeFi mechanics expertise.
-- **Rough alignment with ICP**: High — targets yield optimisers (Makers) and leveraged position managers / basis traders (Takers). Maps to Segment 2 (crypto-native power users) and potentially Segment 6 (B2B protocol partnerships).
+- **Rough alignment with ICP**: High — directly targets Segment 2 (crypto-native power users) and potentially Segment 6 (B2B protocol partnerships for liquidity routing).
 - **New capability required**: No — EVM/Solidity smart contracts, DeFi protocol design, and rate model engineering are core team capabilities.
-- **Estimated complexity**: Medium — the zero-liquidation-threshold design and oracle-free pricing (smart contract exchange rates) substantially reduce complexity vs. a standard lending protocol. Core build is the rate curve, the receipt token vault, and integration with two external protocols. No liquidation engine, no oracle governance.
-- **AI replication test**: No — the value lives in TVL (liquidity is the moat), the rate curve calibration accumulated from live operation, and the stability fund's track record. A developer cannot replicate deposited capital or protocol trust in a weekend.
-- **Embedded knowledge signal**: Mixed — the moat is primarily liquidity (TVL locked in the protocol), not embedded knowledge. Rate curve design is replicable; TVL and protocol trust are not. This is a network-effects moat, not a knowledge moat.
-- **18-month durability**: Likely — DeFi fragmentation across protocols and chains is increasing. As more lending protocols launch, the rate differential surface area grows, making a cross-rate protocol more valuable over time. AI cannot replicate TVL or protocol trust. The stablecoin vault (Shape C) adds a second moat layer if sequenced correctly.
+- **Estimated complexity**: High — involves interaction with multiple external protocols, dynamic rate curve design, liquidation cascading across protocols, oracle integration for receipt token pricing.
+- **AI replication test**: No — the value lives in the rate curve design (novel pricing mechanism), risk parameter calibration for cross-protocol positions, TVL bootstrapping, and the protocol's track record of solvency. None of these are replicable by a developer in a weekend.
+- **Embedded knowledge signal**: Knowledge — the core IP is the cross-rate curve (how to price receipt token borrowing based on cross-protocol rate differentials), the risk model (how to manage liquidation cascading across protocols), and the operational data accumulated from running the protocol (which rate pairs produce sustainable arbitrage, how utilisation affects the curve).
+- **18-month durability**: Likely — DeFi fragmentation across protocols and chains is increasing, not decreasing. As more lending protocols launch, the rate differential surface area grows, making a cross-rate protocol more valuable over time. AI cannot replicate TVL, protocol trust, or rate curve calibration data.
 
-> These are directional signals only — not assessments. The debate in Step 2 will assess them properly. The "Mixed" embedded knowledge signal and liquidity-as-moat thesis should be probed by the Devil's Advocate at Step 2 — liquidity moats can be broken by better incentives.
+> These are directional signals only — not assessments. The debate in Step 2 will assess them properly. The "High" complexity signal is a flag for the Tech Lead at Step 2 — 3-month feasibility needs careful scoping.
 
 ---
 
